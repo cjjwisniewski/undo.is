@@ -17,9 +17,16 @@
 
     const selectedWork = [
         {
+            name: "Enterprise Cloud",
+            meta: "AWS · Teleport · Bedrock",
+            summary: "Divestment cloud separation, Zero Trust IAM across 50+ accounts, and AI guardrails.",
+            href: "/projects/#enterprise",
+            external: false
+        },
+        {
             name: "Seeker",
             meta: "Azure · Python · Terraform",
-            summary: "Serverless stock tracking and historical pricing engine for collectible cards.",
+            summary: "9-marketplace stock & pricing engine with an interactive zero-auth demo mode.",
             href: "/projects/#seeker",
             external: false
         },
@@ -32,7 +39,7 @@
         },
         {
             name: "City of Traitors",
-            meta: "SvelteKit · Static · Azure Storage",
+            meta: "SvelteKit · Static · Azure",
             summary: "Long-form Premodern Magic: the Gathering chronicles and tournament reports.",
             href: "https://cityoftraitors.com",
             external: true

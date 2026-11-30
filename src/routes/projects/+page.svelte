@@ -12,6 +12,15 @@
     text: string;
   }
 
+  interface EnterpriseWork {
+    id: string;
+    name: string;
+    context: string;
+    tagline: string;
+    summary: string;
+    stack: string[];
+  }
+
   interface Project {
     id: string;
     name: string;
@@ -22,10 +31,40 @@
     links: ProjectLink[];
   }
 
+  const enterpriseWork: EnterpriseWork[] = [
+    {
+      id: "divestment-separation",
+      name: "Divestment Cloud Separation",
+      context: "Crown Castle · 2024–2026",
+      tagline: "Zero-downtime separation of a shared enterprise cloud platform",
+      summary:
+        "Led the architectural separation of a shared enterprise cloud platform into three independently governed environments during a corporate divestment — defining IAM boundaries, network isolation, data ownership, and migration sequencing to eliminate cross-entity blast radius while maintaining 100% uptime.",
+      stack: ["AWS", "Multi-Account IAM", "Network Isolation", "Terraform"]
+    },
+    {
+      id: "zero-trust-iam",
+      name: "Zero Trust IAM Elimination",
+      context: "Crown Castle · 2022–2024",
+      tagline: "Short-lived certificate access & policy-as-code across 50+ AWS accounts",
+      summary:
+        "Engineered a Teleport Zero Trust access architecture eliminating 100% of standing IAM credentials across 50+ AWS accounts, reducing the lateral movement window to 4 hours and automating SOC2 session auditing. Paired with Terraform and Checkov policy-as-code pipelines preventing non-conformant infrastructure deployments by default.",
+      stack: ["AWS", "Teleport", "Zero Trust", "Terraform", "Checkov", "SOC2"]
+    },
+    {
+      id: "agentic-ai-guardrails",
+      name: "Enterprise AI Guardrails",
+      context: "Crown Castle · 2024–2026",
+      tagline: "Production agentic AI governance & external API platform",
+      summary:
+        "Directed implementation of a production agentic AI framework on AWS Bedrock and Lyzr, establishing enterprise-wide LLM guardrails and identity-scoped access for agents alongside the organization's first external-facing Amazon API Gateway platform.",
+      stack: ["AWS Bedrock", "Lyzr", "Amazon API Gateway", "LLM Guardrails", "IAM"]
+    }
+  ];
+
   const seekerFlow = [
-    { eyebrow: "EDGE & AUTH", title: "Azure APIM", subtitle: "Discord OAuth" },
-    { eyebrow: "COMPUTE", title: "Azure Functions", subtitle: "Python Serverless" },
-    { eyebrow: "STATE & QUEUES", title: "Table & Queue", subtitle: "Price History + Jobs" },
+    { eyebrow: "EDGE & AUTH", title: "Azure APIM", subtitle: "Discord OAuth + JWT" },
+    { eyebrow: "COMPUTE", title: "Azure Functions", subtitle: "Python + WireGuard EU" },
+    { eyebrow: "STATE & QUEUES", title: "Table & Queue", subtitle: "ETag Price History" },
     { eyebrow: "DELIVERY", title: "Discord Alerts", subtitle: "Restocks & Drops", accent: true }
   ];
 
@@ -80,31 +119,32 @@
       name: "Seeker",
       tagline: "Collectible card stock & historical pricing platform",
       summary:
-        "A multi-marketplace availability tracker and historical pricing engine built on Azure serverless primitives, strict data-integrity checks, and Terraform.",
+        "A full-stack availability tracker and historical pricing engine monitoring 9 international marketplaces on Azure serverless primitives, defense-in-depth API security, and Terraform. Live accounts are invite-only, but an isolated client-side /demo sandbox lets anyone explore the watchlist, Scryfall pricing baseline, and Discord alert previews without signing in.",
       details: [
         {
-          label: "Pipeline",
-          text: "Azure Functions with Queue Triggers and Table Storage coordinate distributed stock polling and price history ingestion across marketplaces."
+          label: "Distributed pipeline",
+          text: "Event-driven Azure Functions (Python 3.11) with Storage Queues and ETag optimistic concurrency orchestrate polling across 9 international marketplaces, including a containerized European scraper routed through a dedicated WireGuard EU VPN sidecar."
         },
         {
           label: "Data integrity",
           text: "Attribute verification checks language, finish, set, and collector number so noisy upstream API responses cannot pollute price history or trigger false alerts."
         },
         {
-          label: "Edge & IaC",
-          text: "Fronted by Azure API Management with Discord OAuth, with all serverless and storage resources provisioned declaratively in Terraform."
+          label: "Security & demo sandbox",
+          text: "Defense-in-depth boundary via Azure APIM, Cloudflare edge CSP/HSTS transform rules, Discord OAuth2 with custom HS256 JWT validation, and IP-restricted compute provisioned in Terraform — paired with a localStorage-backed /demo mode."
         }
       ],
       stack: [
         "Azure Functions",
         "Table & Queue Storage",
         "Azure APIM",
+        "WireGuard",
         "Terraform",
         "SvelteKit",
-        "Python",
-        "Discord OAuth"
+        "Python"
       ],
       links: [
+        { label: "Interactive Demo", href: "https://seeker.cityoftraitors.com/demo", external: true },
         { label: "seeker.cityoftraitors.com", href: "https://seeker.cityoftraitors.com", external: true },
         { label: "GitHub", href: "https://github.com/cjjwisniewski/seeker.cityoftraitors.com", external: true }
       ]
@@ -167,19 +207,19 @@
   <title>Projects | undo.is</title>
   <meta
     name="description"
-    content="Selected cloud architecture, serverless platform, and homelab observability projects by Cameron Wisniewski."
+    content="Enterprise cloud architecture initiatives, serverless platforms, and homelab observability projects by Cameron Wisniewski."
   />
   <link rel="canonical" href="https://www.undo.is/projects/" />
   <meta property="og:title" content="Projects | undo.is" />
   <meta
     property="og:description"
-    content="Selected cloud architecture, serverless platform, and homelab observability projects by Cameron Wisniewski."
+    content="Enterprise cloud architecture initiatives, serverless platforms, and homelab observability projects by Cameron Wisniewski."
   />
   <meta property="og:url" content="https://www.undo.is/projects/" />
   <meta name="twitter:title" content="Projects | undo.is" />
   <meta
     name="twitter:description"
-    content="Selected cloud architecture, serverless platform, and homelab observability projects by Cameron Wisniewski."
+    content="Enterprise cloud architecture initiatives, serverless platforms, and homelab observability projects by Cameron Wisniewski."
   />
   <meta name="twitter:url" content="https://www.undo.is/projects/" />
   {@html breadcrumbJsonLd}
@@ -187,123 +227,155 @@
 
 <section class="container projects-page">
   <header class="page-header">
-    <h1>Projects</h1>
+    <h1>Projects &amp; Architecture</h1>
     <p class="subtitle">
-      Cloud architecture, serverless platforms, homelab observability, and community sites I build and run.
+      Enterprise cloud architecture initiatives alongside personal serverless platforms, homelab telemetry, and community sites.
     </p>
   </header>
 
-  <div class="projects-list">
-    {#each projects as project (project.id)}
-      <article class="project-row" id={project.id}>
-        <div class="project-rail">
-          <h2>{project.name}</h2>
+  <section class="work-group" id="enterprise" aria-labelledby="enterprise-heading">
+    <div class="group-header">
+      <h2 id="enterprise-heading" class="group-label">Enterprise Architecture</h2>
+      <a href="/resume/" class="group-link">Full career history →</a>
+    </div>
 
-          <ul class="project-links">
-            {#each project.links as link}
-              <li>
-                {#if link.external}
-                  <a href={link.href} target="_blank" rel="noopener noreferrer">
-                    <span>{link.label}</span>
-                    <span class="arrow" aria-hidden="true">↗</span>
-                  </a>
-                {:else}
-                  <a href={link.href}>
-                    <span>{link.label}</span>
-                    <span class="arrow" aria-hidden="true">→</span>
-                  </a>
-                {/if}
-              </li>
-            {/each}
-          </ul>
+    <div class="projects-list">
+      {#each enterpriseWork as work (work.id)}
+        <article class="project-row" id={work.id}>
+          <div class="project-rail">
+            <h3>{work.name}</h3>
+            <span class="rail-context">{work.context}</span>
+          </div>
 
-          {#if project.id === "status" && liveStatus}
-            <a href="/status/" class="live-telemetry {liveStatus.overall}">
-              <span class="telemetry-dot" aria-hidden="true"></span>
-              <span>{liveStatus.onlineCount}/{liveStatus.totalCount} hosts online</span>
-            </a>
-          {/if}
-        </div>
+          <div class="project-body">
+            <p class="project-tagline">{work.tagline}</p>
+            <p class="project-summary">{work.summary}</p>
+            <p class="stack-line" aria-label="Technology stack">
+              {work.stack.join(" · ")}
+            </p>
+          </div>
+        </article>
+      {/each}
+    </div>
+  </section>
 
-        <div class="project-body">
-          <p class="project-tagline">{project.tagline}</p>
-          <p class="project-summary">{project.summary}</p>
+  <section class="work-group" id="personal" aria-labelledby="personal-heading">
+    <div class="group-header">
+      <h2 id="personal-heading" class="group-label">Personal &amp; Community Systems</h2>
+    </div>
 
-          {#if project.id === "seeker"}
-            <div class="arch-diagram" aria-label="Seeker architecture: Edge and Discord OAuth through Azure APIM to Azure Functions, Queue and Table Storage, and Discord alert delivery.">
-              <div class="flow-linear">
-                {#each seekerFlow as node, i}
-                  <div class="flow-node" class:accent={node.accent}>
-                    <span class="node-eyebrow">{node.eyebrow}</span>
-                    <span class="node-title">{node.title}</span>
-                    <span class="node-subtitle">{node.subtitle}</span>
-                  </div>
-                  {#if i < seekerFlow.length - 1}
-                    <div class="flow-arrow" aria-hidden="true">
-                      <svg width="16" height="16" viewBox="0 0 18 18" fill="none">
-                        <path d="M3 9H14M14 9L9.5 4.5M14 9L9.5 13.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
-                      </svg>
-                    </div>
+    <div class="projects-list">
+      {#each projects as project (project.id)}
+        <article class="project-row" id={project.id}>
+          <div class="project-rail">
+            <h3>{project.name}</h3>
+
+            <ul class="project-links">
+              {#each project.links as link}
+                <li>
+                  {#if link.external}
+                    <a href={link.href} target="_blank" rel="noopener noreferrer">
+                      <span>{link.label}</span>
+                      <span class="arrow" aria-hidden="true">↗</span>
+                    </a>
+                  {:else}
+                    <a href={link.href}>
+                      <span>{link.label}</span>
+                      <span class="arrow" aria-hidden="true">→</span>
+                    </a>
                   {/if}
-                {/each}
-              </div>
-            </div>
-          {:else if project.id === "status"}
-            <div class="arch-diagram" aria-label="undo.is status architecture: Local host sends signed heartbeats to Cloudflare Workers and KV for edge status, while Telegraf ships metrics to InfluxDB 2.7 and Grafana.">
-              <div class="flow-branch">
-                <div class="flow-node flow-source">
-                  <span class="node-eyebrow">HOMELAB HOST</span>
-                  <span class="node-title">Docker + UPS</span>
-                  <span class="node-subtitle">Signed Heartbeat</span>
-                </div>
+                </li>
+              {/each}
+            </ul>
 
-                <div class="flow-arrow flow-split-arrow" aria-hidden="true">
-                  <svg width="16" height="16" viewBox="0 0 18 18" fill="none">
-                    <path d="M3 9H14M14 9L9.5 4.5M14 9L9.5 13.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
-                  </svg>
-                </div>
+            {#if project.id === "status" && liveStatus}
+              <a href="/status/" class="live-telemetry {liveStatus.overall}">
+                <span class="telemetry-dot" aria-hidden="true"></span>
+                <span>{liveStatus.onlineCount}/{liveStatus.totalCount} hosts online</span>
+              </a>
+            {/if}
+          </div>
 
-                <div class="flow-branches">
-                  {#each statusBranches as branch}
-                    <div class="flow-branch-row">
-                      {#each branch as node, i}
-                        <div class="flow-node compact" class:accent={node.accent}>
-                          <span class="node-title">{node.title}</span>
-                          <span class="node-subtitle">{node.subtitle}</span>
-                        </div>
-                        {#if i < branch.length - 1}
-                          <div class="flow-arrow" aria-hidden="true">
-                            <svg width="16" height="16" viewBox="0 0 18 18" fill="none">
-                              <path d="M3 9H14M14 9L9.5 4.5M14 9L9.5 13.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
-                            </svg>
-                          </div>
-                        {/if}
-                      {/each}
+          <div class="project-body">
+            <p class="project-tagline">{project.tagline}</p>
+            <p class="project-summary">{project.summary}</p>
+
+            {#if project.id === "seeker"}
+              <div class="arch-diagram" aria-label="Seeker architecture: Edge and Discord OAuth through Azure APIM to Azure Functions with WireGuard EU sidecar, Queue and Table Storage, and Discord alert delivery.">
+                <div class="flow-linear">
+                  {#each seekerFlow as node, i}
+                    <div class="flow-node" class:accent={node.accent}>
+                      <span class="node-eyebrow">{node.eyebrow}</span>
+                      <span class="node-title">{node.title}</span>
+                      <span class="node-subtitle">{node.subtitle}</span>
                     </div>
+                    {#if i < seekerFlow.length - 1}
+                      <div class="flow-arrow" aria-hidden="true">
+                        <svg width="16" height="16" viewBox="0 0 18 18" fill="none">
+                          <path d="M3 9H14M14 9L9.5 4.5M14 9L9.5 13.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+                        </svg>
+                      </div>
+                    {/if}
                   {/each}
                 </div>
               </div>
-            </div>
-          {/if}
+            {:else if project.id === "status"}
+              <div class="arch-diagram" aria-label="undo.is status architecture: Local host sends signed heartbeats to Cloudflare Workers and KV for edge status, while Telegraf ships metrics to InfluxDB 2.7 and Grafana.">
+                <div class="flow-branch">
+                  <div class="flow-node flow-source">
+                    <span class="node-eyebrow">HOMELAB HOST</span>
+                    <span class="node-title">Docker + UPS</span>
+                    <span class="node-subtitle">Signed Heartbeat</span>
+                  </div>
 
-          {#if project.details}
-            <dl class="project-details">
-              {#each project.details as item}
-                <div class="detail-row">
-                  <dt>{item.label}</dt>
-                  <dd>{item.text}</dd>
+                  <div class="flow-arrow flow-split-arrow" aria-hidden="true">
+                    <svg width="16" height="16" viewBox="0 0 18 18" fill="none">
+                      <path d="M3 9H14M14 9L9.5 4.5M14 9L9.5 13.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+                    </svg>
+                  </div>
+
+                  <div class="flow-branches">
+                    {#each statusBranches as branch}
+                      <div class="flow-branch-row">
+                        {#each branch as node, i}
+                          <div class="flow-node compact" class:accent={node.accent}>
+                            <span class="node-title">{node.title}</span>
+                            <span class="node-subtitle">{node.subtitle}</span>
+                          </div>
+                          {#if i < branch.length - 1}
+                            <div class="flow-arrow" aria-hidden="true">
+                              <svg width="16" height="16" viewBox="0 0 18 18" fill="none">
+                                <path d="M3 9H14M14 9L9.5 4.5M14 9L9.5 13.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+                              </svg>
+                            </div>
+                          {/if}
+                        {/each}
+                      </div>
+                    {/each}
+                  </div>
                 </div>
-              {/each}
-            </dl>
-          {/if}
+              </div>
+            {/if}
 
-          <p class="stack-line" aria-label="Technology stack">
-            {project.stack.join(" · ")}
-          </p>
-        </div>
-      </article>
-    {/each}
-  </div>
+            {#if project.details}
+              <dl class="project-details">
+                {#each project.details as item}
+                  <div class="detail-row">
+                    <dt>{item.label}</dt>
+                    <dd>{item.text}</dd>
+                  </div>
+                {/each}
+              </dl>
+            {/if}
+
+            <p class="stack-line" aria-label="Technology stack">
+              {project.stack.join(" · ")}
+            </p>
+          </div>
+        </article>
+      {/each}
+    </div>
+  </section>
 </section>
 
 <style>
@@ -313,7 +385,7 @@
     margin: 0 auto;
     display: flex;
     flex-direction: column;
-    gap: 2.5rem;
+    gap: 3rem;
   }
 
   .page-header {
@@ -330,8 +402,43 @@
 
   .subtitle {
     color: var(--text-secondary);
-    max-width: 60ch;
+    max-width: 62ch;
     font-size: 0.98rem;
+  }
+
+  .work-group {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+
+  .group-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 1rem;
+    flex-wrap: wrap;
+  }
+
+  .group-label {
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+    font-weight: 500;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+  }
+
+  .group-link {
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    color: var(--accent-color);
+  }
+
+  .group-link:hover {
+    color: var(--accent-hover);
+    text-decoration: underline;
+    text-underline-offset: 3px;
   }
 
   .projects-list {
@@ -343,7 +450,7 @@
     display: grid;
     grid-template-columns: 230px minmax(0, 1fr);
     gap: 1.5rem 2.5rem;
-    padding: 2.25rem 0;
+    padding: 2rem 0;
     border-top: 1px solid var(--border-color);
   }
 
@@ -354,14 +461,22 @@
   .project-rail {
     display: flex;
     flex-direction: column;
-    gap: 0.85rem;
+    gap: 0.75rem;
     align-items: flex-start;
   }
 
-  .project-rail h2 {
-    font-size: 1.2rem;
+  .project-rail h3 {
+    font-family: var(--font-serif);
+    font-size: 1.22rem;
+    font-weight: 600;
     line-height: 1.25;
     color: var(--text-primary);
+  }
+
+  .rail-context {
+    font-family: var(--font-mono);
+    font-size: 0.76rem;
+    color: var(--text-muted);
   }
 
   .project-links {
@@ -430,7 +545,7 @@
   .project-body {
     display: flex;
     flex-direction: column;
-    gap: 1rem;
+    gap: 0.95rem;
     min-width: 0;
   }
 
@@ -561,14 +676,14 @@
     font-size: 0.78rem;
     line-height: 1.6;
     color: var(--text-muted);
-    padding-top: 0.2rem;
+    padding-top: 0.15rem;
   }
 
   @media (max-width: 768px) {
     .project-row {
       grid-template-columns: 1fr;
       gap: 1.15rem;
-      padding: 1.85rem 0;
+      padding: 1.75rem 0;
     }
 
     .project-links {
@@ -581,7 +696,7 @@
   @media (max-width: 640px) {
     .projects-page {
       padding: 1.75rem 1rem 3rem;
-      gap: 1.75rem;
+      gap: 2.25rem;
     }
 
     .flow-linear,
