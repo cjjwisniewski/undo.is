@@ -122,9 +122,9 @@
     >
       <div class="modal-header">
         <div>
-          <span class="eyebrow">
-            {contactModal.domain ? `Domain Inquiry - ${contactModal.domain}` : "Contact"}
-          </span>
+          {#if contactModal.domain}
+            <span class="eyebrow">{contactModal.domain}</span>
+          {/if}
           <h2 id="contact-modal-title">{contactModal.heading}</h2>
         </div>
         <button
@@ -402,13 +402,11 @@
 
   .success-badge {
     align-self: flex-start;
+    font-family: var(--font-mono);
     font-size: 0.8rem;
-    font-weight: 600;
-    padding: 0.25rem 0.7rem;
-    border-radius: 999px;
+    font-weight: 500;
     color: #4ade80;
-    background: rgba(74, 222, 128, 0.12);
-    border: 1px solid rgba(74, 222, 128, 0.28);
+    letter-spacing: 0.02em;
   }
 
   .modal-actions {
@@ -437,12 +435,12 @@
   }
 
   .btn-primary {
-    background-color: var(--accent-color);
-    color: var(--c-slate-950);
+    background-color: var(--btn-primary-bg);
+    color: var(--btn-primary-text);
   }
 
   .btn-primary:hover:not(:disabled) {
-    background-color: var(--accent-hover);
+    background-color: var(--btn-primary-hover);
   }
 
   .btn-secondary {

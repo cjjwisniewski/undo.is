@@ -86,13 +86,13 @@
   }
 
   .btn-primary {
-    background-color: var(--accent-color);
-    color: var(--c-slate-950);
+    background-color: var(--btn-primary-bg);
+    color: var(--btn-primary-text);
   }
 
   .btn-primary:hover {
-    background-color: var(--accent-hover);
-    color: var(--c-slate-950);
+    background-color: var(--btn-primary-hover);
+    color: var(--btn-primary-text);
     text-shadow: none;
   }
 

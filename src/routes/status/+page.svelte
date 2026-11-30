@@ -329,15 +329,25 @@
   .card-meta {
     display: flex;
     justify-content: space-between;
-    font-size: 0.9rem;
+    font-size: 0.88rem;
     color: var(--text-secondary);
     border-top: 1px solid var(--border-color);
     padding-top: 0.75rem;
   }
 
+  .card-meta strong {
+    font-family: var(--font-mono);
+    font-size: 0.84rem;
+    font-weight: 500;
+    font-variant-numeric: tabular-nums;
+    color: var(--text-primary);
+  }
+
   .updated {
     margin-top: 1.5rem;
-    font-size: 0.85rem;
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+    font-variant-numeric: tabular-nums;
     color: var(--text-muted);
   }
 

@@ -6,7 +6,7 @@ This document defines the visual, structural, and code conventions for **undo.is
 
 ## 1. Visual Identity & Aesthetic
 
-* **Theme:** Dark-only, high-contrast architectural slate aesthetic (`#020617` canvas with a `48px` architectural grid in `body::before`, no ambient glow blobs) paired with flat solid surfaces (`#0b1120`), crisp `1px` borders, monospace metadata labels, and a single sky-blue accent (`#38bdf8`).
+* **Theme:** Dark-only, architectural slate aesthetic (`#020617` canvas with a `48px` architectural grid in `body::before`, no ambient glow blobs) paired with hairline rules, flat solid surfaces (`#0b1120`), sharp `4px` corners, IBM Plex typography, high-contrast neutral primary actions (`#f8fafc` on `#020617`), and restrained sky-blue (`#38bdf8`) accents for links and active indicators.
 * **Brand & Logo:**
   * **Navbar:** Uses the full Cloud + `UNDO` lockup (`src/lib/undo-lockup.png` imported via `vite-imagetools` `?w=240&format=webp`, `38px` height on desktop / `32px` on mobile) in `#f8fafc` + `#38bdf8`.
   * **Favicon:** Uses the tightly cropped Cloud + Undo-Arrow mark (`static/favicon.png`, `128×128`) in `#64748b` + `#0ea5e9` for legibility on both light and dark browser tabs.
@@ -38,21 +38,22 @@ Always reference the CSS custom properties defined in [src/app.css](src/app.css)
 | `--nav-bg` | `rgba(15, 23, 42, 0.8)` | Sticky header background |
 
 ### Semantic Status Colors
-For operational/status indicators (e.g. `/projects` and `/status`):
-* **Online / Live / Operational:** `#4ade80` text with `rgba(74, 222, 128, 0.12)` background and `rgba(74, 222, 128, 0.28)` border.
-* **Degraded / Offline:** Follow the same tinted-pill pattern (translucent fill + subtle matching border + crisp foreground text).
+Reserve status indicators strictly for real live telemetry (e.g., `/status` and live host readouts on `/projects`) — do not add static `"Live"` or `"Available"` pills to project or domain cards.
+* **Online / Operational:** `#4ade80`
+* **Degraded:** `#fbbf24`
+* **Offline:** `#f87171`
 
 ---
 
 ## 3. Typography
 
-* **Font Family:** `'Inter Variable', 'Inter', system-ui, -apple-system, sans-serif` (self-hosted via `@fontsource-variable/inter` in [src/routes/+layout.svelte](src/routes/+layout.svelte)).
+* **Font Families:** `'IBM Plex Sans', system-ui, -apple-system, sans-serif` (`--font-sans`) and `'IBM Plex Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace` (`--font-mono`), self-hosted via `@fontsource/ibm-plex-sans` and `@fontsource/ibm-plex-mono` in [src/routes/+layout.svelte](src/routes/+layout.svelte).
 * **Headings (`h1`–`h6`):** `font-weight: 700`, `letter-spacing: -0.02em`, `color: var(--text-primary)`.
   * Page `h1`: Use fluid sizing with `clamp(...)` (e.g., `clamp(1.85rem, 4vw, 2.5rem)`).
-  * Section `h2`: `clamp(1.25rem, 2.5vw, 1.55rem)`, `line-height: 1.3`.
-* **Body Copy:** `line-height: 1.6`–`1.7`, `color: var(--text-secondary)`. Constrain long prose paragraphs to `max-width: 62ch` for readability.
-* **Eyebrow Labels:** `0.78rem`, `font-weight: 600`, `text-transform: uppercase`, `letter-spacing: 0.08em`, `color: var(--accent-color)`.
-* **Links:** `color: var(--accent-color)`, `text-decoration: none`. Global `a:hover` applies `--accent-hover` and a subtle sky-blue `text-shadow`; suppress `text-shadow: none` on button-styled links and nav items.
+  * Section `h2`: `clamp(1.2rem, 2.5vw, 1.5rem)`, `line-height: 1.3`.
+* **Body Copy:** `line-height: 1.65`–`1.7`, `color: var(--text-secondary)`. Constrain long prose paragraphs to `max-width: 62ch` for readability.
+* **Metadata & Telemetry:** Use `--font-mono` with `font-variant-numeric: tabular-nums` for uptimes, timestamps, inline stack lists (`·`-separated), and direct links (`↗`).
+* **Links:** `color: var(--accent-color)`, `text-decoration: none`. Reserve `#38bdf8` for links, active nav borders, and subtle highlights rather than flooding pages with bright cyan buttons.
 
 ---
 
@@ -63,7 +64,7 @@ For operational/status indicators (e.g. `/projects` and `/status`):
   * Standard `.container`: `max-width: 900px`, `margin: 0 auto`, `padding: 2rem` (`1rem` at `max-width: 640px`).
   * Wider content pages (like `/projects`): `max-width: 960px`, `padding: 3rem 2rem` (`1.5rem 1rem` at `max-width: 640px`).
 * **Vertical Rhythm:** Use `flex-direction: column` with `gap: 1.75rem` between major cards and `gap: 1.25rem` inside cards.
-* **Border Radius:** Standardize on `var(--border-radius)` (`8px`) for cards, buttons, and avatars; `6px` for compact tags; `999px` for status pills.
+* **Border Radius:** Standardize on `var(--border-radius)` (`4px`) for panels, buttons, and avatars.
 * **Breakpoints:**
   * `max-width: 640px` — Mobile adjustments (reduced padding, stacked action buttons / full-width CTAs, tighter nav gap).
   * `min-width: 768px` — Tablet/desktop sizing adjustments.
@@ -73,17 +74,15 @@ For operational/status indicators (e.g. `/projects` and `/status`):
 
 ## 5. Component & Surface Patterns
 
-* **Primary Cards (`.glass-panel`):**
-  Use the global `.glass-panel` class from [src/app.css](src/app.css) (`backdrop-filter: blur(12px)`, `1px solid var(--glass-border)`, `8px` radius, `2rem` padding / `1.25rem` on mobile). On hover, it lifts `-2px` and highlights its border with `var(--accent-color)`.
-* **Nested Sub-Cards (`.highlight-box`):**
-  Inside a `.glass-panel`, use `background: var(--bg-elevated)`, `border: 1px solid var(--border-color)`, `border-radius: var(--border-radius)`, and `padding: 1rem 1.15rem` in a responsive grid:
-  `grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr))`.
+* **Open Hairline Layout:** Prefer letting primary content sit directly on the gridded canvas separated by `1px solid var(--border-color)` rules (as on `/` and `/projects/`) rather than nesting cards inside cards.
+* **Flat Surfaces (`.glass-panel`):**
+  When a contained panel is needed (e.g., modals or standalone utility cards), use `.glass-panel` (`background: var(--bg-surface)`, `1px solid var(--border-color)`, `4px` radius). Avoid nested sub-card grids or decorative top-border accent stripes.
 * **Buttons & Action Links:**
-  * **Primary:** `background: var(--accent-color)`, `color: var(--c-slate-950)`, `font-weight: 600`, hover `var(--accent-hover)`.
-  * **Secondary:** `background: var(--bg-surface)` or `transparent`, `border: 1px solid var(--border-color)`, `color: var(--text-primary)`, hover `border-color: var(--accent-color)`.
-* **Tags:** Compact `0.8rem` chips with `var(--bg-surface)`, `1px solid var(--border-color)`, `border-radius: 6px`, `padding: 0.25rem 0.6rem`.
-* **Architecture Diagrams (`.arch-diagram`):** On `/projects/`, use responsive CSS flexbox node-and-arrow diagrams (`.flow-linear`, `.flow-branch`) styled with CSS custom properties (`var(--bg-inset)`, `var(--bg-surface)`, `var(--border-color)`, `var(--accent-color)`) that stack vertically on mobile.
-* **Icons:** Inline SVGs (e.g., `18px × 18px` with `fill="currentColor"`) rather than adding external icon font CDNs.
+  * **Primary:** `background: var(--btn-primary-bg)` (`#f8fafc`), `color: var(--btn-primary-text)` (`#020617`), `font-weight: 600`, hover `var(--btn-primary-hover)`.
+  * **Secondary:** `background: var(--bg-surface)`, `border: 1px solid var(--border-color)`, `color: var(--text-primary)`, hover `border-color: var(--border-strong)`.
+  * **Project/External Links:** Prefer inline monospace links (`domain ↗`) over stacked primary CTA buttons.
+* **Stack Metadata & Topology:** Render tech stacks as plain `·`-separated `--font-mono` text rather than pill chips, and keep architecture flows compact in a single monospace `.topology-block`.
+* **Icons:** Inline SVGs (e.g., `16px–18px` with `fill="currentColor"`) rather than adding external icon font CDNs.
 
 ---
 

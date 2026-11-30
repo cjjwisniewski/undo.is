@@ -24,14 +24,18 @@
   --text-muted: var(--c-slate-400);
 
   --accent-color: #38bdf8;
-  /* vibrant light blue accent */
-  --accent-hover: #0ea5e9;
+  --accent-hover: #7dd3fc;
+
+  --btn-primary-bg: var(--c-slate-50);
+  --btn-primary-hover: var(--c-slate-200);
+  --btn-primary-text: var(--c-slate-950);
 
   --border-color: #1e293b;
   --border-strong: #334155;
-  --border-radius: 6px;
+  --border-radius: 4px;
 
-  --font-mono: ui-monospace, 'SFMono-Regular', Menlo, Monaco, Consolas, monospace;
+  --font-sans: 'IBM Plex Sans', system-ui, -apple-system, sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, 'SFMono-Regular', Menlo, Monaco, Consolas, monospace;
 
   /* Surface & Navigation Tokens */
   --glass-bg: var(--bg-surface);
@@ -47,7 +51,7 @@
 }
 
 body {
-  font-family: 'Inter Variable', 'Inter', system-ui, -apple-system, sans-serif;
+  font-family: var(--font-sans);
   background-color: var(--bg-color);
   color: var(--text-primary);
   line-height: 1.6;

@@ -1,6 +1,11 @@
 <script lang="ts">
   import { page } from "$app/state";
-  import "@fontsource-variable/inter";
+  import "@fontsource/ibm-plex-sans/400.css";
+  import "@fontsource/ibm-plex-sans/500.css";
+  import "@fontsource/ibm-plex-sans/600.css";
+  import "@fontsource/ibm-plex-sans/700.css";
+  import "@fontsource/ibm-plex-mono/400.css";
+  import "@fontsource/ibm-plex-mono/500.css";
   import ContactModal from "$lib/components/ContactModal.svelte";
   import { openContactModal } from "$lib/contactModal.svelte";
   import undoLockup from "$lib/undo-lockup.png?w=240&format=webp";
@@ -105,36 +110,24 @@
   }
 
   .nav-links a {
-    color: var(--text-secondary);
+    color: var(--text-muted);
     font-weight: 500;
-    font-size: 0.95rem;
-    padding: 0.5rem 0;
+    font-size: 0.92rem;
+    padding: 0.4rem 0;
     position: relative;
+    border-bottom: 1.5px solid transparent;
+    transition: color 0.15s ease, border-color 0.15s ease;
   }
 
-  .nav-links a:hover,
-  .nav-links a.active {
+  .nav-links a:hover {
     color: var(--text-primary);
     text-shadow: none;
   }
 
-  .nav-links a::after {
-    content: "";
-    position: absolute;
-    bottom: 0;
-    left: 0;
-    width: 100%;
-    height: 2px;
-    background-color: var(--accent-color);
-    transform: scaleX(0);
-    transform-origin: right;
-    transition: transform 0.3s ease;
-  }
-
-  .nav-links a:hover::after,
-  .nav-links a.active::after {
-    transform: scaleX(1);
-    transform-origin: left;
+  .nav-links a.active {
+    color: var(--text-primary);
+    border-bottom-color: var(--accent-color);
+    text-shadow: none;
   }
 
   @media (max-width: 640px) {

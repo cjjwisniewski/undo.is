@@ -75,7 +75,6 @@
 
 <section class="container domains-page">
   <header class="page-header">
-    <span class="eyebrow">Domain Portfolio</span>
     <h1>Domains for Sale</h1>
     <p class="subtitle">
       Select domains I own and am open to parting with. Transfers are handled cleanly via standard
@@ -86,7 +85,6 @@
   {#if referredDomain}
     <div class="glass-panel redirect-banner" role="status" aria-live="polite">
       <div class="redirect-copy">
-        <span class="eyebrow">Redirected Domain</span>
         <p>
           {#if matchedReferred}
             You arrived from <strong>{matchedReferred.name}</strong> — this domain is currently
@@ -115,10 +113,9 @@
       >
         <div class="card-header">
           <div>
-            <span class="eyebrow">{domain.category}</span>
             <h2>{domain.name}</h2>
+            <span class="eyebrow">{domain.category}</span>
           </div>
-          <span class="status-pill">{domain.status}</span>
         </div>
 
         <p class="summary">{domain.summary}</p>
@@ -231,18 +228,7 @@
   .domain-card h2 {
     font-size: clamp(1.35rem, 2.5vw, 1.65rem);
     color: var(--text-primary);
-    margin-top: 0.25rem;
-  }
-
-  .status-pill {
-    flex-shrink: 0;
-    font-size: 0.78rem;
-    font-weight: 600;
-    padding: 0.25rem 0.65rem;
-    border-radius: 999px;
-    color: #4ade80;
-    background: rgba(74, 222, 128, 0.12);
-    border: 1px solid rgba(74, 222, 128, 0.28);
+    margin-bottom: 0.2rem;
   }
 
   .summary {
@@ -282,13 +268,13 @@
   }
 
   .action-link.primary {
-    background: var(--accent-color);
-    color: var(--c-slate-950);
+    background: var(--btn-primary-bg);
+    color: var(--btn-primary-text);
   }
 
   .action-link.primary:hover {
-    background: var(--accent-hover);
-    color: var(--c-slate-950);
+    background: var(--btn-primary-hover);
+    color: var(--btn-primary-text);
     text-shadow: none;
   }
 

@@ -1,7 +1,6 @@
 <script lang="ts">
-    // Modern, sleek portfolio page
     const name = "Cameron Wisniewski";
-    const eyebrow = "Enterprise Cloud & Platform Architecture";
+    const domainFocus = "AWS & Azure · Zero Trust · Platform Engineering";
     const title = "VP, Cloud Platform Architect";
     const email = "cameron@undo.is";
     const github = "https://github.com/cjjwisniewski";
@@ -9,31 +8,37 @@
     const metaDescription =
         "Cameron Wisniewski, VP and Cloud Platform Architect specializing in multi-account AWS and Azure platforms, Zero Trust security, Terraform IaC, and regulated enterprise enablement.";
 
-    // Optimized Vite asset imports via vite-imagetools
     import { openContactModal } from "$lib/contactModal.svelte";
     import avatarWebp from "$lib/avatar.jpg?w=440&format=webp";
     import avatarJpeg from "$lib/avatar.jpg?w=440&format=jpeg";
 
     const description =
-        "Technical leader specializing in enterprise cloud architecture, security-by-default infrastructure, and self-service platform engineering across AWS and Microsoft Azure. Proven track record leading high-ambiguity initiatives including zero-downtime cloud separations, Zero Trust access transformations, policy-as-code landing zones, and enterprise AI guardrails.";
+        "I design and operate enterprise cloud platforms across AWS and Microsoft Azure, focusing on multi-account Terraform landing zones, Zero Trust access, and self-service developer tooling. Most of my day-to-day work involves zero-downtime cloud separations, policy-as-code compliance, and practical AI guardrails in regulated environments.";
 
-    const focusAreas = [
+    const selectedWork = [
         {
-            label: "Architecture",
-            title: "Multi-Tenant Cloud",
-            detail: "High-availability AWS and Azure foundations built with Terraform landing zones, account isolation, and resilient hybrid-cloud patterns."
+            name: "Seeker",
+            meta: "Azure · Python · Terraform",
+            summary: "Serverless stock tracking and historical pricing engine for collectible cards.",
+            href: "/projects/#seeker",
+            external: false
         },
         {
-            label: "Governance",
-            title: "Security-by-Default",
-            detail: "Zero Trust access, least-privilege IAM guardrails, and policy-as-code compliance aligned with FFIEC, SOX, and SOC2 standards."
+            name: "undo.is Status",
+            meta: "Cloudflare Workers · KV · Grafana",
+            summary: "Outage-proof edge status API and homelab UPS/host telemetry pipeline.",
+            href: "/status/",
+            external: false
         },
         {
-            label: "Enablement",
-            title: "Platform Engineering",
-            detail: "Self-service CI/CD blueprints, FinOps governance, and production AI guardrails that multiply engineering velocity at scale."
+            name: "City of Traitors",
+            meta: "SvelteKit · Static · Azure Storage",
+            summary: "Long-form Premodern Magic: the Gathering chronicles and tournament reports.",
+            href: "https://cityoftraitors.com",
+            external: true
         }
     ];
+
     const structuredData = JSON.stringify({
         "@context": "https://schema.org",
         "@graph": [
@@ -92,7 +97,7 @@
 
 <div class="hero container">
     <div class="hero-stack">
-        <section class="glass-panel profile-card">
+        <section class="profile-hero">
             <div class="avatar-wrap">
                 <picture>
                     <source srcset={avatarWebp} type="image/webp" />
@@ -100,8 +105,8 @@
                         src={avatarJpeg}
                         alt="Cameron Wisniewski"
                         class="avatar"
-                        width="220"
-                        height="220"
+                        width="200"
+                        height="200"
                         fetchpriority="high"
                     />
                 </picture>
@@ -110,11 +115,8 @@
             <div class="info-container">
                 <div class="identity">
                     <h1>{name}</h1>
-                    <p class="title">
-                        <span>{title}</span>
-                        <span class="title-sep" aria-hidden="true">/</span>
-                        <span class="title-domain">{eyebrow}</span>
-                    </p>
+                    <p class="title">{title}</p>
+                    <p class="title-domain">{domainFocus}</p>
                 </div>
 
                 <p class="description">
@@ -122,10 +124,10 @@
                 </p>
 
                 <div class="actions">
-                    <a href="/resume/" class="btn btn-primary">View Full Resume</a>
-                    <a href="/projects/" class="btn btn-secondary">Explore Projects</a>
+                    <a href="/resume/" class="btn btn-primary">Resume</a>
+                    <a href="/projects/" class="btn btn-secondary">Projects</a>
                     <button type="button" class="btn btn-secondary" onclick={() => openContactModal()}>
-                        Contact Me
+                        Contact
                     </button>
                 </div>
 
@@ -156,14 +158,40 @@
             </div>
         </section>
 
-        <section class="focus-band" aria-label="Core Focus Areas">
-            {#each focusAreas as area, i}
-                <div class="focus-item">
-                    <span class="focus-index">0{i + 1} · {area.label}</span>
-                    <h2>{area.title}</h2>
-                    <p>{area.detail}</p>
-                </div>
-            {/each}
+        <section class="work-section" aria-labelledby="selected-work-heading">
+            <div class="work-header">
+                <h2 id="selected-work-heading">Selected Work</h2>
+                <a href="/projects/" class="work-all">All projects →</a>
+            </div>
+
+            <div class="work-list">
+                {#each selectedWork as item}
+                    {#if item.external}
+                        <a
+                            href={item.href}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            class="work-item"
+                        >
+                            <div class="work-item-top">
+                                <span class="work-name">{item.name}</span>
+                                <span class="work-arrow" aria-hidden="true">↗</span>
+                            </div>
+                            <p class="work-summary">{item.summary}</p>
+                            <span class="work-meta">{item.meta}</span>
+                        </a>
+                    {:else}
+                        <a href={item.href} class="work-item">
+                            <div class="work-item-top">
+                                <span class="work-name">{item.name}</span>
+                                <span class="work-arrow" aria-hidden="true">→</span>
+                            </div>
+                            <p class="work-summary">{item.summary}</p>
+                            <span class="work-meta">{item.meta}</span>
+                        </a>
+                    {/if}
+                {/each}
+            </div>
         </section>
     </div>
 </div>
@@ -174,22 +202,22 @@
         flex: 1;
         align-items: center;
         justify-content: center;
-        padding-top: 2.5rem;
-        padding-bottom: 3rem;
+        padding-top: 3rem;
+        padding-bottom: 3.5rem;
     }
 
     .hero-stack {
         display: flex;
         flex-direction: column;
-        gap: 1.5rem;
+        gap: 3rem;
         width: 100%;
     }
 
-    .profile-card {
+    .profile-hero {
         display: grid;
         grid-template-columns: auto 1fr;
-        gap: 2.25rem;
-        align-items: center;
+        gap: 2.5rem;
+        align-items: start;
     }
 
     .avatar-wrap {
@@ -198,6 +226,7 @@
         justify-content: center;
         align-items: center;
         flex-shrink: 0;
+        padding-top: 0.25rem;
     }
 
     .avatar-wrap picture {
@@ -206,63 +235,57 @@
 
     .avatar {
         position: relative;
-        width: 220px;
+        width: 196px;
         height: auto;
         aspect-ratio: 1 / 1;
         object-fit: cover;
         border-radius: var(--border-radius);
-        border: 1px solid var(--border-color);
+        border: 1px solid var(--border-strong);
     }
 
     .info-container {
         display: flex;
         flex-direction: column;
-        gap: 1rem;
+        gap: 1.1rem;
         min-width: 0;
     }
 
     .identity {
         display: flex;
         flex-direction: column;
-        gap: 0.35rem;
+        gap: 0.3rem;
     }
 
     h1 {
-        font-size: clamp(1.9rem, 4vw, 2.55rem);
-        line-height: 1.12;
+        font-size: clamp(2rem, 4vw, 2.65rem);
+        line-height: 1.1;
         color: var(--text-primary);
     }
 
     .title {
-        display: flex;
-        flex-wrap: wrap;
-        align-items: baseline;
-        gap: 0.45rem;
-        font-size: clamp(0.98rem, 2.2vw, 1.1rem);
+        font-size: clamp(1rem, 2vw, 1.12rem);
         color: var(--text-secondary);
         font-weight: 500;
     }
 
-    .title-sep {
-        color: var(--border-strong);
-    }
-
     .title-domain {
         font-family: var(--font-mono);
-        font-size: 0.84rem;
-        color: var(--accent-color);
+        font-size: 0.8rem;
+        color: var(--text-muted);
+        margin-top: 0.15rem;
     }
 
     .description {
-        font-size: 0.98rem;
+        font-size: 0.96rem;
         line-height: 1.7;
-        max-width: 62ch;
+        max-width: 60ch;
+        color: var(--text-secondary);
     }
 
     .actions {
         display: flex;
-        gap: 0.75rem;
-        margin-top: 0.25rem;
+        gap: 0.65rem;
+        margin-top: 0.15rem;
         flex-wrap: wrap;
     }
 
@@ -270,26 +293,27 @@
         display: inline-flex;
         align-items: center;
         justify-content: center;
-        padding: 0.62rem 1.2rem;
+        padding: 0.55rem 1.15rem;
         border-radius: var(--border-radius);
-        font-weight: 600;
-        font-size: 0.9rem;
-        transition: background-color 0.18s ease, border-color 0.18s ease, color 0.18s ease;
+        font-weight: 500;
+        font-size: 0.88rem;
+        transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
         cursor: pointer;
     }
 
     .btn-primary {
-        background-color: var(--accent-color);
-        color: var(--c-slate-950);
+        background-color: var(--btn-primary-bg);
+        color: var(--btn-primary-text);
+        font-weight: 600;
     }
 
     .btn-primary:hover {
-        background-color: var(--accent-hover);
-        color: var(--c-slate-950);
+        background-color: var(--btn-primary-hover);
+        color: var(--btn-primary-text);
     }
 
     .btn-secondary {
-        background-color: var(--bg-elevated);
+        background-color: var(--bg-surface);
         border: 1px solid var(--border-color);
         color: var(--text-primary);
     }
@@ -303,10 +327,8 @@
     .social-links {
         display: flex;
         flex-wrap: wrap;
-        gap: 1rem 1.5rem;
-        margin-top: 0.35rem;
-        border-top: 1px solid var(--border-color);
-        padding-top: 1.1rem;
+        gap: 0.85rem 1.4rem;
+        padding-top: 0.4rem;
         align-items: center;
     }
 
@@ -316,99 +338,144 @@
         gap: 0.45rem;
         color: var(--text-muted);
         font-weight: 500;
-        font-size: 0.9rem;
+        font-size: 0.86rem;
     }
 
     .social-link svg {
-        width: 18px;
-        height: 18px;
+        width: 16px;
+        height: 16px;
     }
 
     .social-link:hover {
-        color: var(--accent-color);
-    }
-
-    .focus-band {
-        display: grid;
-        grid-template-columns: repeat(3, minmax(0, 1fr));
-        border: 1px solid var(--border-color);
-        border-radius: var(--border-radius);
-        background: var(--bg-surface);
-        overflow: hidden;
-    }
-
-    .focus-item {
-        padding: 1.35rem 1.5rem;
-        display: flex;
-        flex-direction: column;
-        gap: 0.4rem;
-    }
-
-    .focus-item + .focus-item {
-        border-left: 1px solid var(--border-color);
-    }
-
-    .focus-index {
-        font-family: var(--font-mono);
-        font-size: 0.74rem;
-        color: var(--text-muted);
-        letter-spacing: 0.03em;
-    }
-
-    .focus-item h2 {
-        font-size: 1.02rem;
         color: var(--text-primary);
     }
 
-    .focus-item p {
-        font-size: 0.89rem;
+    .work-section {
+        border-top: 1px solid var(--border-color);
+        padding-top: 1.75rem;
+        display: flex;
+        flex-direction: column;
+        gap: 1.1rem;
+    }
+
+    .work-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+        gap: 1rem;
+    }
+
+    .work-header h2 {
+        font-family: var(--font-mono);
+        font-size: 0.8rem;
+        font-weight: 500;
+        letter-spacing: 0.04em;
+        text-transform: uppercase;
+        color: var(--text-muted);
+    }
+
+    .work-all {
+        font-family: var(--font-mono);
+        font-size: 0.8rem;
+        color: var(--accent-color);
+    }
+
+    .work-all:hover {
+        color: var(--accent-hover);
+        text-decoration: underline;
+        text-underline-offset: 3px;
+    }
+
+    .work-list {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 1px;
+        background: var(--border-color);
+        border: 1px solid var(--border-color);
+        border-radius: var(--border-radius);
+        overflow: hidden;
+    }
+
+    .work-item {
+        background: var(--bg-surface);
+        padding: 1.25rem 1.35rem;
+        display: flex;
+        flex-direction: column;
+        gap: 0.55rem;
+        color: inherit;
+        transition: background-color 0.15s ease;
+    }
+
+    .work-item:hover {
+        background: var(--bg-surface-hover);
+        color: inherit;
+    }
+
+    .work-item-top {
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+        gap: 0.5rem;
+    }
+
+    .work-name {
+        font-size: 0.98rem;
+        font-weight: 600;
+        color: var(--text-primary);
+    }
+
+    .work-arrow {
+        font-family: var(--font-mono);
+        font-size: 0.82rem;
+        color: var(--text-muted);
+        transition: color 0.15s ease;
+    }
+
+    .work-item:hover .work-arrow {
+        color: var(--accent-color);
+    }
+
+    .work-summary {
+        font-size: 0.86rem;
         line-height: 1.55;
         color: var(--text-secondary);
+        flex: 1;
+    }
+
+    .work-meta {
+        font-family: var(--font-mono);
+        font-size: 0.72rem;
+        color: var(--text-muted);
+        padding-top: 0.25rem;
     }
 
     @media (max-width: 768px) {
-        .profile-card {
+        .profile-hero {
             grid-template-columns: 1fr;
-            text-align: center;
             gap: 1.5rem;
         }
 
-        .title {
-            justify-content: center;
+        .avatar-wrap {
+            justify-content: flex-start;
         }
 
         .avatar {
-            width: min(210px, 60vw);
+            width: 140px;
         }
 
-        .description {
-            margin: 0 auto;
-        }
-
-        .actions,
-        .social-links {
-            justify-content: center;
-        }
-
-        .focus-band {
+        .work-list {
             grid-template-columns: 1fr;
-        }
-
-        .focus-item + .focus-item {
-            border-left: none;
-            border-top: 1px solid var(--border-color);
         }
     }
 
     @media (max-width: 640px) {
         .hero {
-            padding-top: 1.25rem;
-            padding-bottom: 2rem;
+            padding-top: 1.75rem;
+            padding-bottom: 2.5rem;
         }
 
-        .description {
-            text-align: left;
-            font-size: 0.95rem;
+        .hero-stack {
+            gap: 2.25rem;
         }
 
         .actions {
