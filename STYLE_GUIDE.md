@@ -81,7 +81,7 @@ Reserve status indicators strictly for real live telemetry (e.g., `/status` and 
   * **Primary:** `background: var(--btn-primary-bg)` (`#f8fafc`), `color: var(--btn-primary-text)` (`#020617`), `font-weight: 600`, hover `var(--btn-primary-hover)`.
   * **Secondary:** `background: var(--bg-surface)`, `border: 1px solid var(--border-color)`, `color: var(--text-primary)`, hover `border-color: var(--border-strong)`.
   * **Project/External Links:** Prefer inline monospace links (`domain ↗`) over stacked primary CTA buttons.
-* **Stack Metadata & Topology:** Render tech stacks as plain `·`-separated `--font-mono` text rather than pill chips, and keep architecture flows compact in a single monospace `.topology-block`.
+* **Stack Metadata & Diagrams:** Render tech stacks as plain `·`-separated `--font-mono` text rather than pill chips. Architecture diagrams (`.arch-diagram`) on `/projects/` use responsive CSS flexbox node-and-arrow diagrams (`.flow-linear`, `.flow-branch`) with `var(--border-radius)` corners and `--font-mono` node eyebrows that stack vertically on mobile.
 * **Icons:** Inline SVGs (e.g., `16px–18px` with `fill="currentColor"`) rather than adding external icon font CDNs.
 
 ---
