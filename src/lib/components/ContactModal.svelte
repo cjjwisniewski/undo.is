@@ -254,9 +254,9 @@
     position: fixed;
     inset: 0;
     z-index: 500;
-    background: rgba(2, 6, 23, 0.78);
-    backdrop-filter: blur(6px);
-    -webkit-backdrop-filter: blur(6px);
+    background: rgba(20, 24, 31, 0.45);
+    backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
     display: flex;
     align-items: center;
     justify-content: center;
@@ -267,9 +267,9 @@
   .modal-dialog {
     width: 100%;
     max-width: 560px;
-    background: rgba(15, 23, 42, 0.96);
-    border: 1px solid var(--border-color);
-    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
+    background: var(--bg-surface);
+    border: 1px solid var(--border-strong);
+    box-shadow: 0 20px 50px rgba(20, 24, 31, 0.18);
     display: flex;
     flex-direction: column;
     gap: 1.25rem;
@@ -352,8 +352,8 @@
     width: 100%;
     padding: 0.65rem 0.8rem;
     border-radius: var(--border-radius);
-    border: 1px solid var(--border-color);
-    background: var(--bg-color);
+    border: 1px solid var(--border-strong);
+    background: var(--bg-elevated);
     color: var(--text-primary);
     font: inherit;
     font-size: 0.92rem;
@@ -386,9 +386,9 @@
   }
 
   .form-error {
-    color: #f87171;
-    background: rgba(239, 68, 68, 0.12);
-    border: 1px solid rgba(239, 68, 68, 0.3);
+    color: var(--status-err);
+    background: var(--status-err-bg);
+    border: 1px solid var(--status-err-border);
     border-radius: var(--border-radius);
     padding: 0.65rem 0.85rem;
     font-size: 0.88rem;
@@ -405,7 +405,7 @@
     font-family: var(--font-mono);
     font-size: 0.8rem;
     font-weight: 500;
-    color: #4ade80;
+    color: var(--status-ok);
     letter-spacing: 0.02em;
   }
 

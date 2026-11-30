@@ -164,30 +164,30 @@
                 <a href="/projects/" class="work-all">All projects →</a>
             </div>
 
-            <div class="work-list">
+            <div class="work-index">
                 {#each selectedWork as item}
                     {#if item.external}
                         <a
                             href={item.href}
                             target="_blank"
                             rel="noopener noreferrer"
-                            class="work-item"
+                            class="work-row"
                         >
-                            <div class="work-item-top">
-                                <span class="work-name">{item.name}</span>
+                            <span class="work-name">{item.name}</span>
+                            <span class="work-summary">{item.summary}</span>
+                            <span class="work-meta">
+                                <span>{item.meta}</span>
                                 <span class="work-arrow" aria-hidden="true">↗</span>
-                            </div>
-                            <p class="work-summary">{item.summary}</p>
-                            <span class="work-meta">{item.meta}</span>
+                            </span>
                         </a>
                     {:else}
-                        <a href={item.href} class="work-item">
-                            <div class="work-item-top">
-                                <span class="work-name">{item.name}</span>
+                        <a href={item.href} class="work-row">
+                            <span class="work-name">{item.name}</span>
+                            <span class="work-summary">{item.summary}</span>
+                            <span class="work-meta">
+                                <span>{item.meta}</span>
                                 <span class="work-arrow" aria-hidden="true">→</span>
-                            </div>
-                            <p class="work-summary">{item.summary}</p>
-                            <span class="work-meta">{item.meta}</span>
+                            </span>
                         </a>
                     {/if}
                 {/each}
@@ -386,67 +386,58 @@
         text-underline-offset: 3px;
     }
 
-    .work-list {
-        display: grid;
-        grid-template-columns: repeat(3, minmax(0, 1fr));
-        gap: 1px;
-        background: var(--border-color);
-        border: 1px solid var(--border-color);
-        border-radius: var(--border-radius);
-        overflow: hidden;
-    }
-
-    .work-item {
-        background: var(--bg-surface);
-        padding: 1.25rem 1.35rem;
+    .work-index {
         display: flex;
         flex-direction: column;
-        gap: 0.55rem;
+        border-top: 1px solid var(--border-color);
+    }
+
+    .work-row {
+        display: grid;
+        grid-template-columns: 165px minmax(0, 1fr) auto;
+        align-items: baseline;
+        gap: 0.45rem 1.5rem;
+        padding: 1rem 0.5rem;
+        border-bottom: 1px solid var(--border-color);
         color: inherit;
         transition: background-color 0.15s ease;
     }
 
-    .work-item:hover {
+    .work-row:hover {
         background: var(--bg-surface-hover);
         color: inherit;
     }
 
-    .work-item-top {
-        display: flex;
-        justify-content: space-between;
-        align-items: baseline;
-        gap: 0.5rem;
-    }
-
     .work-name {
-        font-size: 0.98rem;
+        font-family: var(--font-serif);
+        font-size: 1.02rem;
         font-weight: 600;
         color: var(--text-primary);
     }
 
-    .work-arrow {
+    .work-summary {
+        font-size: 0.9rem;
+        line-height: 1.5;
+        color: var(--text-secondary);
+    }
+
+    .work-meta {
+        display: inline-flex;
+        align-items: baseline;
+        gap: 0.55rem;
         font-family: var(--font-mono);
-        font-size: 0.82rem;
+        font-size: 0.74rem;
+        color: var(--text-muted);
+        white-space: nowrap;
+    }
+
+    .work-arrow {
         color: var(--text-muted);
         transition: color 0.15s ease;
     }
 
-    .work-item:hover .work-arrow {
+    .work-row:hover .work-arrow {
         color: var(--accent-color);
-    }
-
-    .work-summary {
-        font-size: 0.86rem;
-        line-height: 1.55;
-        color: var(--text-secondary);
-        flex: 1;
-    }
-
-    .work-meta {
-        font-family: var(--font-mono);
-        font-size: 0.72rem;
-        color: var(--text-muted);
-        padding-top: 0.25rem;
     }
 
     @media (max-width: 768px) {
@@ -463,8 +454,14 @@
             width: 140px;
         }
 
-        .work-list {
+        .work-row {
             grid-template-columns: 1fr;
+            gap: 0.35rem;
+            padding: 1rem 0.25rem;
+        }
+
+        .work-meta {
+            padding-top: 0.15rem;
         }
     }
 

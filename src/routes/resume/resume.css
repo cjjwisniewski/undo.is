@@ -102,8 +102,9 @@ body #resume {
     max-width: 210mm;
     margin: auto;
     background: #ffffff;
+    border: 1px solid var(--border-color);
     border-radius: var(--border-radius);
-    box-shadow: 0 14px 36px rgba(0, 0, 0, 0.45);
+    box-shadow: 0 8px 28px rgba(20, 24, 31, 0.08);
     padding: 1.25em 0;
     display: grid;
     grid-gap: 5px;
@@ -127,7 +128,8 @@ print {
         width: 210mm;
         max-width: 210mm;
         background: #ffffff;
-        box-shadow: 0 14px 36px rgba(0, 0, 0, 0.45);
+        border: 1px solid var(--border-color);
+        box-shadow: 0 8px 28px rgba(20, 24, 31, 0.08);
         padding: 1em 0em 1em 0em;
         margin: auto;
         display: grid;
@@ -840,7 +842,7 @@ print {
         justify-content: stretch;
         padding: 0.65rem 0.75rem;
         border-radius: var(--border-radius);
-        background: rgba(15, 23, 42, 0.9);
+        background: var(--nav-bg);
         backdrop-filter: blur(12px);
         -webkit-backdrop-filter: blur(12px);
         border: 1px solid var(--border-color);
@@ -858,27 +860,26 @@ print {
     align-items: center;
     justify-content: center;
     gap: 0.5rem;
-    padding: 0.6rem 1.15rem;
+    padding: 0.58rem 1.15rem;
     border-radius: var(--border-radius);
     font-weight: 600;
-    font-family: 'Inter', sans-serif;
-    font-size: 0.92rem;
+    font-family: var(--font-sans);
+    font-size: 0.9rem;
     cursor: pointer;
     text-shadow: none;
-    transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+    transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
 }
 
 #resume .btn-download {
-    background-color: var(--accent-color);
-    border: 1px solid var(--accent-color);
-    color: var(--c-slate-950);
+    background-color: var(--btn-primary-bg);
+    border: 1px solid var(--btn-primary-bg);
+    color: var(--btn-primary-text);
 }
 
 #resume .btn-download:hover {
-    background-color: var(--accent-hover);
-    border-color: var(--accent-hover);
-    color: var(--c-slate-950);
-    box-shadow: 0 4px 14px rgba(56, 189, 248, 0.3);
+    background-color: var(--btn-primary-hover);
+    border-color: var(--btn-primary-hover);
+    color: var(--btn-primary-text);
 }
 
 #resume .btn-print {
@@ -889,15 +890,8 @@ print {
 
 #resume .btn-print:hover {
     background-color: var(--bg-surface-hover);
-    border-color: var(--accent-color);
+    border-color: var(--border-strong);
     color: var(--text-primary);
-}
-
-@media (hover: hover) {
-    #resume .btn-download:hover,
-    #resume .btn-print:hover {
-        transform: translateY(-1px);
-    }
 }
 
 #resume .btn-download svg,

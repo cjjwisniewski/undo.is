@@ -251,18 +251,21 @@
   }
 
   .banner.operational {
-    border-color: rgba(34, 197, 94, 0.4);
-    color: #4ade80;
+    border-color: var(--status-ok-border);
+    background: var(--status-ok-bg);
+    color: var(--status-ok);
   }
 
   .banner.degraded {
-    border-color: rgba(245, 158, 11, 0.4);
-    color: #fbbf24;
+    border-color: var(--status-warn-border);
+    background: var(--status-warn-bg);
+    color: var(--status-warn);
   }
 
   .banner.offline {
-    border-color: rgba(239, 68, 68, 0.4);
-    color: #f87171;
+    border-color: var(--status-err-border);
+    background: var(--status-err-bg);
+    color: var(--status-err);
   }
 
   .grid {
@@ -310,13 +313,13 @@
   }
 
   .badge.online {
-    background: rgba(34, 197, 94, 0.15);
-    color: #4ade80;
+    background: var(--status-ok-bg);
+    color: var(--status-ok);
   }
 
   .badge.offline {
-    background: rgba(239, 68, 68, 0.15);
-    color: #f87171;
+    background: var(--status-err-bg);
+    color: var(--status-err);
   }
 
   .dot {
@@ -353,7 +356,7 @@
 
   .stale-note,
   .refresh-error {
-    color: #f87171;
+    color: var(--status-err);
     margin-left: 0.25rem;
   }
 

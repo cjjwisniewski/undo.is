@@ -6,9 +6,9 @@ This document defines the visual, structural, and code conventions for **undo.is
 
 ## 1. Visual Identity & Aesthetic
 
-* **Theme:** Dark-only, architectural slate aesthetic (`#020617` canvas with a `48px` architectural grid in `body::before`, no ambient glow blobs) paired with hairline rules, flat solid surfaces (`#0b1120`), sharp `4px` corners, IBM Plex typography, high-contrast neutral primary actions (`#f8fafc` on `#020617`), and restrained sky-blue (`#38bdf8`) accents for links and active indicators.
+* **Theme:** Warm architectural drafting-paper light theme (`#f5f3ee` canvas with a `48px` graphite drafting grid in `body::before`) paired with hairline rules, flat warm-white surfaces (`#fbfaf7`), sharp `4px` corners, IBM Plex Serif/Sans/Mono typography, ink-black primary actions (`#14181f`), and blueprint cobalt (`#0369a1`) accents for links and active indicators.
 * **Brand & Logo:**
-  * **Navbar:** Uses the full Cloud + `UNDO` lockup (`src/lib/undo-lockup.png` imported via `vite-imagetools` `?w=240&format=webp`, `38px` height on desktop / `32px` on mobile) in `#f8fafc` + `#38bdf8`.
+  * **Navbar:** Uses the dark-ink Cloud + `UNDO` lockup (`src/lib/undo-lockup-light.png` imported via `vite-imagetools` `?w=240&format=webp`, `38px` height on desktop / `32px` on mobile) in `#14181f` + `#0369a1`.
   * **Favicon:** Uses the tightly cropped Cloud + Undo-Arrow mark (`static/favicon.png`, `128×128`) in `#64748b` + `#0ea5e9` for legibility on both light and dark browser tabs.
   * **Resume:** Keep the resume sheet (`/resume/`) text-only; `@media print` hides `.navbar` and `.site-footer` in `resume.pdf`.
 * **Tone:** Clean, restrained, engineering-focused. Avoid heavy gradients, neon clutter, or gratuitous animations.

@@ -187,7 +187,7 @@
     align-items: center;
     gap: 1.25rem;
     flex-wrap: wrap;
-    border-color: rgba(56, 189, 248, 0.45);
+    border-color: rgba(3, 105, 161, 0.45);
   }
 
   .redirect-copy {

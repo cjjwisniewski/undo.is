@@ -1,5 +1,8 @@
 <script lang="ts">
   import { page } from "$app/state";
+  import "@fontsource/ibm-plex-serif/500.css";
+  import "@fontsource/ibm-plex-serif/600.css";
+  import "@fontsource/ibm-plex-serif/700.css";
   import "@fontsource/ibm-plex-sans/400.css";
   import "@fontsource/ibm-plex-sans/500.css";
   import "@fontsource/ibm-plex-sans/600.css";
@@ -8,7 +11,7 @@
   import "@fontsource/ibm-plex-mono/500.css";
   import ContactModal from "$lib/components/ContactModal.svelte";
   import { openContactModal } from "$lib/contactModal.svelte";
-  import undoLockup from "$lib/undo-lockup.png?w=240&format=webp";
+  import undoLockup from "$lib/undo-lockup-light.png?w=240&format=webp";
   import "../app.css";
   let { children } = $props();
 </script>

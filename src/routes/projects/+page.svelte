@@ -416,15 +416,15 @@
   }
 
   .live-telemetry.operational .telemetry-dot {
-    background: #4ade80;
+    background: var(--status-ok);
   }
 
   .live-telemetry.degraded .telemetry-dot {
-    background: #fbbf24;
+    background: var(--status-warn);
   }
 
   .live-telemetry.offline .telemetry-dot {
-    background: #f87171;
+    background: var(--status-err);
   }
 
   .project-body {
@@ -491,7 +491,7 @@
   }
 
   .flow-node.accent {
-    border-color: rgba(56, 189, 248, 0.45);
+    border-color: rgba(3, 105, 161, 0.45);
   }
 
   .flow-source {
@@ -600,7 +600,7 @@
     }
 
     .flow-branch-row {
-      border-left: 2px solid rgba(56, 189, 248, 0.3);
+      border-left: 2px solid rgba(3, 105, 161, 0.32);
       padding-left: 0.65rem;
     }
 
