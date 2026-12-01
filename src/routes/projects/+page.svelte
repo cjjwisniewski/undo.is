@@ -1,7 +1,7 @@
 <script lang="ts">
   import { onMount } from "svelte";
-  import seekerPreviewWebp from "$lib/screenshots/seeker-watchlist.png?w=960&format=webp";
-  import seekerPreviewPng from "$lib/screenshots/seeker-watchlist.png?w=960&format=png";
+  import seekerPreviewWebp from "$lib/screenshots/seeker-watchlist.png?w=1280&format=webp";
+  import seekerPreviewPng from "$lib/screenshots/seeker-watchlist.png?w=1280&format=png";
 
   interface ProjectLink {
     label: string;
@@ -335,15 +335,15 @@
                     <img
                       src={seekerPreviewPng}
                       alt="Seeker multi-marketplace watchlist showing card availability and pricing across international vendors"
-                      width="960"
-                      height="600"
+                      width="1280"
+                      height="800"
                       loading="lazy"
                       decoding="async"
                     />
                   </picture>
                 </a>
                 <figcaption class="figure-caption">
-                  <span>Seeker watchlist ledger across 9 marketplaces</span>
+                  <span>Seeker multi-marketplace watchlist ledger</span>
                   <a
                     href="https://seeker.cityoftraitors.com/demo"
                     target="_blank"
