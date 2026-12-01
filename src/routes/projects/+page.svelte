@@ -1,5 +1,7 @@
 <script lang="ts">
   import { onMount } from "svelte";
+  import seekerPreviewWebp from "$lib/screenshots/seeker-watchlist.png?w=960&format=webp";
+  import seekerPreviewPng from "$lib/screenshots/seeker-watchlist.png?w=960&format=png";
 
   interface ProjectLink {
     label: string;
@@ -319,6 +321,38 @@
                   {/each}
                 </div>
               </div>
+
+              <figure class="project-figure">
+                <a
+                  href="https://seeker.cityoftraitors.com/demo"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="figure-link"
+                  aria-label="Open interactive Seeker demo sandbox in a new tab"
+                >
+                  <picture>
+                    <source srcset={seekerPreviewWebp} type="image/webp" />
+                    <img
+                      src={seekerPreviewPng}
+                      alt="Seeker multi-marketplace watchlist showing card availability and pricing across international vendors"
+                      width="960"
+                      height="600"
+                      loading="lazy"
+                      decoding="async"
+                    />
+                  </picture>
+                </a>
+                <figcaption class="figure-caption">
+                  <span>Seeker watchlist ledger across 9 marketplaces</span>
+                  <a
+                    href="https://seeker.cityoftraitors.com/demo"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    Launch /demo <span aria-hidden="true">↗</span>
+                  </a>
+                </figcaption>
+              </figure>
             {:else if project.id === "status"}
               <div class="arch-diagram" aria-label="undo.is status architecture: Local host sends signed heartbeats to Cloudflare Workers and KV for edge status, while Telegraf ships metrics to InfluxDB 2.7 and Grafana.">
                 <div class="flow-branch">
@@ -641,6 +675,68 @@
     justify-content: center;
     color: var(--accent-color);
     flex-shrink: 0;
+  }
+
+  .project-figure {
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    background: var(--bg-surface);
+    border: 1px solid var(--border-color);
+    border-radius: var(--border-radius);
+    overflow: hidden;
+  }
+
+  .figure-link {
+    display: block;
+    line-height: 0;
+    border-bottom: 1px solid var(--border-color);
+    overflow: hidden;
+  }
+
+  .figure-link picture {
+    display: block;
+  }
+
+  .figure-link img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 10;
+    object-fit: cover;
+    object-position: top center;
+    transition: opacity 0.15s ease;
+  }
+
+  @media (hover: hover) {
+    .figure-link:hover img {
+      opacity: 0.94;
+    }
+  }
+
+  .figure-caption {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 0.5rem 1rem;
+    flex-wrap: wrap;
+    padding: 0.55rem 0.85rem;
+    background: var(--bg-inset);
+    font-family: var(--font-mono);
+    font-size: 0.74rem;
+    line-height: 1.45;
+    color: var(--text-muted);
+  }
+
+  .figure-caption a {
+    color: var(--accent-color);
+    white-space: nowrap;
+  }
+
+  .figure-caption a:hover {
+    color: var(--accent-hover);
+    text-decoration: underline;
+    text-underline-offset: 3px;
   }
 
   .project-details {
