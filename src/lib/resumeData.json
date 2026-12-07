@@ -211,7 +211,7 @@
         "dates": "November 2026 to Present",
         "description-bullets": [
           {
-            "bullet": "Built a Premodern and Legacy Magic: the Gathering matchup matrix, field-weighted performance (P_field) engine, and versioned 75-card decklist tracker on Azure Functions (Python 3.11), Azure Table Storage, and Terraform."
+            "bullet": "Built a Premodern and Legacy Magic: the Gathering matchup matrix, field-weighted win-rate engine, and versioned 75-card decklist tracker on Azure Functions (Python 3.11), Azure Table Storage, and Terraform."
           },
           {
             "bullet": "Exposed an authenticated Streamable HTTP MCP server (/mcp) behind Azure APIM using SHA-256-hashed personal API tokens, enforcing row-level user_id isolation at the gateway and token layer rather than trusting LLM tool arguments."

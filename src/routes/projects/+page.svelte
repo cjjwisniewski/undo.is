@@ -143,11 +143,11 @@
       name: "Lattice",
       tagline: "Field-weighted MTG matchup matrix, decklist tracker & MCP server",
       summary:
-        "A Premodern and Legacy Magic: the Gathering matchup matrix, field-weighted performance (P_field) engine, and versioned 75-card decklist tracker. Built as an offline-capable PWA with a public /meta snapshot, a seeded /demo sandbox, and an authenticated MCP server for AI clients.",
+        "A Premodern and Legacy Magic: the Gathering matchup matrix, field-weighted win-rate engine, and versioned 75-card decklist tracker. Built as an offline-capable PWA with a public /meta snapshot, a seeded /demo sandbox, and an authenticated MCP server for AI clients.",
       details: [
         {
           label: "Field-weighted analytics",
-          text: "Computes P_field performance against MTGTop8 metagame shares, resolves archetypes and Scryfall card dictionaries canonically, and groups co-occurring decklist edits into Package Deltas to avoid confounding-variable attribution."
+          text: "Computes win rates weighted against MTGTop8 metagame shares, normalizes archetypes and Scryfall card names, and groups co-occurring decklist edits together to avoid confounding-variable attribution."
         },
         {
           label: "MCP server & identity isolation",
