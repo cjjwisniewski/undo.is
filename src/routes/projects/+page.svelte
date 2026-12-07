@@ -137,6 +137,42 @@
       ]
     },
     {
+      id: "lattice",
+      name: "Lattice",
+      tagline: "Field-weighted MTG matchup matrix, decklist tracker & MCP server",
+      summary:
+        "A Premodern and Legacy Magic: the Gathering matchup matrix, field-weighted performance (P_field) engine, and versioned 75-card decklist tracker. Built as an offline-capable PWA with a public /meta snapshot, a seeded /demo sandbox, and an authenticated MCP server for AI clients.",
+      details: [
+        {
+          label: "Field-weighted analytics",
+          text: "Computes P_field performance against MTGTop8 metagame shares, resolves archetypes and Scryfall card dictionaries canonically, and groups co-occurring decklist edits into Package Deltas to avoid confounding-variable attribution."
+        },
+        {
+          label: "MCP server & identity isolation",
+          text: "Exposes a Streamable HTTP JSON-RPC 2.0 MCP endpoint (/mcp) behind Azure APIM with SHA-256-hashed personal Bearer tokens, resolving user_id strictly from the validated token or APIM header rather than LLM tool arguments."
+        },
+        {
+          label: "Offline PWA & demo sandbox",
+          text: "SvelteKit PWA queues match results offline with client_id idempotency so retries never create duplicate records, alongside a zero-auth /demo matrix with local round logging."
+        }
+      ],
+      stack: [
+        "Azure Functions",
+        "Azure APIM",
+        "Table Storage",
+        "MCP",
+        "Terraform",
+        "SvelteKit",
+        "Python"
+      ],
+      links: [
+        { label: "Interactive Demo", href: "https://lattice.cityoftraitors.com/demo", external: true },
+        { label: "Metagame Snapshot", href: "https://lattice.cityoftraitors.com/meta", external: true },
+        { label: "lattice.cityoftraitors.com", href: "https://lattice.cityoftraitors.com", external: true },
+        { label: "GitHub", href: "https://github.com/cjjwisniewski/lattice.cityoftraitors.com", external: true }
+      ]
+    },
+    {
       id: "status",
       name: "undo.is Status",
       tagline: "Outage-proof homelab telemetry & edge status API",
@@ -212,6 +248,19 @@
             position: 2,
             item: {
               "@type": "SoftwareSourceCode",
+              name: "Lattice",
+              description: "Field-weighted MTG matchup matrix, offline PWA, and identity-isolated MCP server on Azure Functions and Terraform.",
+              url: "https://lattice.cityoftraitors.com",
+              codeRepository: "https://github.com/cjjwisniewski/lattice.cityoftraitors.com",
+              programmingLanguage: ["Python", "TypeScript"],
+              author: { "@id": "https://www.undo.is/#person" }
+            }
+          },
+          {
+            "@type": "ListItem",
+            position: 3,
+            item: {
+              "@type": "SoftwareSourceCode",
               name: "undo.is Status",
               description: "Outage-proof homelab telemetry and edge status API backed by Cloudflare Workers, Workers KV, Telegraf, InfluxDB 2.7, and Grafana.",
               url: "https://www.undo.is/status/",
@@ -221,7 +270,7 @@
           },
           {
             "@type": "ListItem",
-            position: 3,
+            position: 4,
             item: {
               "@type": "WebSite",
               name: "City of Traitors",
@@ -232,7 +281,7 @@
           },
           {
             "@type": "ListItem",
-            position: 4,
+            position: 5,
             item: {
               "@type": "SoftwareSourceCode",
               name: "Pitt Imps",

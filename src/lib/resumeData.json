@@ -203,6 +203,23 @@
             "bullet": "Added a containerized European scraper routed through a WireGuard EU VPN sidecar, paired with a SvelteKit frontend, an isolated client-side /demo sandbox, and Discord alert workflows."
           }
         ]
+      },
+      {
+        "company": "Lattice (lattice.cityoftraitors.com)",
+        "location": "Pittsburgh, PA",
+        "title": "Creator & Maintainer",
+        "dates": "November 2026 to Present",
+        "description-bullets": [
+          {
+            "bullet": "Built a Premodern and Legacy Magic: the Gathering matchup matrix, field-weighted performance (P_field) engine, and versioned 75-card decklist tracker on Azure Functions (Python 3.11), Azure Table Storage, and Terraform."
+          },
+          {
+            "bullet": "Exposed an authenticated Streamable HTTP MCP server (/mcp) behind Azure APIM using SHA-256-hashed personal API tokens, enforcing row-level user_id isolation at the gateway and token layer rather than trusting LLM tool arguments."
+          },
+          {
+            "bullet": "Shipped an offline-capable SvelteKit PWA with idempotent client_id match logging, MTGTop8 metagame scraping, Scryfall card normalization, and a seeded /demo mode."
+          }
+        ]
       }
     ]
   },

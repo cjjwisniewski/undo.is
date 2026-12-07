@@ -31,6 +31,13 @@
             external: false
         },
         {
+            name: "Lattice",
+            meta: "Azure · MCP · SvelteKit",
+            summary: "Field-weighted MTG matchup matrix, offline PWA, and identity-isolated MCP server.",
+            href: "/projects/#lattice",
+            external: false
+        },
+        {
             name: "undo.is Status",
             meta: "Cloudflare Workers · KV · Grafana",
             summary: "Outage-proof edge status API and homelab UPS/host telemetry pipeline.",
