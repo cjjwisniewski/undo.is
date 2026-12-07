@@ -18,4 +18,4 @@ Running backlog for frontend security, build pipeline, and CI/CD hardening in `/
 
 ## 3. Projects Page Visuals (`src/routes/projects/+page.svelte`)
 - [x] **Capture Seeker UI screenshot**: take a clean `1600x1000` (`16:10`, no browser chrome, personal Discord handle cropped/hidden) screenshot of Seeker's stock tracker or price history chart, save to `src/lib/screenshots/`, and embed via `vite-imagetools` (`?w=1280&format=webp`, `loading="lazy"`) as a `1px`-bordered editorial figure with a monospace caption
-- [ ] **Capture Grafana homelab/UPS dashboard screenshot**: take a clean `1280x800` (`16:10`) screenshot of the private Grafana host/UPS telemetry dashboard for the `undo.is Status` project entry and embed it in the same framed figure style (without mock browser dots or 3D device frames)
+- [x] **Capture Grafana homelab/UPS dashboard screenshot**: take a clean `1280x800` (`16:10`) screenshot of the private Grafana host/UPS telemetry dashboard for the `undo.is Status` project entry and embed it in the same framed figure style (without mock browser dots or 3D device frames)

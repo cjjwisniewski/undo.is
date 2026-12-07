@@ -2,6 +2,8 @@
   import { onMount } from "svelte";
   import seekerPreviewWebp from "$lib/screenshots/seeker-watchlist.png?w=1280&format=webp";
   import seekerPreviewPng from "$lib/screenshots/seeker-watchlist.png?w=1280&format=png";
+  import upsPreviewWebp from "$lib/screenshots/homelab-ups.png?w=1200&format=webp";
+  import upsPreviewPng from "$lib/screenshots/homelab-ups.png?w=1200&format=png";
 
   interface ProjectLink {
     label: string;
@@ -63,23 +65,6 @@
     }
   ];
 
-  const seekerFlow = [
-    { eyebrow: "EDGE & AUTH", title: "Azure APIM", subtitle: "Discord OAuth + JWT" },
-    { eyebrow: "COMPUTE", title: "Azure Functions", subtitle: "Python + WireGuard EU" },
-    { eyebrow: "STATE & QUEUES", title: "Table & Queue", subtitle: "ETag Price History" },
-    { eyebrow: "DELIVERY", title: "Discord Alerts", subtitle: "Restocks & Drops", accent: true }
-  ];
-
-  const statusBranches = [
-    [
-      { title: "Cloudflare Worker + KV", subtitle: "Outage-Proof Edge Status API", accent: true },
-      { title: "undo.is/status", subtitle: "Public Live Telemetry View" }
-    ],
-    [
-      { title: "Telegraf → InfluxDB 2.7", subtitle: "Time-Series Host & UPS Metrics" },
-      { title: "Grafana + Discord", subtitle: "Dashboards & Incident Alerts" }
-    ]
-  ];
 
   interface StatusSummary {
     overall: "operational" | "degraded" | "offline";
@@ -303,25 +288,6 @@
             <p class="project-summary">{project.summary}</p>
 
             {#if project.id === "seeker"}
-              <div class="arch-diagram" aria-label="Seeker architecture: Edge and Discord OAuth through Azure APIM to Azure Functions with WireGuard EU sidecar, Queue and Table Storage, and Discord alert delivery.">
-                <div class="flow-linear">
-                  {#each seekerFlow as node, i}
-                    <div class="flow-node" class:accent={node.accent}>
-                      <span class="node-eyebrow">{node.eyebrow}</span>
-                      <span class="node-title">{node.title}</span>
-                      <span class="node-subtitle">{node.subtitle}</span>
-                    </div>
-                    {#if i < seekerFlow.length - 1}
-                      <div class="flow-arrow" aria-hidden="true">
-                        <svg width="16" height="16" viewBox="0 0 18 18" fill="none">
-                          <path d="M3 9H14M14 9L9.5 4.5M14 9L9.5 13.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
-                        </svg>
-                      </div>
-                    {/if}
-                  {/each}
-                </div>
-              </div>
-
               <figure class="project-figure">
                 <a
                   href="https://seeker.cityoftraitors.com/demo"
@@ -354,41 +320,31 @@
                 </figcaption>
               </figure>
             {:else if project.id === "status"}
-              <div class="arch-diagram" aria-label="undo.is status architecture: Local host sends signed heartbeats to Cloudflare Workers and KV for edge status, while Telegraf ships metrics to InfluxDB 2.7 and Grafana.">
-                <div class="flow-branch">
-                  <div class="flow-node flow-source">
-                    <span class="node-eyebrow">HOMELAB HOST</span>
-                    <span class="node-title">Docker + UPS</span>
-                    <span class="node-subtitle">Signed Heartbeat</span>
-                  </div>
-
-                  <div class="flow-arrow flow-split-arrow" aria-hidden="true">
-                    <svg width="16" height="16" viewBox="0 0 18 18" fill="none">
-                      <path d="M3 9H14M14 9L9.5 4.5M14 9L9.5 13.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
-                    </svg>
-                  </div>
-
-                  <div class="flow-branches">
-                    {#each statusBranches as branch}
-                      <div class="flow-branch-row">
-                        {#each branch as node, i}
-                          <div class="flow-node compact" class:accent={node.accent}>
-                            <span class="node-title">{node.title}</span>
-                            <span class="node-subtitle">{node.subtitle}</span>
-                          </div>
-                          {#if i < branch.length - 1}
-                            <div class="flow-arrow" aria-hidden="true">
-                              <svg width="16" height="16" viewBox="0 0 18 18" fill="none">
-                                <path d="M3 9H14M14 9L9.5 4.5M14 9L9.5 13.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
-                              </svg>
-                            </div>
-                          {/if}
-                        {/each}
-                      </div>
-                    {/each}
-                  </div>
-                </div>
-              </div>
+              <figure class="project-figure">
+                <a
+                  href="/status/"
+                  class="figure-link"
+                  aria-label="Open live undo.is system status page"
+                >
+                  <picture>
+                    <source srcset={upsPreviewWebp} type="image/webp" />
+                    <img
+                      src={upsPreviewPng}
+                      alt="Grafana UPS and power monitoring dashboard showing online status, battery capacity, output load, and temperature history"
+                      width="1200"
+                      height="900"
+                      loading="lazy"
+                      decoding="async"
+                    />
+                  </picture>
+                </a>
+                <figcaption class="figure-caption">
+                  <span>UPS &amp; power telemetry in Grafana (Telegraf → InfluxDB 2.7)</span>
+                  <a href="/status/">
+                    Live /status/ <span aria-hidden="true">→</span>
+                  </a>
+                </figcaption>
+              </figure>
             {/if}
 
             {#if project.details}
@@ -597,86 +553,6 @@
     max-width: 62ch;
   }
 
-  .arch-diagram {
-    background: var(--bg-inset);
-    border: 1px solid var(--border-color);
-    border-radius: var(--border-radius);
-    padding: 0.85rem;
-  }
-
-  .flow-linear,
-  .flow-branch,
-  .flow-branch-row {
-    display: flex;
-    align-items: stretch;
-    gap: 0.4rem;
-  }
-
-  .flow-branches {
-    display: flex;
-    flex-direction: column;
-    gap: 0.5rem;
-    flex: 1;
-    min-width: 0;
-  }
-
-  .flow-node {
-    flex: 1;
-    min-width: 0;
-    background: var(--bg-surface);
-    border: 1px solid var(--border-color);
-    border-radius: var(--border-radius);
-    padding: 0.65rem 0.55rem;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    text-align: center;
-    gap: 0.2rem;
-  }
-
-  .flow-node.compact {
-    padding: 0.5rem 0.6rem;
-  }
-
-  .flow-node.accent {
-    border-color: rgba(3, 105, 161, 0.45);
-  }
-
-  .flow-source {
-    flex: 0 0 148px;
-  }
-
-  .node-eyebrow {
-    font-family: var(--font-mono);
-    font-size: 0.62rem;
-    font-weight: 500;
-    letter-spacing: 0.05em;
-    color: var(--accent-color);
-    text-transform: uppercase;
-  }
-
-  .node-title {
-    font-size: 0.8rem;
-    font-weight: 600;
-    color: var(--text-primary);
-    line-height: 1.25;
-  }
-
-  .node-subtitle {
-    font-size: 0.7rem;
-    color: var(--text-muted);
-    line-height: 1.25;
-  }
-
-  .flow-arrow {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    color: var(--accent-color);
-    flex-shrink: 0;
-  }
-
   .project-figure {
     margin: 0;
     display: flex;
@@ -793,30 +669,6 @@
     .projects-page {
       padding: 1.75rem 1rem 3rem;
       gap: 2.25rem;
-    }
-
-    .flow-linear,
-    .flow-branch,
-    .flow-branch-row {
-      flex-direction: column;
-      gap: 0.35rem;
-    }
-
-    .flow-source {
-      flex: 1 1 auto;
-    }
-
-    .flow-branches {
-      gap: 0.75rem;
-    }
-
-    .flow-branch-row {
-      border-left: 2px solid rgba(3, 105, 161, 0.32);
-      padding-left: 0.65rem;
-    }
-
-    .flow-arrow svg {
-      transform: rotate(90deg);
     }
   }
 </style>
