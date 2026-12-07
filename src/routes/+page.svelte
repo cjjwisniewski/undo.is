@@ -73,6 +73,18 @@
                 url: "https://www.undo.is/",
                 email: `mailto:${email}`,
                 image: "https://www.undo.is/og-card.png",
+                worksFor: {
+                    "@type": "Organization",
+                    name: "First National Bank"
+                },
+                alumniOf: {
+                    "@type": "CollegeOrUniversity",
+                    name: "Saint Vincent College"
+                },
+                homeLocation: {
+                    "@type": "Place",
+                    name: "Pittsburgh, PA"
+                },
                 knowsAbout: [
                     "Cloud Platform Architecture",
                     "Amazon Web Services (AWS)",

@@ -182,10 +182,69 @@
 
   const breadcrumbJsonLd = `<script type="application/ld+json">${JSON.stringify({
     "@context": "https://schema.org",
-    "@type": "BreadcrumbList",
-    itemListElement: [
-      { "@type": "ListItem", position: 1, name: "Home", item: "https://www.undo.is/" },
-      { "@type": "ListItem", position: 2, name: "Projects", item: "https://www.undo.is/projects/" }
+    "@graph": [
+      {
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          { "@type": "ListItem", position: 1, name: "Home", item: "https://www.undo.is/" },
+          { "@type": "ListItem", position: 2, name: "Projects", item: "https://www.undo.is/projects/" }
+        ]
+      },
+      {
+        "@type": "ItemList",
+        name: "Personal & Community Systems",
+        itemListElement: [
+          {
+            "@type": "ListItem",
+            position: 1,
+            item: {
+              "@type": "SoftwareSourceCode",
+              name: "Seeker",
+              description: "Collectible card stock and historical pricing platform monitoring 9 international marketplaces on Azure Functions and Terraform.",
+              url: "https://seeker.cityoftraitors.com",
+              codeRepository: "https://github.com/cjjwisniewski/seeker.cityoftraitors.com",
+              programmingLanguage: ["Python", "TypeScript"],
+              author: { "@id": "https://www.undo.is/#person" }
+            }
+          },
+          {
+            "@type": "ListItem",
+            position: 2,
+            item: {
+              "@type": "SoftwareSourceCode",
+              name: "undo.is Status",
+              description: "Outage-proof homelab telemetry and edge status API backed by Cloudflare Workers, Workers KV, Telegraf, InfluxDB 2.7, and Grafana.",
+              url: "https://www.undo.is/status/",
+              codeRepository: "https://github.com/cjjwisniewski/undo.is_infra",
+              author: { "@id": "https://www.undo.is/#person" }
+            }
+          },
+          {
+            "@type": "ListItem",
+            position: 3,
+            item: {
+              "@type": "WebSite",
+              name: "City of Traitors",
+              description: "Premodern Magic: the Gathering tournament reports and editorial site.",
+              url: "https://cityoftraitors.com",
+              author: { "@id": "https://www.undo.is/#person" }
+            }
+          },
+          {
+            "@type": "ListItem",
+            position: 4,
+            item: {
+              "@type": "SoftwareSourceCode",
+              name: "Pitt Imps",
+              description: "Pittsburgh Premodern Magic: the Gathering community site.",
+              url: "https://pittimps.com",
+              codeRepository: "https://github.com/cjjwisniewski/pittimps.com",
+              programmingLanguage: "TypeScript",
+              author: { "@id": "https://www.undo.is/#person" }
+            }
+          }
+        ]
+      }
     ]
   })}<\/script>`;
 </script>
