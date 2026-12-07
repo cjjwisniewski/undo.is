@@ -49,10 +49,7 @@
   --font-sans: 'IBM Plex Sans', system-ui, -apple-system, sans-serif;
   --font-mono: 'IBM Plex Mono', ui-monospace, 'SFMono-Regular', Menlo, Monaco, Consolas, monospace;
 
-  /* Surface & Navigation Tokens */
-  --glass-bg: var(--bg-surface);
-  --glass-border: var(--border-color);
-  --glass-shadow: rgba(20, 24, 31, 0.12);
+  /* Navigation Token */
   --nav-bg: rgba(245, 243, 238, 0.92);
 }
 
@@ -166,7 +163,7 @@ button:focus-visible {
   width: 100%;
 }
 
-.glass-panel {
+.panel {
   background: var(--bg-surface);
   border: 1px solid var(--border-color);
   border-radius: var(--border-radius);
@@ -179,7 +176,7 @@ button:focus-visible {
     padding: 1rem;
   }
 
-  .glass-panel {
+  .panel {
     padding: 1.25rem;
   }
 }

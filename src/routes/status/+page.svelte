@@ -145,7 +145,7 @@
 
     {#if error}
       <p class="refresh-error" role="status" aria-live="polite">
-        Unable to refresh status ({error}) — showing last known state.
+        Unable to refresh status ({error}); showing last known state.
       </p>
     {/if}
 

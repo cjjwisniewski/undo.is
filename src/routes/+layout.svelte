@@ -58,9 +58,6 @@
   <div class="container footer-container">
     <span>© {new Date().getFullYear()} Cameron Wisniewski</span>
     <div class="footer-links">
-      <a href="/projects/">Projects</a>
-      <a href="/resume/">Resume</a>
-      <a href="/status/">Status</a>
       <a href="https://github.com/cjjwisniewski" target="_blank" rel="me noopener noreferrer">GitHub</a>
       <a href="https://linkedin.com/in/CameronWisniewski" target="_blank" rel="me noopener noreferrer">LinkedIn</a>
       <button type="button" class="footer-link-btn" onclick={() => openContactModal()}>Contact</button>

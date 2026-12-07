@@ -42,7 +42,7 @@
       context: "Crown Castle · 2024–2026",
       tagline: "Zero-downtime separation of a shared enterprise cloud platform",
       summary:
-        "Led the architectural separation of a shared enterprise cloud platform into three independently governed environments during a corporate divestment — defining IAM boundaries, network isolation, data ownership, and migration sequencing to eliminate cross-entity blast radius while maintaining 100% uptime.",
+        "Led the architectural separation of a shared enterprise cloud platform into three independently governed environments during a corporate divestment, defining IAM boundaries, network isolation, data ownership, and migration sequencing to eliminate cross-entity blast radius while maintaining uptime.",
       stack: ["AWS", "Multi-Account IAM", "Network Isolation", "Terraform"]
     },
     {
@@ -118,7 +118,7 @@
         },
         {
           label: "Security & demo sandbox",
-          text: "Defense-in-depth boundary via Azure APIM, Cloudflare edge CSP/HSTS transform rules, Discord OAuth2 with custom HS256 JWT validation, and IP-restricted compute provisioned in Terraform — paired with a localStorage-backed /demo mode."
+          text: "Defense-in-depth boundary via Azure APIM, Cloudflare edge CSP/HSTS transform rules, Discord OAuth2 with custom HS256 JWT validation, and IP-restricted compute provisioned in Terraform, paired with a localStorage-backed /demo mode."
         }
       ],
       stack: [

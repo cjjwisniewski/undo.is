@@ -19,41 +19,39 @@ This document defines the visual, structural, and code conventions for **undo.is
 
 Always reference the CSS custom properties defined in [src/app.css](src/app.css):
 
-| Token | Dark Value (Default) | Usage |
+| Token | Value | Usage |
 | :--- | :--- | :--- |
-| `--bg-color` | `#020617` (`--c-slate-950`) | Page background |
-| `--bg-surface` | `#0f172a` (`--c-slate-900`) | Solid inner cards, tags, secondary buttons |
-| `--bg-surface-hover` | `#1e293b` (`--c-slate-800`) | Hover state for solid surfaces |
-| `--bg-inset` | `rgba(2, 6, 23, 0.45)` | Nested diagram containers |
-| `--bg-elevated` | `rgba(15, 23, 42, 0.55)` | Nested highlight sub-cards |
-| `--text-primary` | `#f8fafc` (`--c-slate-50`) | Headings, primary labels, active nav links |
-| `--text-secondary` | `#cbd5e1` (`--c-slate-300`) | Body copy, descriptions, subtitles |
-| `--text-muted` | `#94a3b8` (`--c-slate-400`) | De-emphasized metadata, social links |
-| `--accent-color` | `#38bdf8` | Primary CTAs, eyebrows, active indicators, links |
-| `--accent-hover` | `#0ea5e9` | Hover state for accent elements |
-| `--border-color` | `#1e293b` (`--c-slate-800`) | Hairline dividers, secondary button borders, tags |
-| `--glass-bg` | `rgba(30, 41, 59, 0.4)` | `.glass-panel` background |
-| `--glass-border` | `rgba(255, 255, 255, 0.05)` | `.glass-panel` border |
-| `--glass-shadow` | `rgba(0, 0, 0, 0.5)` | Hover elevation shadow |
-| `--nav-bg` | `rgba(15, 23, 42, 0.8)` | Sticky header background |
+| `--bg-color` | `#f5f3ee` (`--c-paper-100`) | Page background |
+| `--bg-surface` | `#fbfaf7` (`--c-paper-50`) | Solid panels, secondary buttons |
+| `--bg-surface-hover` | `#eeebe3` (`--c-paper-200`) | Hover state for solid surfaces |
+| `--bg-inset` | `#ece9e0` (`--c-paper-300`) | Figure captions, inset areas |
+| `--bg-elevated` | `#ffffff` | Form inputs |
+| `--text-primary` | `#14181f` (`--c-ink-950`) | Headings, primary labels, active nav links |
+| `--text-secondary` | `#3f4754` (`--c-ink-700`) | Body copy, descriptions, subtitles |
+| `--text-muted` | `#646e7d` (`--c-ink-500`) | De-emphasized metadata, social links |
+| `--accent-color` | `#0369a1` | Links, active indicators |
+| `--accent-hover` | `#075985` | Hover state for accent elements |
+| `--border-color` | `#ddd8cc` (`--c-paper-400`) | Hairline dividers, secondary button borders |
+| `--border-strong` | `#c5bfb0` (`--c-paper-500`) | Avatar, dialog, and input borders |
+| `--nav-bg` | `rgba(245, 243, 238, 0.92)` | Sticky header background |
 
 ### Semantic Status Colors
 Reserve status indicators strictly for real live telemetry (e.g., `/status` and live host readouts on `/projects`) — do not add static `"Live"` or `"Available"` pills to project or domain cards.
-* **Online / Operational:** `#4ade80`
-* **Degraded:** `#fbbf24`
-* **Offline:** `#f87171`
+* **Online / Operational:** `#15803d` (`--status-ok`)
+* **Degraded:** `#b45309` (`--status-warn`)
+* **Offline:** `#b91c1c` (`--status-err`)
 
 ---
 
 ## 3. Typography
 
-* **Font Families:** `'IBM Plex Sans', system-ui, -apple-system, sans-serif` (`--font-sans`) and `'IBM Plex Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace` (`--font-mono`), self-hosted via `@fontsource/ibm-plex-sans` and `@fontsource/ibm-plex-mono` in [src/routes/+layout.svelte](src/routes/+layout.svelte).
-* **Headings (`h1`–`h6`):** `font-weight: 700`, `letter-spacing: -0.02em`, `color: var(--text-primary)`.
+* **Font Families:** `'IBM Plex Serif', Georgia, serif` (`--font-serif` for `h1`–`h2`), `'IBM Plex Sans', system-ui, -apple-system, sans-serif` (`--font-sans`), and `'IBM Plex Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace` (`--font-mono`), self-hosted via `@fontsource/*` in [src/routes/+layout.svelte](src/routes/+layout.svelte).
+* **Headings (`h1`–`h6`):** `font-weight: 600`, `letter-spacing: -0.015em` (`-0.01em` for `h3`–`h6`), `color: var(--text-primary)`.
   * Page `h1`: Use fluid sizing with `clamp(...)` (e.g., `clamp(1.85rem, 4vw, 2.5rem)`).
   * Section `h2`: `clamp(1.2rem, 2.5vw, 1.5rem)`, `line-height: 1.3`.
 * **Body Copy:** `line-height: 1.65`–`1.7`, `color: var(--text-secondary)`. Constrain long prose paragraphs to `max-width: 62ch` for readability.
 * **Metadata & Telemetry:** Use `--font-mono` with `font-variant-numeric: tabular-nums` for uptimes, timestamps, inline stack lists (`·`-separated), and direct links (`↗`).
-* **Links:** `color: var(--accent-color)`, `text-decoration: none`. Reserve `#38bdf8` for links, active nav borders, and subtle highlights rather than flooding pages with bright cyan buttons.
+* **Links:** `color: var(--accent-color)`, `text-decoration: none`. Reserve `#0369a1` for links and active nav borders rather than flooding pages with bright accent buttons.
 
 ---
 
@@ -74,14 +72,14 @@ Reserve status indicators strictly for real live telemetry (e.g., `/status` and 
 
 ## 5. Component & Surface Patterns
 
-* **Open Hairline Layout:** Prefer letting primary content sit directly on the gridded canvas separated by `1px solid var(--border-color)` rules (as on `/` and `/projects/`) rather than nesting cards inside cards.
-* **Flat Surfaces (`.glass-panel`):**
-  When a contained panel is needed (e.g., modals or standalone utility cards), use `.glass-panel` (`background: var(--bg-surface)`, `1px solid var(--border-color)`, `4px` radius). Avoid nested sub-card grids or decorative top-border accent stripes.
+* **Open Hairline Layout:** Prefer letting primary content sit directly on the gridded canvas separated by `1px solid var(--border-color)` rules (as on `/`, `/projects/`, and `/domains/`) rather than nesting cards inside cards.
+* **Flat Surfaces (`.panel`):**
+  When a contained panel is needed (e.g., modals or standalone utility cards), use `.panel` (`background: var(--bg-surface)`, `1px solid var(--border-color)`, `4px` radius). Avoid nested sub-card grids or decorative top-border accent stripes.
 * **Buttons & Action Links:**
-  * **Primary:** `background: var(--btn-primary-bg)` (`#f8fafc`), `color: var(--btn-primary-text)` (`#020617`), `font-weight: 600`, hover `var(--btn-primary-hover)`.
+  * **Primary:** `background: var(--btn-primary-bg)` (`#14181f`), `color: var(--btn-primary-text)` (`#f5f3ee`), `font-weight: 600`, hover `var(--btn-primary-hover)`.
   * **Secondary:** `background: var(--bg-surface)`, `border: 1px solid var(--border-color)`, `color: var(--text-primary)`, hover `border-color: var(--border-strong)`.
   * **Project/External Links:** Prefer inline monospace links (`domain ↗`) over stacked primary CTA buttons.
-* **Stack Metadata & Diagrams:** Render tech stacks as plain `·`-separated `--font-mono` text rather than pill chips. Architecture diagrams (`.arch-diagram`) on `/projects/` use responsive CSS flexbox node-and-arrow diagrams (`.flow-linear`, `.flow-branch`) with `var(--border-radius)` corners and `--font-mono` node eyebrows that stack vertically on mobile.
+* **Stack Metadata & Figures:** Render tech stacks as plain `·`-separated `--font-mono` text rather than pill chips. Project screenshots on `/projects/` use `1px`-bordered `.project-figure` frames (`16:10` `object-fit: cover`) with monospace captions.
 * **Icons:** Inline SVGs (e.g., `16px–18px` with `fill="currentColor"`) rather than adding external icon font CDNs.
 
 ---

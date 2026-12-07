@@ -13,9 +13,8 @@
   const domains: DomainListing[] = [
     {
       name: "naiad.io",
-      category: "Short Brandable .io",
-      summary:
-        "Clean 5-letter mythological name suited for developer tools, AI/data platforms, cloud infrastructure, or water/ocean-tech startups.",
+      category: "5-letter .io",
+      summary: "Short, brandable .io domain I own and am open to selling.",
       priceNote: "Open to reasonable offers",
       status: "Available"
     }
@@ -77,18 +76,17 @@
   <header class="page-header">
     <h1>Domains for Sale</h1>
     <p class="subtitle">
-      Select domains I own and am open to parting with. Transfers are handled cleanly via standard
-      registrar transfer or escrow.
+      Domains I own and am open to parting with.
     </p>
   </header>
 
   {#if referredDomain}
-    <div class="glass-panel redirect-banner" role="status" aria-live="polite">
+    <div class="panel redirect-banner" role="status" aria-live="polite">
       <div class="redirect-copy">
         <p>
           {#if matchedReferred}
-            You arrived from <strong>{matchedReferred.name}</strong> — this domain is currently
-            available for acquisition.
+            You arrived from <strong>{matchedReferred.name}</strong>. This domain is available for
+            acquisition.
           {:else}
             You arrived from <strong>{referredDomain}</strong>. Reach out directly if you'd like to
             inquire about availability.
@@ -105,41 +103,38 @@
     </div>
   {/if}
 
-  <div class="domains-grid">
+  <div class="domains-list">
     {#each domains as domain (domain.name)}
       <article
-        class="glass-panel domain-card"
+        class="domain-row"
         class:highlighted={referredDomain === domain.name.toLowerCase()}
       >
-        <div class="card-header">
-          <div>
-            <h2>{domain.name}</h2>
-            <span class="eyebrow">{domain.category}</span>
-          </div>
+        <div class="domain-rail">
+          <h2>{domain.name}</h2>
+          <span class="eyebrow">{domain.category}</span>
         </div>
 
-        <p class="summary">{domain.summary}</p>
-
-        <div class="card-footer">
-          <span class="price-note">{domain.priceNote}</span>
-          <button
-            type="button"
-            class="action-link primary"
-            onclick={() => openDomainInquiry(domain.name)}
-          >
-            Make an Offer
-          </button>
+        <div class="domain-body">
+          <p class="summary">{domain.summary}</p>
+          <div class="row-footer">
+            <span class="price-note">{domain.priceNote}</span>
+            <button
+              type="button"
+              class="action-link primary"
+              onclick={() => openDomainInquiry(domain.name)}
+            >
+              Make an Offer
+            </button>
+          </div>
         </div>
       </article>
     {/each}
   </div>
 
-  <div class="glass-panel info-panel">
-    <h2>How Transfers Work</h2>
+  <div class="info-section">
+    <h2>Transfers</h2>
     <p>
-      Serious inquiries only. Once we agree on terms, transfers can be completed directly via
-      registrar push / EPP auth code or through a reputable escrow service (such as Escrow.com) for
-      buyer and seller protection.
+      Transfers go through standard registrar push / EPP auth code or Escrow.com.
     </p>
   </div>
 </section>
@@ -201,70 +196,73 @@
     color: var(--text-primary);
   }
 
-  .domains-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr));
-    gap: 1.25rem;
-  }
-
-  .domain-card {
+  .domains-list {
     display: flex;
     flex-direction: column;
-    gap: 1rem;
   }
 
-  .domain-card.highlighted {
-    border-color: var(--accent-color);
+  .domain-row {
+    display: grid;
+    grid-template-columns: 200px minmax(0, 1fr);
+    gap: 1rem 2.5rem;
+    padding: 1.75rem 0;
+    border-top: 1px solid var(--border-color);
+    border-bottom: 1px solid var(--border-color);
+  }
+
+  .domain-row.highlighted {
     border-top: 2px solid var(--accent-color);
   }
 
-  .card-header {
+  .domain-rail {
     display: flex;
-    justify-content: space-between;
-    align-items: flex-start;
-    gap: 1rem;
+    flex-direction: column;
+    gap: 0.25rem;
   }
 
-  .domain-card h2 {
+  .domain-rail h2 {
     font-size: clamp(1.35rem, 2.5vw, 1.65rem);
     color: var(--text-primary);
-    margin-bottom: 0.2rem;
+  }
+
+  .domain-body {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    min-width: 0;
   }
 
   .summary {
     color: var(--text-secondary);
     line-height: 1.65;
-    flex: 1;
   }
 
-  .card-footer {
+  .row-footer {
     display: flex;
     justify-content: space-between;
     align-items: center;
     gap: 1rem;
     flex-wrap: wrap;
-    padding-top: 0.85rem;
-    border-top: 1px solid var(--border-color);
   }
 
   .price-note {
-    font-size: 0.88rem;
+    font-family: var(--font-mono);
+    font-size: 0.82rem;
     color: var(--text-muted);
-    font-weight: 500;
   }
 
   .action-link {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    padding: 0.6rem 1.15rem;
+    padding: 0.55rem 1.15rem;
     border-radius: var(--border-radius);
     border: none;
     font: inherit;
-    font-size: 0.9rem;
+    font-size: 0.88rem;
     font-weight: 600;
     cursor: pointer;
-    transition: all 0.2s ease;
+    transition: background-color 0.15s ease, color 0.15s ease;
   }
 
   .action-link.primary {
@@ -278,21 +276,32 @@
     text-shadow: none;
   }
 
-  .info-panel {
+  .info-section {
     display: flex;
     flex-direction: column;
-    gap: 0.5rem;
+    gap: 0.35rem;
+    padding-top: 0.25rem;
   }
 
-  .info-panel h2 {
-    font-size: 1.15rem;
-    color: var(--text-primary);
+  .info-section h2 {
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+    font-weight: 500;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--text-muted);
   }
 
-  .info-panel p {
+  .info-section p {
     font-size: 0.94rem;
     line-height: 1.65;
-    max-width: 66ch;
+    max-width: 62ch;
+  }
+
+  @media (max-width: 768px) {
+    .domain-row {
+      grid-template-columns: 1fr;
+    }
   }
 
   @media (max-width: 640px) {
@@ -301,7 +310,7 @@
     }
 
     .redirect-banner .action-link,
-    .card-footer .action-link {
+    .row-footer .action-link {
       width: 100%;
       min-height: 44px;
     }

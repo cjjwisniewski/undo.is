@@ -115,7 +115,7 @@
   <div class="modal-backdrop" onclick={handleBackdropClick}>
     <div
       bind:this={dialogEl}
-      class="glass-panel modal-dialog"
+      class="panel modal-dialog"
       role="dialog"
       aria-modal="true"
       aria-labelledby="contact-modal-title"
@@ -145,8 +145,7 @@
         <div class="success-state" role="status" aria-live="polite">
           <div class="success-badge">Message Sent</div>
           <p>
-            Thanks for reaching out. Your message has been delivered and I'll reply to your email as
-            soon as I can.
+            Message delivered. I'll reply by email.
           </p>
           <div class="modal-actions">
             <button type="button" class="btn btn-primary" onclick={closeContactModal}>

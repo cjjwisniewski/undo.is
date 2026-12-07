@@ -17,14 +17,14 @@
 </svelte:head>
 
 <section class="container error-page">
-  <div class="glass-panel error-card">
+  <div class="panel error-card">
     <span class="eyebrow">HTTP {status}</span>
     <h1>{heading}</h1>
     <p class="detail">{detail}</p>
     <div class="actions">
-      <a href="/" class="btn btn-primary">Return Home</a>
-      <a href="/projects/" class="btn btn-secondary">Explore Projects</a>
-      <a href="/resume/" class="btn btn-secondary">View Resume</a>
+      <a href="/" class="btn btn-primary">Home</a>
+      <a href="/projects/" class="btn btn-secondary">Projects</a>
+      <a href="/resume/" class="btn btn-secondary">Resume</a>
     </div>
   </div>
 </section>
