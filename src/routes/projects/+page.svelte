@@ -4,6 +4,8 @@
   import seekerPreviewPng from "$lib/screenshots/seeker-watchlist.png?w=1280&format=png";
   import upsPreviewWebp from "$lib/screenshots/homelab-ups.png?w=1200&format=webp";
   import upsPreviewPng from "$lib/screenshots/homelab-ups.png?w=1200&format=png";
+  import latticePreviewWebp from "$lib/screenshots/lattice-demo.png?w=1280&format=webp";
+  import latticePreviewPng from "$lib/screenshots/lattice-demo.png?w=1280&format=png";
 
   interface ProjectLink {
     label: string;
@@ -420,6 +422,38 @@
                   <span>Seeker multi-marketplace watchlist ledger</span>
                   <a
                     href="https://seeker.cityoftraitors.com/demo"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    Launch /demo <span aria-hidden="true">↗</span>
+                  </a>
+                </figcaption>
+              </figure>
+            {:else if project.id === "lattice"}
+              <figure class="project-figure">
+                <a
+                  href="https://lattice.cityoftraitors.com/demo"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="figure-link"
+                  aria-label="Open interactive Lattice demo sandbox in a new tab"
+                >
+                  <picture>
+                    <source srcset={latticePreviewWebp} type="image/webp" />
+                    <img
+                      src={latticePreviewPng}
+                      alt="Lattice Premodern matchup matrix showing field-weighted win rates, coverage, and opponent archetype splits"
+                      width="1600"
+                      height="1000"
+                      loading="lazy"
+                      decoding="async"
+                    />
+                  </picture>
+                </a>
+                <figcaption class="figure-caption">
+                  <span>Lattice Premodern matchup matrix (/demo)</span>
+                  <a
+                    href="https://lattice.cityoftraitors.com/demo"
                     target="_blank"
                     rel="noopener noreferrer"
                   >
