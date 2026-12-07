@@ -13,13 +13,13 @@
     import avatarJpeg from "$lib/avatar.jpg?w=440&format=jpeg";
 
     const description =
-        "I design and operate enterprise cloud platforms across AWS and Microsoft Azure, focusing on multi-account Terraform landing zones, Zero Trust access, and self-service developer tooling. Most of my day-to-day work involves zero-downtime cloud separations, policy-as-code compliance, and practical AI guardrails in regulated environments.";
+        "Cloud Platform Architect based in Pittsburgh, working across AWS and Azure on multi-account Terraform platforms, Zero Trust access, and regulated enterprise tooling. Outside of work I run a homelab and build small serverless tools for niche hobbies.";
 
     const selectedWork = [
         {
             name: "Enterprise Cloud",
             meta: "AWS · Teleport · Bedrock",
-            summary: "Divestment cloud separation, Zero Trust IAM across 50+ accounts, and AI guardrails.",
+            summary: "Three-way divestment cloud separation, Teleport Zero Trust across 50+ AWS accounts, and Bedrock AI guardrails.",
             href: "/projects/#enterprise",
             external: false
         },

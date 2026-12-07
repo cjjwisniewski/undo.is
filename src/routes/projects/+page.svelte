@@ -42,7 +42,7 @@
       context: "Crown Castle · 2024–2026",
       tagline: "Zero-downtime separation of a shared enterprise cloud platform",
       summary:
-        "Led the architectural separation of a shared enterprise cloud platform into three independently governed environments during a corporate divestment, defining IAM boundaries, network isolation, data ownership, and migration sequencing to eliminate cross-entity blast radius while maintaining uptime.",
+        "Led the technical separation of a shared enterprise cloud platform into three independently governed environments during a corporate divestment, defining IAM boundaries, network isolation, data ownership, and cutover sequencing without downtime.",
       stack: ["AWS", "Multi-Account IAM", "Network Isolation", "Terraform"]
     },
     {
@@ -51,7 +51,7 @@
       context: "Crown Castle · 2022–2024",
       tagline: "Short-lived certificate access & policy-as-code across 50+ AWS accounts",
       summary:
-        "Engineered a Teleport Zero Trust access architecture eliminating 100% of standing IAM credentials across 50+ AWS accounts, reducing the lateral movement window to 4 hours and automating SOC2 session auditing. Paired with Terraform and Checkov policy-as-code pipelines preventing non-conformant infrastructure deployments by default.",
+        "Replaced standing IAM credentials across 50+ AWS accounts with short-lived certificates via Teleport Zero Trust access, cutting the lateral movement window to 4 hours and automating SOC2 session auditing. Paired with Terraform and Checkov pipelines that blocked non-conformant deployments before merge.",
       stack: ["AWS", "Teleport", "Zero Trust", "Terraform", "Checkov", "SOC2"]
     },
     {
@@ -60,7 +60,7 @@
       context: "Crown Castle · 2024–2026",
       tagline: "Production agentic AI governance & external API platform",
       summary:
-        "Directed implementation of a production agentic AI framework on AWS Bedrock and Lyzr, establishing enterprise-wide LLM guardrails and identity-scoped access for agents alongside the organization's first external-facing Amazon API Gateway platform.",
+        "Built a production agentic AI framework on AWS Bedrock and Lyzr with enterprise LLM guardrails and identity-scoped agent access, alongside the organization's first external-facing Amazon API Gateway platform.",
       stack: ["AWS Bedrock", "Lyzr", "Amazon API Gateway", "LLM Guardrails", "IAM"]
     }
   ];
@@ -106,7 +106,7 @@
       name: "Seeker",
       tagline: "Collectible card stock & historical pricing platform",
       summary:
-        "A full-stack availability tracker and historical pricing engine monitoring 9 international marketplaces on Azure serverless primitives, defense-in-depth API security, and Terraform. Live accounts are invite-only, but an isolated client-side /demo sandbox lets anyone explore the watchlist, Scryfall pricing baseline, and Discord alert previews without signing in.",
+        "An availability tracker and historical pricing engine monitoring 9 international marketplaces on Azure serverless primitives and Terraform. Live accounts are invite-only, with an isolated client-side /demo sandbox to explore the watchlist and Discord alert previews without signing in.",
       details: [
         {
           label: "Distributed pipeline",
