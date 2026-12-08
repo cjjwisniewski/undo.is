@@ -182,7 +182,7 @@
     align-items: center;
     gap: 1.25rem;
     flex-wrap: wrap;
-    border-color: rgba(3, 105, 161, 0.45);
+    border-color: var(--accent-border);
   }
 
   .redirect-copy {
@@ -273,7 +273,6 @@
   .action-link.primary:hover {
     background: var(--btn-primary-hover);
     color: var(--btn-primary-text);
-    text-shadow: none;
   }
 
   .info-section {

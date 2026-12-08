@@ -25,6 +25,7 @@
 
   --accent-color: #0369a1;
   --accent-hover: #075985;
+  --accent-border: rgba(3, 105, 161, 0.42);
 
   --btn-primary-bg: var(--c-ink-950);
   --btn-primary-hover: var(--c-ink-800);
@@ -50,7 +51,7 @@
   --font-mono: 'IBM Plex Mono', ui-monospace, 'SFMono-Regular', Menlo, Monaco, Consolas, monospace;
 
   /* Navigation Token */
-  --nav-bg: rgba(245, 243, 238, 0.92);
+  --nav-bg: var(--bg-surface);
 }
 
 * {
@@ -169,6 +170,51 @@ button:focus-visible {
   border-radius: var(--border-radius);
   padding: 2rem;
   transition: border-color 0.2s ease;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.55rem 1.15rem;
+  border-radius: var(--border-radius);
+  border: 1px solid transparent;
+  font: inherit;
+  font-weight: 500;
+  font-size: 0.88rem;
+  line-height: 1.3;
+  cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+.btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.btn-primary {
+  background-color: var(--btn-primary-bg);
+  border-color: var(--btn-primary-bg);
+  color: var(--btn-primary-text);
+  font-weight: 600;
+}
+
+.btn-primary:hover:not(:disabled) {
+  background-color: var(--btn-primary-hover);
+  border-color: var(--btn-primary-hover);
+  color: var(--btn-primary-text);
+}
+
+.btn-secondary {
+  background-color: var(--bg-surface);
+  border-color: var(--border-color);
+  color: var(--text-primary);
+}
+
+.btn-secondary:hover:not(:disabled) {
+  background-color: var(--bg-surface-hover);
+  border-color: var(--border-strong);
+  color: var(--text-primary);
 }
 
 @media (max-width: 640px) {

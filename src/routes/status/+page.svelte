@@ -125,7 +125,7 @@
     </div>
     <button
       type="button"
-      class="refresh-btn"
+      class="btn btn-secondary"
       onclick={() => fetchStatus(true)}
       disabled={refreshing || loading}
     >
@@ -149,21 +149,19 @@
       </p>
     {/if}
 
-    <div class="grid">
+    <div class="host-ledger">
       {#each data.hosts as host (host.id)}
-        <div class="card">
-          <div class="card-top">
-            <div>
-              <h2>{host.label}</h2>
-              <span class="role">{host.role}</span>
-            </div>
-            <span class="badge {host.status}">
-              <span class="dot"></span>
-              {host.status === "online" ? "Online" : "Offline"}
-            </span>
+        <div class="host-row">
+          <div class="host-identity">
+            <h2>{host.label}</h2>
+            <span class="role">{host.role}</span>
           </div>
-          <div class="card-meta">
-            <span>Uptime</span>
+          <span class="status-tag {host.status}">
+            <span class="dot" aria-hidden="true"></span>
+            {host.status === "online" ? "Online" : "Offline"}
+          </span>
+          <div class="host-uptime">
+            <span class="uptime-label">Uptime</span>
             <strong>{formatUptime(host.uptime)}</strong>
           </div>
         </div>
@@ -198,37 +196,14 @@
     margin-bottom: 2rem;
   }
 
-  .refresh-btn {
-    padding: 0.5rem 1rem;
-    border-radius: var(--border-radius);
-    border: 1px solid var(--border-color);
-    background: var(--bg-surface);
-    color: var(--text-primary);
-    font: inherit;
-    font-size: 0.875rem;
-    font-weight: 600;
-    cursor: pointer;
-    transition: border-color 0.2s ease, background-color 0.2s ease, color 0.2s ease;
-  }
-
-  .refresh-btn:hover:not(:disabled) {
-    border-color: var(--accent-color);
-    color: var(--accent-color);
-    background: var(--bg-surface-hover);
-  }
-
-  .refresh-btn:disabled {
-    opacity: 0.6;
-    cursor: not-allowed;
-  }
-
   .relative-time {
     color: var(--text-secondary);
     margin-left: 0.25rem;
   }
 
   h1 {
-    font-size: 2rem;
+    font-size: clamp(1.85rem, 4vw, 2.5rem);
+    line-height: 1.15;
     margin: 0 0 0.5rem;
     color: var(--text-primary);
   }
@@ -242,10 +217,10 @@
     display: flex;
     align-items: center;
     gap: 0.75rem;
-    padding: 1rem 1.25rem;
+    padding: 0.9rem 1.15rem;
     border-radius: var(--border-radius);
     font-weight: 600;
-    margin-bottom: 2rem;
+    margin-bottom: 1.75rem;
     border: 1px solid var(--border-color);
     background: var(--bg-surface);
   }
@@ -268,27 +243,31 @@
     color: var(--status-err);
   }
 
-  .grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
-    gap: 1rem;
-  }
-
-  .card {
-    background: var(--bg-surface);
-    border: 1px solid var(--border-color);
-    border-radius: var(--border-radius);
-    padding: 1.25rem;
+  .host-ledger {
     display: flex;
     flex-direction: column;
-    gap: 1rem;
+    border-top: 1px solid var(--border-color);
   }
 
-  .card-top {
+  .host-row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto 140px;
+    align-items: center;
+    gap: 0.75rem 1.5rem;
+    padding: 1rem 0.5rem;
+    border-bottom: 1px solid var(--border-color);
+    transition: background-color 0.15s ease;
+  }
+
+  .host-row:hover {
+    background: var(--bg-surface-hover);
+  }
+
+  .host-identity {
     display: flex;
-    justify-content: space-between;
-    align-items: flex-start;
-    gap: 0.75rem;
+    flex-direction: column;
+    gap: 0.15rem;
+    min-width: 0;
   }
 
   h2 {
@@ -302,45 +281,58 @@
     color: var(--text-muted);
   }
 
-  .badge {
+  .status-tag {
     display: inline-flex;
     align-items: center;
     gap: 0.4rem;
-    padding: 0.25rem 0.65rem;
-    border-radius: 999px;
-    font-size: 0.8rem;
-    font-weight: 600;
+    padding: 0.2rem 0.55rem;
+    border-radius: var(--border-radius);
+    border: 1px solid transparent;
+    font-family: var(--font-mono);
+    font-size: 0.74rem;
+    font-weight: 500;
+    letter-spacing: 0.03em;
+    text-transform: uppercase;
+    justify-self: start;
   }
 
-  .badge.online {
+  .status-tag.online {
     background: var(--status-ok-bg);
+    border-color: var(--status-ok-border);
     color: var(--status-ok);
   }
 
-  .badge.offline {
+  .status-tag.offline {
     background: var(--status-err-bg);
+    border-color: var(--status-err-border);
     color: var(--status-err);
   }
 
   .dot {
-    width: 8px;
-    height: 8px;
+    width: 7px;
+    height: 7px;
     border-radius: 50%;
     background: currentColor;
   }
 
-  .card-meta {
+  .host-uptime {
     display: flex;
-    justify-content: space-between;
-    font-size: 0.88rem;
-    color: var(--text-secondary);
-    border-top: 1px solid var(--border-color);
-    padding-top: 0.75rem;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 0.1rem;
   }
 
-  .card-meta strong {
+  .uptime-label {
     font-family: var(--font-mono);
-    font-size: 0.84rem;
+    font-size: 0.68rem;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--text-muted);
+  }
+
+  .host-uptime strong {
+    font-family: var(--font-mono);
+    font-size: 0.86rem;
     font-weight: 500;
     font-variant-numeric: tabular-nums;
     color: var(--text-primary);
@@ -368,6 +360,21 @@
   @media (max-width: 640px) {
     .status-page {
       padding: 1.5rem 1rem;
+    }
+
+    .host-row {
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: 0.45rem 1rem;
+      padding: 0.9rem 0.25rem;
+    }
+
+    .host-uptime {
+      grid-column: 1 / -1;
+      flex-direction: row;
+      justify-content: space-between;
+      align-items: baseline;
+      padding-top: 0.35rem;
+      border-top: 1px solid var(--border-color);
     }
   }
 </style>

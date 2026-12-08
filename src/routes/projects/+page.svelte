@@ -198,7 +198,7 @@
       name: "City of Traitors",
       tagline: "Premodern Magic: the Gathering chronicles",
       summary:
-        "A long-form tournament report and editorial site for Premodern Magic: the Gathering, pairing clean digital typography with 1998 Exodus visual motifs and hosting the Seeker platform.",
+        "A long-form tournament report and editorial site for Premodern Magic: the Gathering, pairing clean digital typography with 1998 Exodus visual motifs and home to Seeker and Lattice.",
       stack: ["SvelteKit", "Static Site", "Markdown", "Azure Storage"],
       links: [
         { label: "cityoftraitors.com", href: "https://cityoftraitors.com", external: true }

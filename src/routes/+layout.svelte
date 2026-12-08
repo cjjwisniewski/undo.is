@@ -70,8 +70,6 @@
 <style>
   .navbar {
     background: var(--nav-bg);
-    backdrop-filter: blur(16px);
-    -webkit-backdrop-filter: blur(16px);
     border-bottom: 1px solid var(--border-color);
     position: sticky;
     top: 0;
@@ -93,7 +91,6 @@
 
   .brand-link:hover {
     color: var(--text-primary);
-    text-shadow: none;
     opacity: 0.85;
   }
 
@@ -121,13 +118,11 @@
 
   .nav-links a:hover {
     color: var(--text-primary);
-    text-shadow: none;
   }
 
   .nav-links a.active {
     color: var(--text-primary);
     border-bottom-color: var(--accent-color);
-    text-shadow: none;
   }
 
   @media (max-width: 640px) {

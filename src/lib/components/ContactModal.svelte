@@ -253,9 +253,7 @@
     position: fixed;
     inset: 0;
     z-index: 500;
-    background: rgba(20, 24, 31, 0.45);
-    backdrop-filter: blur(4px);
-    -webkit-backdrop-filter: blur(4px);
+    background: rgba(20, 24, 31, 0.5);
     display: flex;
     align-items: center;
     justify-content: center;
@@ -272,11 +270,6 @@
     display: flex;
     flex-direction: column;
     gap: 1.25rem;
-  }
-
-  .modal-dialog:hover {
-    transform: none;
-    border-color: var(--border-color);
   }
 
   .modal-header {
@@ -319,7 +312,8 @@
 
   .close-btn:hover {
     color: var(--text-primary);
-    border-color: var(--accent-color);
+    border-color: var(--border-strong);
+    background: var(--bg-surface-hover);
   }
 
   .contact-form {
@@ -413,44 +407,6 @@
     justify-content: flex-end;
     gap: 0.75rem;
     margin-top: 0.25rem;
-  }
-
-  .btn {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    padding: 0.65rem 1.25rem;
-    border-radius: var(--border-radius);
-    font-weight: 600;
-    font-size: 0.92rem;
-    cursor: pointer;
-    transition: all 0.2s ease;
-    border: 1px solid transparent;
-  }
-
-  .btn:disabled {
-    opacity: 0.6;
-    cursor: not-allowed;
-  }
-
-  .btn-primary {
-    background-color: var(--btn-primary-bg);
-    color: var(--btn-primary-text);
-  }
-
-  .btn-primary:hover:not(:disabled) {
-    background-color: var(--btn-primary-hover);
-  }
-
-  .btn-secondary {
-    background-color: var(--bg-surface);
-    border-color: var(--border-color);
-    color: var(--text-primary);
-  }
-
-  .btn-secondary:hover:not(:disabled) {
-    background-color: var(--bg-surface-hover);
-    border-color: var(--accent-color);
   }
 
   @media (max-width: 640px) {

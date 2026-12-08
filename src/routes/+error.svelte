@@ -74,41 +74,6 @@
     margin-top: 0.5rem;
   }
 
-  .btn {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    padding: 0.65rem 1.25rem;
-    border-radius: var(--border-radius);
-    font-weight: 600;
-    font-size: 0.92rem;
-    transition: all 0.2s ease;
-  }
-
-  .btn-primary {
-    background-color: var(--btn-primary-bg);
-    color: var(--btn-primary-text);
-  }
-
-  .btn-primary:hover {
-    background-color: var(--btn-primary-hover);
-    color: var(--btn-primary-text);
-    text-shadow: none;
-  }
-
-  .btn-secondary {
-    background-color: var(--bg-surface);
-    border: 1px solid var(--border-color);
-    color: var(--text-primary);
-  }
-
-  .btn-secondary:hover {
-    background-color: var(--bg-surface-hover);
-    border-color: var(--accent-color);
-    color: var(--text-primary);
-    text-shadow: none;
-  }
-
   @media (max-width: 640px) {
     .error-page {
       padding: 1.5rem 1rem;

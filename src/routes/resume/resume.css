@@ -39,8 +39,7 @@ body #resume {
 }
 
 #resume .resume a:hover {
-    color: #0284c7;
-    text-shadow: none;
+    color: var(--accent-color);
     text-decoration: underline;
 }
 
