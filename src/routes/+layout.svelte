@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { onMount } from "svelte";
   import { page } from "$app/state";
   import "@fontsource/ibm-plex-serif/500.css";
   import "@fontsource/ibm-plex-serif/600.css";
@@ -10,10 +11,17 @@
   import "@fontsource/ibm-plex-mono/400.css";
   import "@fontsource/ibm-plex-mono/500.css";
   import ContactModal from "$lib/components/ContactModal.svelte";
+  import ThemeToggle from "$lib/components/ThemeToggle.svelte";
   import { openContactModal } from "$lib/contactModal.svelte";
-  import undoLockup from "$lib/undo-lockup-light.png?w=240&format=webp";
+  import { initTheme } from "$lib/theme.svelte";
+  import undoLockupLight from "$lib/undo-lockup-light.png?w=240&format=webp";
+  import undoLockupDark from "$lib/undo-lockup.png?w=240&format=webp";
   import "../app.css";
   let { children } = $props();
+
+  onMount(() => {
+    initTheme();
+  });
 </script>
 
 <a href="#main-content" class="skip-link">Skip to main content</a>
@@ -22,31 +30,35 @@
   <div class="container nav-container">
     <div class="brand">
       <a href="/" class="brand-link" aria-label="undo.is home">
-        <img src={undoLockup} alt="undo.is" class="brand-logo" width="64" height="40" />
+        <img src={undoLockupLight} alt="undo.is" class="brand-logo logo-light" width="64" height="40" />
+        <img src={undoLockupDark} alt="undo.is" class="brand-logo logo-dark" width="64" height="40" />
       </a>
     </div>
-    <nav class="nav-links" aria-label="Primary">
-      <a
-        href="/"
-        class:active={page.url.pathname === "/"}
-        aria-current={page.url.pathname === "/" ? "page" : undefined}
-      >Home</a>
-      <a
-        href="/projects/"
-        class:active={page.url.pathname.startsWith("/projects")}
-        aria-current={page.url.pathname.startsWith("/projects") ? "page" : undefined}
-      >Projects</a>
-      <a
-        href="/resume/"
-        class:active={page.url.pathname.startsWith("/resume")}
-        aria-current={page.url.pathname.startsWith("/resume") ? "page" : undefined}
-      >Resume</a>
-      <a
-        href="/status/"
-        class:active={page.url.pathname.startsWith("/status")}
-        aria-current={page.url.pathname.startsWith("/status") ? "page" : undefined}
-      >Status</a>
-    </nav>
+    <div class="nav-right">
+      <nav class="nav-links" aria-label="Primary">
+        <a
+          href="/"
+          class:active={page.url.pathname === "/"}
+          aria-current={page.url.pathname === "/" ? "page" : undefined}
+        >Home</a>
+        <a
+          href="/projects/"
+          class:active={page.url.pathname.startsWith("/projects")}
+          aria-current={page.url.pathname.startsWith("/projects") ? "page" : undefined}
+        >Projects</a>
+        <a
+          href="/resume/"
+          class:active={page.url.pathname.startsWith("/resume")}
+          aria-current={page.url.pathname.startsWith("/resume") ? "page" : undefined}
+        >Resume</a>
+        <a
+          href="/status/"
+          class:active={page.url.pathname.startsWith("/status")}
+          aria-current={page.url.pathname.startsWith("/status") ? "page" : undefined}
+        >Status</a>
+      </nav>
+      <ThemeToggle />
+    </div>
   </div>
 </header>
 
@@ -100,6 +112,24 @@
     display: block;
   }
 
+  .logo-dark {
+    display: none;
+  }
+
+  :global([data-theme="dark"]) .logo-light {
+    display: none;
+  }
+
+  :global([data-theme="dark"]) .logo-dark {
+    display: block;
+  }
+
+  .nav-right {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+  }
+
   .nav-links {
     display: flex;
     gap: 2rem;
@@ -132,6 +162,10 @@
 
     .brand-logo {
       height: 32px;
+    }
+
+    .nav-right {
+      gap: 0.75rem;
     }
 
     .nav-links {

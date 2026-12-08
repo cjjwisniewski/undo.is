@@ -2,10 +2,16 @@
   import { onMount } from "svelte";
   import seekerPreviewWebp from "$lib/screenshots/seeker-watchlist.png?w=1280&format=webp";
   import seekerPreviewPng from "$lib/screenshots/seeker-watchlist.png?w=1280&format=png";
+  import seekerDarkWebp from "$lib/screenshots/seeker-watchlist-dark.png?w=1280&format=webp";
+  import seekerDarkPng from "$lib/screenshots/seeker-watchlist-dark.png?w=1280&format=png";
   import upsPreviewWebp from "$lib/screenshots/homelab-ups.png?w=1200&format=webp";
   import upsPreviewPng from "$lib/screenshots/homelab-ups.png?w=1200&format=png";
+  import upsDarkWebp from "$lib/screenshots/homelab-ups-dark.png?w=1200&format=webp";
+  import upsDarkPng from "$lib/screenshots/homelab-ups-dark.png?w=1200&format=png";
   import latticePreviewWebp from "$lib/screenshots/lattice-demo.png?w=1280&format=webp";
   import latticePreviewPng from "$lib/screenshots/lattice-demo.png?w=1280&format=png";
+  import latticeDarkWebp from "$lib/screenshots/lattice-demo-dark.png?w=1280&format=webp";
+  import latticeDarkPng from "$lib/screenshots/lattice-demo-dark.png?w=1280&format=png";
 
   interface ProjectLink {
     label: string;
@@ -406,11 +412,22 @@
                   class="figure-link"
                   aria-label="Open interactive Seeker demo sandbox in a new tab"
                 >
-                  <picture>
+                  <picture class="shot-light">
                     <source srcset={seekerPreviewWebp} type="image/webp" />
                     <img
                       src={seekerPreviewPng}
                       alt="Seeker multi-marketplace watchlist showing card availability and pricing across international vendors"
+                      width="1280"
+                      height="800"
+                      loading="lazy"
+                      decoding="async"
+                    />
+                  </picture>
+                  <picture class="shot-dark">
+                    <source srcset={seekerDarkWebp} type="image/webp" />
+                    <img
+                      src={seekerDarkPng}
+                      alt="Seeker multi-marketplace watchlist in dark mode showing card availability and pricing across international vendors"
                       width="1280"
                       height="800"
                       loading="lazy"
@@ -438,13 +455,24 @@
                   class="figure-link"
                   aria-label="Open interactive Lattice demo sandbox in a new tab"
                 >
-                  <picture>
+                  <picture class="shot-light">
                     <source srcset={latticePreviewWebp} type="image/webp" />
                     <img
                       src={latticePreviewPng}
                       alt="Lattice Premodern matchup matrix showing field-weighted win rates, coverage, and opponent archetype splits"
-                      width="1600"
-                      height="1000"
+                      width="1280"
+                      height="800"
+                      loading="lazy"
+                      decoding="async"
+                    />
+                  </picture>
+                  <picture class="shot-dark">
+                    <source srcset={latticeDarkWebp} type="image/webp" />
+                    <img
+                      src={latticeDarkPng}
+                      alt="Lattice Premodern matchup matrix in dark mode showing field-weighted win rates, coverage, and opponent archetype splits"
+                      width="1280"
+                      height="800"
                       loading="lazy"
                       decoding="async"
                     />
@@ -468,11 +496,22 @@
                   class="figure-link"
                   aria-label="Open live undo.is system status page"
                 >
-                  <picture>
+                  <picture class="shot-light">
                     <source srcset={upsPreviewWebp} type="image/webp" />
                     <img
                       src={upsPreviewPng}
                       alt="Grafana UPS and power monitoring dashboard showing online status, battery capacity, output load, and temperature history"
+                      width="1200"
+                      height="900"
+                      loading="lazy"
+                      decoding="async"
+                    />
+                  </picture>
+                  <picture class="shot-dark">
+                    <source srcset={upsDarkWebp} type="image/webp" />
+                    <img
+                      src={upsDarkPng}
+                      alt="Grafana UPS and power monitoring dashboard in dark mode showing online status, battery capacity, output load, and temperature history"
                       width="1200"
                       height="900"
                       loading="lazy"
@@ -518,6 +557,18 @@
     display: flex;
     flex-direction: column;
     gap: 3rem;
+  }
+
+  .shot-dark {
+    display: none;
+  }
+
+  :global([data-theme="dark"]) .shot-light {
+    display: none;
+  }
+
+  :global([data-theme="dark"]) .shot-dark {
+    display: block;
   }
 
   .page-header {
