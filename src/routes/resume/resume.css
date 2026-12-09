@@ -861,30 +861,64 @@ print {
     #resume {
         padding: 0 !important;
         margin: 0 !important;
+        font-size: 0.74rem !important;
+        line-height: 1.26 !important;
     }
 
     #resume .resume {
+        border: none;
         box-shadow: none;
         border-radius: 0;
-        padding: 0.5em 0 0 0;
+        padding: 0.25rem 0 0 0;
+        grid-gap: 2px;
+    }
+
+    #resume .content-section {
+        padding: 0 1.4rem;
+        margin: 0.1rem 0;
     }
 
     #resume .content-section-title {
+        padding: 0.3rem 0 0.15rem 0;
+        margin: 0 0 0.2rem 0;
         break-after: avoid;
         page-break-after: avoid;
     }
 
     #resume .content-section-content {
+        padding: 0.12rem 0 0 0;
         break-inside: avoid;
         page-break-inside: avoid;
     }
 
+    #resume .css-grid {
+        grid-gap: 3px;
+    }
+
+    #resume .experience-section-content-details + .experience-section-content-details,
+    #resume .projects-section-content-details + .projects-section-content-details,
+    #resume .volunteering-section-content-details + .volunteering-section-content-details {
+        margin-top: 0.2rem;
+    }
+
+    #resume .experience-section-content-details-description-bullets ul,
+    #resume .projects-section-content-details-description-bullets ul,
+    #resume .volunteering-section-content-details-description-bullets ul {
+        margin: 0.18em 0 0.08em 0;
+    }
+
+    #resume .experience-section-content-details-description-bullets li + li,
+    #resume .projects-section-content-details-description-bullets li + li,
+    #resume .volunteering-section-content-details-description-bullets li + li {
+        margin-top: 0.1em;
+    }
+
     @page {
-        margin: 2em 0em 2em 0em;
+        margin: 8mm 0;
     }
 
     @page :first {
-        margin: 0em 0em 2em 0em;
+        margin: 4mm 0 8mm 0;
     }
 
     main {
