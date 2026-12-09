@@ -1,26 +1,13 @@
 <script lang="ts">
   import { onMount } from "svelte";
+  import { fetchStatus as loadStatus, statusStore } from "$lib/status.svelte";
 
-  interface HostStatus {
-    id: string;
-    label: string;
-    role: string;
-    status: "online" | "offline";
-    uptime: number | null;
-  }
-
-  interface StatusPayload {
-    overall: "operational" | "degraded" | "offline";
-    stale: boolean;
-    updated_at: number | null;
-    hosts: HostStatus[];
-  }
-
-  let data = $state<StatusPayload | null>(null);
-  let loading = $state(true);
-  let refreshing = $state(false);
-  let error = $state<string | null>(null);
   let nowTick = $state(Date.now());
+
+  const data = $derived(statusStore.data);
+  const loading = $derived(statusStore.loading);
+  const refreshing = $derived(statusStore.refreshing);
+  const error = $derived(statusStore.error);
 
   const bannerText = $derived.by(() => {
     if (!data) return "Checking status...";
@@ -56,23 +43,14 @@
   }
 
   async function fetchStatus(manual = false) {
-    if (manual) refreshing = true;
-    try {
-      const res = await fetch("https://status.undo.is/api/status", { cache: "no-store" });
-      if (!res.ok) throw new Error(`HTTP ${res.status}`);
-      data = (await res.json()) as StatusPayload;
-      nowTick = Date.now();
-      error = null;
-    } catch (err) {
-      error = err instanceof Error ? err.message : "Failed to load status";
-    } finally {
-      loading = false;
-      refreshing = false;
-    }
+    await loadStatus({ manual, force: true });
+    nowTick = Date.now();
   }
 
   onMount(() => {
-    fetchStatus();
+    loadStatus().then(() => {
+      nowTick = Date.now();
+    });
     const timer = setInterval(() => {
       if (document.visibilityState === "visible") {
         fetchStatus();

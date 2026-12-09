@@ -1,57 +1,39 @@
 <script lang="ts">
-    const name = "Cameron Wisniewski";
-    const domainFocus = "AWS & Azure · Zero Trust · Platform Engineering";
-    const title = "VP, Cloud Platform Architect";
-    const email = "cameron@undo.is";
-    const github = "https://github.com/cjjwisniewski";
-    const linkedin = "https://linkedin.com/in/CameronWisniewski";
-    const metaDescription =
-        "Cameron Wisniewski, VP and Cloud Platform Architect specializing in multi-account AWS and Azure platforms, Zero Trust security, Terraform IaC, and regulated enterprise enablement.";
-
     import { openContactModal } from "$lib/contactModal.svelte";
+    import { selectedWork, siteProfile } from "$lib/siteData";
     import avatarWebp from "$lib/avatar.jpg?w=440&format=webp";
     import avatarJpeg from "$lib/avatar.jpg?w=440&format=jpeg";
 
-    const description =
-        "Cloud Platform Architect based in Pittsburgh, working across AWS and Azure on multi-account Terraform platforms, Zero Trust access, and regulated enterprise tooling. Outside of work I run a homelab and build small serverless tools for niche hobbies.";
+    const {
+        name,
+        domainFocus,
+        title,
+        email,
+        github,
+        linkedin,
+        description,
+        metaDescription,
+        employer,
+        alumniOf,
+        location,
+        knowsAbout
+    } = siteProfile;
 
-    const selectedWork = [
-        {
-            name: "Enterprise Cloud",
-            meta: "AWS · Teleport · Bedrock",
-            summary: "Three-way divestment cloud separation, Teleport Zero Trust across 50+ AWS accounts, and Bedrock AI guardrails.",
-            href: "/projects/#enterprise",
-            external: false
-        },
-        {
-            name: "Seeker",
-            meta: "Azure · Python · Terraform",
-            summary: "9-marketplace stock & pricing engine with an interactive zero-auth demo mode.",
-            href: "/projects/#seeker",
-            external: false
-        },
-        {
-            name: "Lattice",
-            meta: "Azure · MCP · SvelteKit",
-            summary: "Field-weighted MTG matchup matrix, offline PWA, and identity-isolated MCP server.",
-            href: "/projects/#lattice",
-            external: false
-        },
-        {
-            name: "undo.is Status",
-            meta: "Cloudflare Workers · KV · Grafana",
-            summary: "Outage-proof edge status API and homelab UPS/host telemetry pipeline.",
-            href: "/status/",
-            external: false
-        },
-        {
-            name: "City of Traitors",
-            meta: "SvelteKit · Static · Azure",
-            summary: "Long-form Premodern Magic: the Gathering chronicles and tournament reports.",
-            href: "https://cityoftraitors.com",
-            external: true
+    let copiedEmail = $state(false);
+    let copyTimer: ReturnType<typeof setTimeout> | null = null;
+
+    async function copyEmail() {
+        try {
+            await navigator.clipboard.writeText(email);
+            copiedEmail = true;
+            if (copyTimer) clearTimeout(copyTimer);
+            copyTimer = setTimeout(() => {
+                copiedEmail = false;
+            }, 2000);
+        } catch {
+            openContactModal();
         }
-    ];
+    }
 
     const structuredData = JSON.stringify({
         "@context": "https://schema.org",
@@ -82,25 +64,17 @@
                 image: "https://www.undo.is/og-card.png",
                 worksFor: {
                     "@type": "Organization",
-                    name: "First National Bank"
+                    name: employer
                 },
                 alumniOf: {
                     "@type": "CollegeOrUniversity",
-                    name: "Saint Vincent College"
+                    name: alumniOf
                 },
                 homeLocation: {
                     "@type": "Place",
-                    name: "Pittsburgh, PA"
+                    name: location
                 },
-                knowsAbout: [
-                    "Cloud Platform Architecture",
-                    "Amazon Web Services (AWS)",
-                    "Microsoft Azure",
-                    "Zero Trust Security",
-                    "Terraform Infrastructure as Code",
-                    "Platform Engineering",
-                    "Enterprise AI Guardrails"
-                ],
+                knowsAbout,
                 sameAs: [github, linkedin]
             }
         ]
@@ -180,6 +154,26 @@
                         </svg>
                         LinkedIn
                     </a>
+                    <button
+                        type="button"
+                        class="social-link copy-email-btn"
+                        class:copied={copiedEmail}
+                        onclick={copyEmail}
+                        aria-label={`Copy email address ${email}`}
+                    >
+                        {#if copiedEmail}
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <polyline points="20 6 9 17 4 12" />
+                            </svg>
+                            <span>Copied</span>
+                        {:else}
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <rect x="9" y="9" width="13" height="13" rx="2" ry="2" />
+                                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
+                            </svg>
+                            <span class="email-label">{email}</span>
+                        {/if}
+                    </button>
                 </div>
             </div>
         </section>
@@ -374,6 +368,24 @@
 
     .social-link:hover {
         color: var(--text-primary);
+    }
+
+    .copy-email-btn {
+        background: none;
+        border: none;
+        padding: 0;
+        font: inherit;
+        cursor: pointer;
+        transition: color 0.15s ease;
+    }
+
+    .copy-email-btn .email-label {
+        font-family: var(--font-mono);
+        font-size: 0.82rem;
+    }
+
+    .copy-email-btn.copied {
+        color: var(--status-ok);
     }
 
     .work-section {

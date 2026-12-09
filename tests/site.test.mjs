@@ -11,6 +11,7 @@ import {
 	prerender as llmsPrerender,
 	trailingSlash as llmsTrailingSlash
 } from '../src/routes/llms.txt/+server.ts';
+import { enterpriseWork, projects, selectedWork, siteProfile } from '../src/lib/siteData.ts';
 import { RESUME_FILES, sanitizeResumeHtml, syncResume } from '../scripts/sync-resume.js';
 
 const repoRoot = process.cwd();
@@ -61,6 +62,17 @@ test('llms.txt endpoint prerenders clean markdown summary from resumeData', asyn
 	assert.ok(body.includes('Seeker'));
 	assert.ok(body.includes('Lattice'));
 	assert.doesNotMatch(body, /<br\s*\/?>/i);
+});
+
+test('siteData exports consistent profile, enterprise, and project metadata', () => {
+	assert.equal(siteProfile.email, 'cameron@undo.is');
+	assert.ok(selectedWork.length > 0);
+	assert.ok(enterpriseWork.length > 0);
+	assert.ok(projects.length > 0);
+	for (const project of projects) {
+		assert.ok(project.id && project.name && project.summary);
+		assert.ok(project.links.length > 0, `Expected at least one link for ${project.name}`);
+	}
 });
 
 test('committed resumeData.json satisfies resume page schema contract', () => {

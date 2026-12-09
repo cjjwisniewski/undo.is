@@ -6,9 +6,11 @@ This document defines the visual, structural, and code conventions for **undo.is
 
 ## 1. Visual Identity & Aesthetic
 
-* **Theme:** Warm architectural drafting-paper light theme (`#f5f3ee` canvas with a `48px` graphite drafting grid in `body::before`) paired with hairline rules, flat warm-white surfaces (`#fbfaf7`), sharp `4px` corners, IBM Plex Serif/Sans/Mono typography, ink-black primary actions (`#14181f`), and blueprint cobalt (`#0369a1`) accents for links and active indicators.
+* **Theme:** Dual-mode architectural drafting theme with `light` / `dark` / `system` preference (`ThemeToggle.svelte` + `static/theme-init.js` to avoid flash):
+  * **Light (default):** Warm drafting paper (`#f5f3ee` canvas with a `48px` graphite drafting grid in `body::before`), flat warm-white surfaces (`#fbfaf7`), sharp `4px` corners, IBM Plex Serif/Sans/Mono typography, ink-black primary actions (`#14181f`), and blueprint cobalt (`#0369a1`) accents.
+  * **Dark (`[data-theme="dark"]`):** Warm architectural charcoal (`#111419` canvas, `#171b22` surfaces, `#ece9e1` primary text, `#38a3d8` blueprint slate accent).
 * **Brand & Logo:**
-  * **Navbar:** Uses the dark-ink Cloud + `UNDO` lockup (`src/lib/undo-lockup-light.png` imported via `vite-imagetools` `?w=240&format=webp`, `38px` height on desktop / `32px` on mobile) in `#14181f` + `#0369a1`.
+  * **Navbar:** Swaps between light-mode dark-ink lockup (`src/lib/undo-lockup-light.png`) and dark-mode lockup (`src/lib/undo-lockup.png`), both imported via `vite-imagetools` (`?w=240&format=webp`, `38px` height on desktop / `32px` on mobile).
   * **Favicon:** Uses the tightly cropped Cloud + Undo-Arrow mark (`static/favicon.png`, `128×128`) in `#64748b` + `#0ea5e9` for legibility on both light and dark browser tabs.
   * **Resume:** Keep the resume sheet (`/resume/`) text-only; `@media print` hides `.navbar` and `.site-footer` in `resume.pdf`.
 * **Tone:** Clean, restrained, engineering-focused. Avoid heavy gradients, neon clutter, or gratuitous animations.
@@ -33,10 +35,12 @@ Always reference the CSS custom properties defined in [src/app.css](src/app.css)
 | `--accent-hover` | `#075985` | Hover state for accent elements |
 | `--border-color` | `#ddd8cc` (`--c-paper-400`) | Hairline dividers, secondary button borders |
 | `--border-strong` | `#c5bfb0` (`--c-paper-500`) | Avatar, dialog, and input borders |
-| `--nav-bg` | `rgba(245, 243, 238, 0.92)` | Sticky header background |
+| `--nav-bg` | `var(--bg-surface)` | Solid sticky header background |
+
+Dark-mode overrides live under `:root[data-theme="dark"]` in [src/app.css](src/app.css) (`--bg-color: #111419`, `--bg-surface: #171b22`, `--text-primary: #ece9e1`, `--accent-color: #38a3d8`, and WCAG-safe status colors `#4ade80` / `#fbbf24` / `#f87171`).
 
 ### Semantic Status Colors
-Reserve status indicators strictly for real live telemetry (e.g., `/status` and live host readouts on `/projects`) — do not add static `"Live"` or `"Available"` pills to project or domain cards.
+Reserve status indicators strictly for real live telemetry (e.g., `/status`, live host readouts on `/projects`, and the quiet footer status link via `src/lib/status.svelte.ts`) — do not add static `"Live"` or `"Available"` pills to project or domain cards.
 * **Online / Operational:** `#15803d` (`--status-ok`)
 * **Degraded:** `#b45309` (`--status-warn`)
 * **Offline:** `#b91c1c` (`--status-err`)
@@ -57,7 +61,7 @@ Reserve status indicators strictly for real live telemetry (e.g., `/status` and 
 
 ## 4. Layout, Spacing & Responsiveness
 
-* **Document Shell:** Defined in [src/routes/+layout.svelte](src/routes/+layout.svelte) — sticky blurred `.navbar`, flex-growing `<main class="page-content">`, and bottom `.site-footer`.
+* **Document Shell:** Defined in [src/routes/+layout.svelte](src/routes/+layout.svelte) — solid sticky `.navbar` (with `ThemeToggle`), flex-growing `<main class="page-content">`, and bottom `.site-footer` (with shared live telemetry readout and `/llms.txt` link).
 * **Containers:**
   * Standard `.container`: `max-width: 900px`, `margin: 0 auto`, `padding: 2rem` (`1rem` at `max-width: 640px`).
   * Wider content pages (like `/projects`): `max-width: 960px`, `padding: 3rem 2rem` (`1.5rem 1rem` at `max-width: 640px`).
@@ -95,6 +99,7 @@ Reserve status indicators strictly for real live telemetry (e.g., `/status` and 
   * Open Graph and Twitter tags (`og:title`, `og:description`, `og:url`, `twitter:title`, `twitter:description`, `twitter:url`) using canonical `https://www.undo.is/...` URLs
 * **External Links:** Always include `target="_blank" rel="noopener noreferrer"`.
 * **Navigation & Sitemap:** When adding a new top-level route, update [src/routes/+layout.svelte](src/routes/+layout.svelte) (if it belongs in the navbar/footer) and [src/routes/sitemap.xml/+server.ts](src/routes/sitemap.xml/+server.ts).
+* **Shared Data & State:** Keep profile, selected work, enterprise highlights, and project metadata in [src/lib/siteData.ts](src/lib/siteData.ts) so `/`, `/projects/`, JSON-LD, and `/llms.txt` stay in sync. Share live homelab status fetches through [src/lib/status.svelte.ts](src/lib/status.svelte.ts).
 * **Static Adapter Compatibility:** `undo.is` builds as a static site (`@sveltejs/adapter-static`). Client-only data fetching (like `/status/`) must run inside `onMount` and handle loading, error, and visibility-aware refresh states gracefully.
 
 ---

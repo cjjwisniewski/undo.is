@@ -13,14 +13,19 @@
   import ContactModal from "$lib/components/ContactModal.svelte";
   import ThemeToggle from "$lib/components/ThemeToggle.svelte";
   import { openContactModal } from "$lib/contactModal.svelte";
+  import { siteProfile } from "$lib/siteData";
+  import { fetchStatus, getStatusSummary } from "$lib/status.svelte";
   import { initTheme } from "$lib/theme.svelte";
   import undoLockupLight from "$lib/undo-lockup-light.png?w=240&format=webp";
   import undoLockupDark from "$lib/undo-lockup.png?w=240&format=webp";
   import "../app.css";
   let { children } = $props();
 
+  const footerStatus = $derived(getStatusSummary());
+
   onMount(() => {
     initTheme();
+    fetchStatus();
   });
 </script>
 
@@ -68,10 +73,23 @@
 
 <footer class="site-footer">
   <div class="container footer-container">
-    <span>© {new Date().getFullYear()} Cameron Wisniewski</span>
+    <div class="footer-meta">
+      <span>© {new Date().getFullYear()} {siteProfile.name}</span>
+      {#if footerStatus}
+        <span class="footer-sep" aria-hidden="true">·</span>
+        <a
+          href="/status/"
+          class="footer-status {footerStatus.overall}"
+          aria-label={`Homelab status: ${footerStatus.onlineCount} of ${footerStatus.totalCount} hosts online`}
+        >
+          <span class="status-dot" aria-hidden="true"></span>
+          <span>{footerStatus.onlineCount}/{footerStatus.totalCount} hosts online</span>
+        </a>
+      {/if}
+    </div>
     <div class="footer-links">
-      <a href="https://github.com/cjjwisniewski" target="_blank" rel="me noopener noreferrer">GitHub</a>
-      <a href="https://linkedin.com/in/CameronWisniewski" target="_blank" rel="me noopener noreferrer">LinkedIn</a>
+      <a href={siteProfile.github} target="_blank" rel="me noopener noreferrer">GitHub</a>
+      <a href={siteProfile.linkedin} target="_blank" rel="me noopener noreferrer">LinkedIn</a>
       <a href="/llms.txt" data-sveltekit-reload>llms.txt</a>
       <button type="button" class="footer-link-btn" onclick={() => openContactModal()}>Contact</button>
     </div>
@@ -197,6 +215,51 @@
     gap: 1rem;
     padding: 1rem 2rem;
     flex-wrap: wrap;
+  }
+
+  .footer-meta {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.45rem 0.65rem;
+  }
+
+  .footer-sep {
+    color: var(--text-muted);
+  }
+
+  .footer-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    font-variant-numeric: tabular-nums;
+    color: var(--text-muted);
+    transition: color 0.15s ease;
+  }
+
+  .footer-status:hover {
+    color: var(--text-primary);
+  }
+
+  .footer-status .status-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+
+  .footer-status.operational .status-dot {
+    background-color: var(--status-ok);
+  }
+
+  .footer-status.degraded .status-dot {
+    background-color: var(--status-warn);
+  }
+
+  .footer-status.offline .status-dot {
+    background-color: var(--status-err);
   }
 
   .footer-links {

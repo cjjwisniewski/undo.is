@@ -102,8 +102,8 @@
 		display: none;
 		align-items: center;
 		justify-content: center;
-		width: 32px;
-		height: 32px;
+		width: 40px;
+		height: 40px;
 		padding: 0;
 		border: 1px solid var(--border-color);
 		border-radius: var(--border-radius);

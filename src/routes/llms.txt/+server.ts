@@ -1,4 +1,5 @@
 import resumeDataRaw from '../../lib/resumeData.json';
+import { enterpriseWork, projects, siteProfile } from '../../lib/siteData.ts';
 
 export const prerender = true;
 export const trailingSlash = 'never';
@@ -100,18 +101,43 @@ function buildLlmsTxt(): string {
 		})
 		.join('\n');
 
+	const enterpriseSection = enterpriseWork
+		.map((item) => `- **${item.name}** (${item.context}): ${item.summary} (${item.stack.join(', ')})`)
+		.join('\n');
+
+	const projectsSection = projects
+		.map((project) => {
+			const primaryLink = project.links.find((l) => l.external && !l.label.includes('Demo') && !l.label.includes('Snapshot') && l.label !== 'GitHub')
+				?? project.links[0];
+			const href = primaryLink
+				? primaryLink.href.startsWith('http')
+					? primaryLink.href
+					: `https://www.undo.is${primaryLink.href}`
+				: 'https://www.undo.is/projects/';
+			const extras = project.links
+				.filter((l) => l !== primaryLink)
+				.map((l) => {
+					const u = l.href.startsWith('http') ? l.href : `https://www.undo.is${l.href}`;
+					return `[${l.label}](${u})`;
+				})
+				.join(', ');
+			const extraSuffix = extras ? ` — ${extras}` : '';
+			return `- [${project.name}](${href}): ${project.summary} (${project.stack.join(', ')})${extraSuffix}`;
+		})
+		.join('\n');
+
 	const volunteeringSection = formatExperience(resumeData.volunteering?.content ?? []);
 
-	return `# Cameron Wisniewski (undo.is)
+	return `# ${siteProfile.name} (undo.is)
 
 > ${stripHtml(summary)}
 
-- **Role**: VP, Cloud Platform Architect at First National Bank
-- **Location**: Pittsburgh, PA
+- **Role**: ${siteProfile.title} at ${siteProfile.employer}
+- **Location**: ${siteProfile.location}
 - **Website**: https://www.undo.is/
-- **Email**: cameron@undo.is
-- **GitHub**: https://github.com/cjjwisniewski
-- **LinkedIn**: https://linkedin.com/in/CameronWisniewski
+- **Email**: ${siteProfile.email}
+- **GitHub**: ${siteProfile.github}
+- **LinkedIn**: ${siteProfile.linkedin}
 
 ## Pages
 
@@ -122,17 +148,11 @@ function buildLlmsTxt(): string {
 
 ## Enterprise Cloud Highlights
 
-- **Divestment Cloud Separation** (Crown Castle, 2024–2026): Zero-downtime separation of a shared enterprise cloud platform into three independently governed AWS environments with IAM boundaries, network isolation, and cutover sequencing.
-- **Zero Trust IAM Elimination** (Crown Castle, 2022–2024): Replaced standing IAM credentials across 50+ AWS accounts with short-lived Teleport certificates, cutting lateral movement window to 4 hours and enforcing Terraform + Checkov policy-as-code gates.
-- **Enterprise AI Guardrails** (Crown Castle, 2024–2026): Production agentic AI framework on AWS Bedrock and Lyzr with enterprise LLM guardrails, identity-scoped agent access, and the organization's first external-facing Amazon API Gateway platform.
+${enterpriseSection}
 
 ## Projects
 
-- [Seeker](https://seeker.cityoftraitors.com): Collectible card stock and historical pricing engine monitoring 9 international marketplaces on Azure Functions (Python), Storage Queues, Azure APIM, WireGuard EU VPN sidecar, Terraform, and SvelteKit. Includes a zero-auth [interactive demo](https://seeker.cityoftraitors.com/demo). ([GitHub](https://github.com/cjjwisniewski/seeker.cityoftraitors.com))
-- [Lattice](https://lattice.cityoftraitors.com): Field-weighted Premodern and Legacy Magic: the Gathering matchup matrix, versioned 75-card decklist tracker, offline-capable SvelteKit PWA, and identity-isolated Streamable HTTP MCP server (\`/mcp\`) on Azure Functions, APIM, and Table Storage. Includes a [demo sandbox](https://lattice.cityoftraitors.com/demo) and [metagame snapshot](https://lattice.cityoftraitors.com/meta). ([GitHub](https://github.com/cjjwisniewski/lattice.cityoftraitors.com))
-- [undo.is Status](https://www.undo.is/status/): Outage-proof edge status API and homelab UPS/host telemetry pipeline using signed heartbeats, Cloudflare Workers, Workers KV, Telegraf, InfluxDB 2.7, and Grafana. ([Infra repo](https://github.com/cjjwisniewski/undo.is_infra))
-- [City of Traitors](https://cityoftraitors.com): Long-form Premodern Magic: the Gathering chronicles and tournament reports built with SvelteKit and Azure Storage.
-- [Pitt Imps](https://pittimps.com): Pittsburgh Premodern MTG community site with a Markdown-driven event schedule and Discord coordination. ([GitHub](https://github.com/cjjwisniewski/pittimps.com))
+${projectsSection}
 
 ## Experience
 
