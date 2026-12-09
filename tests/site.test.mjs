@@ -6,6 +6,11 @@ import path from 'node:path';
 
 import { prerender as layoutPrerender, trailingSlash } from '../src/routes/+layout.ts';
 import { GET as getSitemap, prerender as sitemapPrerender } from '../src/routes/sitemap.xml/+server.ts';
+import {
+	GET as getLlmsTxt,
+	prerender as llmsPrerender,
+	trailingSlash as llmsTrailingSlash
+} from '../src/routes/llms.txt/+server.ts';
 import { RESUME_FILES, sanitizeResumeHtml, syncResume } from '../scripts/sync-resume.js';
 
 const repoRoot = process.cwd();
@@ -31,6 +36,31 @@ test('sitemap.xml endpoint prerenders valid XML with expected routes', async () 
 			`Expected sitemap to include ${route}`
 		);
 	}
+});
+
+test('llms.txt endpoint prerenders clean markdown summary from resumeData', async () => {
+	assert.equal(llmsPrerender, true);
+	assert.equal(llmsTrailingSlash, 'never');
+	const response = await getLlmsTxt();
+	assert.equal(response.status, 200);
+	assert.equal(response.headers.get('Content-Type'), 'text/plain; charset=utf-8');
+
+	const body = await response.text();
+	for (const heading of [
+		'# Cameron Wisniewski (undo.is)',
+		'## Pages',
+		'## Projects',
+		'## Experience',
+		'## Active Certifications',
+		'## Skills',
+		'## Education'
+	]) {
+		assert.ok(body.includes(heading), `Expected llms.txt to include ${heading}`);
+	}
+	assert.ok(body.includes('First National Bank'));
+	assert.ok(body.includes('Seeker'));
+	assert.ok(body.includes('Lattice'));
+	assert.doesNotMatch(body, /<br\s*\/?>/i);
 });
 
 test('committed resumeData.json satisfies resume page schema contract', () => {

@@ -72,6 +72,7 @@
     <div class="footer-links">
       <a href="https://github.com/cjjwisniewski" target="_blank" rel="me noopener noreferrer">GitHub</a>
       <a href="https://linkedin.com/in/CameronWisniewski" target="_blank" rel="me noopener noreferrer">LinkedIn</a>
+      <a href="/llms.txt" data-sveltekit-reload>llms.txt</a>
       <button type="button" class="footer-link-btn" onclick={() => openContactModal()}>Contact</button>
     </div>
   </div>
