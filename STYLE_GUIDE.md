@@ -61,7 +61,7 @@ Reserve status indicators strictly for real live telemetry (e.g., `/status`, liv
 
 ## 4. Layout, Spacing & Responsiveness
 
-* **Document Shell:** Defined in [src/routes/+layout.svelte](src/routes/+layout.svelte) — solid sticky `.navbar` (with `ThemeToggle`), flex-growing `<main class="page-content">`, and bottom `.site-footer` (with shared live telemetry readout and `/llms.txt` link).
+* **Document Shell:** Defined in [src/routes/+layout.svelte](src/routes/+layout.svelte) — solid sticky `.navbar` (with `ThemeToggle`), flex-growing `<main class="page-content">`, and bottom `.site-footer` (with shared live telemetry readout).
 * **Containers:**
   * Standard `.container`: `max-width: 900px`, `margin: 0 auto`, `padding: 2rem` (`1rem` at `max-width: 640px`).
   * Wider content pages (like `/projects`): `max-width: 960px`, `padding: 3rem 2rem` (`1.5rem 1rem` at `max-width: 640px`).
