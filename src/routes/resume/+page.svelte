@@ -1,5 +1,4 @@
 <script lang="ts">
-    import "@fontsource-variable/montserrat";
     import "./resume.css";
     import resumeDataRaw from "$lib/resumeData.json";
 

@@ -6,19 +6,19 @@
 #resume {
     margin: 0;
     background: transparent;
-    font-family: 'Montserrat Variable', 'Montserrat', sans-serif;
-    color: #000000;
+    font-family: var(--font-sans);
+    color: #14181f;
     padding: 2rem 1rem 3rem;
     letter-spacing: 0;
-    line-height: 1.05em;
+    line-height: 1.38;
 }
 
-#resume .resume * {
-    color: #000000;
+#resume .resume {
+    color: #2c3440;
 }
 
 body #resume {
-    font-size: 0.8em;
+    font-size: 0.82rem;
     background: transparent;
 }
 
@@ -36,11 +36,13 @@ body #resume {
 #resume a {
     border-bottom: none;
     text-decoration: none;
+    color: #14181f;
 }
 
 #resume .resume a:hover {
     color: var(--accent-color);
     text-decoration: underline;
+    text-underline-offset: 2px;
 }
 
 #resume #page-wrapper {
@@ -51,12 +53,13 @@ body #resume {
 #resume p {
     margin: 0;
     padding: 0;
+    color: inherit;
 }
 
 #resume strong,
 #resume b {
-    color: #000000;
-    font-weight: 800;
+    color: #14181f;
+    font-weight: 600;
 }
 
 #resume .header {
@@ -78,7 +81,8 @@ body #resume {
 }
 
 #resume .list-pipe > li:not(:last-child)::after {
-    content: "|";
+    content: "·";
+    color: #7a8494;
     margin: 0 0.25em 0 0.35em;
 }
 
@@ -86,7 +90,7 @@ body #resume {
     width: 1em;
     height: 1em;
     flex-shrink: 0;
-    color: #000000;
+    color: #525c6b;
 }
 
 #resume .profile-address {
@@ -164,19 +168,32 @@ print {
 }
 
 #resume .content-section-title {
-    color: #000000;
-    text-align: center;
-    font-size: 1em;
-    font-weight: 800;
-    letter-spacing: 0.04em;
-    padding: 0.5rem 0 0.25rem 0;
-    margin: 0 0 0.25rem 0;
+    font-family: var(--font-sans);
+    color: #14181f;
+    text-align: left;
+    font-size: 0.88em;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    padding: 0.45rem 0 0.22rem 0;
+    margin: 0 0 0.3rem 0;
     border-bottom: 1px solid #d4d4d4;
 }
 
-#resume .content-section-title span,
-#resume .content-section-title div {
+#resume .content-section-title span {
     text-transform: uppercase;
+}
+
+#resume .content-section-title br {
+    display: none;
+}
+
+#resume .content-section-title div {
+    display: inline;
+    margin-left: 0.45em;
+    font-weight: 400;
+    letter-spacing: 0;
+    text-transform: none;
+    color: #525c6b;
 }
 
 #resume .content-section-content {
@@ -199,25 +216,31 @@ print {
 }
 
 #resume .profile-name {
-    font-weight: bold;
-    font-size: 1.5em;
-    letter-spacing: 0;
+    font-family: var(--font-serif);
+    font-weight: 600;
+    font-size: 1.85em;
+    letter-spacing: -0.02em;
+    color: #14181f;
     margin: 0;
-    line-height: 1.2;
+    line-height: 1.15;
 }
 
 #resume .profile-title {
-    font-size: 1em;
+    font-size: 0.95em;
+    margin-top: 0.2em;
 }
 
 #resume .profile-title p {
     text-transform: uppercase;
     font-weight: 500;
+    letter-spacing: 0.06em;
+    color: #3f4754;
 }
 
 #resume .profile-info {
     font-size: 0.9em;
-    margin-top: 0.3em;
+    margin-top: 0.35em;
+    color: #3f4754;
 }
 
 #resume .profile ul {
@@ -284,24 +307,32 @@ print {
 
 #resume .experience-section-content-details-company {
     grid-area: experience-section-content-details-company;
-    font-weight: bold;
+    font-weight: 600;
+    color: #14181f;
 }
 
 #resume .experience-section-content-details-location {
     grid-area: experience-section-content-details-location;
+    color: #525c6b;
+    font-size: 0.92em;
 }
 
 #resume .experience-section-content-details-title {
     grid-area: experience-section-content-details-title;
+    font-weight: 500;
+    color: #1f2937;
 }
 
 #resume .experience-section-content-details-dates {
     grid-area: experience-section-content-details-dates;
+    color: #525c6b;
+    font-size: 0.92em;
+    font-variant-numeric: tabular-nums;
 }
 
 #resume .experience-section-content-details-description {
     grid-area: experience-section-content-details-description;
-    padding-top: 1em;
+    padding-top: 0.4em;
 }
 
 #resume .experience-section-content-details-description-bullets {
@@ -309,8 +340,20 @@ print {
 }
 
 #resume .experience-section-content-details-description-bullets ul {
-    margin: 0.5em 0em 0em 0.5rem;
-    padding-left: 1.5rem;
+    margin: 0.3em 0 0.15em 0;
+    padding-left: 1.25rem;
+}
+
+#resume .experience-section-content-details-description-bullets li + li,
+#resume .projects-section-content-details-description-bullets li + li,
+#resume .volunteering-section-content-details-description-bullets li + li {
+    margin-top: 0.18em;
+}
+
+#resume .experience-section-content-details + .experience-section-content-details,
+#resume .projects-section-content-details + .projects-section-content-details,
+#resume .volunteering-section-content-details + .volunteering-section-content-details {
+    margin-top: 0.35rem;
 }
 
 @media (min-width: 768px),
@@ -362,7 +405,8 @@ print {
 
 #resume .skills-section-content-details-category {
     grid-area: skills-section-content-details-category;
-    font-weight: bold;
+    font-weight: 600;
+    color: #14181f;
 }
 
 #resume .skills-section-content-details-items {
@@ -404,10 +448,14 @@ print {
 #resume .certifications-section-content-details-certification {
     grid-area: certifications-section-content-details-certification;
     font-weight: 500;
+    color: #14181f;
 }
 
 #resume .certifications-section-content-details-date-obtained {
     grid-area: certifications-section-content-details-date-obtained;
+    color: #525c6b;
+    font-size: 0.92em;
+    font-variant-numeric: tabular-nums;
 }
 
 @media (min-width: 768px),
@@ -459,15 +507,20 @@ print {
 
 #resume .education-section-content-details-school {
     grid-area: education-section-content-details-school;
-    font-weight: bold;
+    font-weight: 600;
+    color: #14181f;
 }
 
 #resume .education-section-content-details-location {
     grid-area: education-section-content-details-location;
+    color: #525c6b;
+    font-size: 0.92em;
 }
 
 #resume .education-section-content-details-degree-type {
     grid-area: education-section-content-details-degree-type;
+    font-weight: 500;
+    color: #1f2937;
 }
 
 #resume .education-section-content-details-major {
@@ -480,6 +533,9 @@ print {
 
 #resume .education-section-content-details-dates {
     grid-area: education-section-content-details-dates;
+    color: #525c6b;
+    font-size: 0.92em;
+    font-variant-numeric: tabular-nums;
 }
 
 @media (min-width: 768px),
@@ -533,24 +589,32 @@ print {
 
 #resume .volunteering-section-content-details-company {
     grid-area: volunteering-section-content-details-company;
-    font-weight: bold;
+    font-weight: 600;
+    color: #14181f;
 }
 
 #resume .volunteering-section-content-details-location {
     grid-area: volunteering-section-content-details-location;
+    color: #525c6b;
+    font-size: 0.92em;
 }
 
 #resume .volunteering-section-content-details-title {
     grid-area: volunteering-section-content-details-title;
+    font-weight: 500;
+    color: #1f2937;
 }
 
 #resume .volunteering-section-content-details-dates {
     grid-area: volunteering-section-content-details-dates;
+    color: #525c6b;
+    font-size: 0.92em;
+    font-variant-numeric: tabular-nums;
 }
 
 #resume .volunteering-section-content-details-description {
     grid-area: volunteering-section-content-details-description;
-    padding-top: 1em;
+    padding-top: 0.4em;
 }
 
 #resume .volunteering-section-content-details-description-bullets {
@@ -558,8 +622,8 @@ print {
 }
 
 #resume .volunteering-section-content-details-description-bullets ul {
-    margin: 0.5em 0em 0em 0.5rem;
-    padding-left: 1.5rem;
+    margin: 0.3em 0 0.15em 0;
+    padding-left: 1.25rem;
 }
 
 @media (min-width: 768px),
@@ -614,24 +678,32 @@ print {
 
 #resume .projects-section-content-details-company {
     grid-area: projects-section-content-details-company;
-    font-weight: bold;
+    font-weight: 600;
+    color: #14181f;
 }
 
 #resume .projects-section-content-details-location {
     grid-area: projects-section-content-details-location;
+    color: #525c6b;
+    font-size: 0.92em;
 }
 
 #resume .projects-section-content-details-title {
     grid-area: projects-section-content-details-title;
+    font-weight: 500;
+    color: #1f2937;
 }
 
 #resume .projects-section-content-details-dates {
     grid-area: projects-section-content-details-dates;
+    color: #525c6b;
+    font-size: 0.92em;
+    font-variant-numeric: tabular-nums;
 }
 
 #resume .projects-section-content-details-description {
     grid-area: projects-section-content-details-description;
-    padding-top: 1em;
+    padding-top: 0.4em;
 }
 
 #resume .projects-section-content-details-description-bullets {
@@ -639,8 +711,8 @@ print {
 }
 
 #resume .projects-section-content-details-description-bullets ul {
-    margin: 0.5em 0em 0em 0.5rem;
-    padding-left: 1.5rem;
+    margin: 0.3em 0 0.15em 0;
+    padding-left: 1.25rem;
 }
 
 @media (min-width: 768px),
@@ -842,8 +914,6 @@ print {
         padding: 0.65rem 0.75rem;
         border-radius: var(--border-radius);
         background: var(--nav-bg);
-        backdrop-filter: blur(12px);
-        -webkit-backdrop-filter: blur(12px);
         border: 1px solid var(--border-color);
     }
 
