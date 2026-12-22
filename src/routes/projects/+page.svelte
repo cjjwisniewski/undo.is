@@ -356,6 +356,10 @@
     gap: 3rem;
   }
 
+  .shot-light {
+    display: block;
+  }
+
   .shot-dark {
     display: none;
   }
@@ -558,10 +562,6 @@
     line-height: 0;
     border-bottom: 1px solid var(--border-color);
     overflow: hidden;
-  }
-
-  .figure-link picture {
-    display: block;
   }
 
   .figure-link img {
