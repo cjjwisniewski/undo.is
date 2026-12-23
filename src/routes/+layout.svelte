@@ -1,15 +1,12 @@
 <script lang="ts">
   import { onMount } from "svelte";
   import { page } from "$app/state";
-  import "@fontsource/ibm-plex-serif/500.css";
-  import "@fontsource/ibm-plex-serif/600.css";
-  import "@fontsource/ibm-plex-serif/700.css";
-  import "@fontsource/ibm-plex-sans/400.css";
-  import "@fontsource/ibm-plex-sans/500.css";
-  import "@fontsource/ibm-plex-sans/600.css";
-  import "@fontsource/ibm-plex-sans/700.css";
-  import "@fontsource/ibm-plex-mono/400.css";
-  import "@fontsource/ibm-plex-mono/500.css";
+  import "@fontsource/ibm-plex-serif/latin-600.css";
+  import "@fontsource/ibm-plex-sans/latin-400.css";
+  import "@fontsource/ibm-plex-sans/latin-500.css";
+  import "@fontsource/ibm-plex-sans/latin-600.css";
+  import "@fontsource/ibm-plex-mono/latin-400.css";
+  import "@fontsource/ibm-plex-mono/latin-500.css";
   import ContactModal from "$lib/components/ContactModal.svelte";
   import ThemeToggle from "$lib/components/ThemeToggle.svelte";
   import { openContactModal } from "$lib/contactModal.svelte";
@@ -35,8 +32,8 @@
   <div class="container nav-container">
     <div class="brand">
       <a href="/" class="brand-link" aria-label="undo.is home">
-        <img src={undoLockupLight} alt="undo.is" class="brand-logo logo-light" width="64" height="40" />
-        <img src={undoLockupDark} alt="undo.is" class="brand-logo logo-dark" width="64" height="40" />
+        <img src={undoLockupLight} alt="undo.is" class="brand-logo logo-light" width="62" height="38" />
+        <img src={undoLockupDark} alt="undo.is" class="brand-logo logo-dark" width="62" height="38" />
       </a>
     </div>
     <div class="nav-right">

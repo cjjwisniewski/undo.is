@@ -1,5 +1,12 @@
 <script lang="ts">
+  import { afterNavigate } from "$app/navigation";
   import { contactModal, closeContactModal } from "$lib/contactModal.svelte";
+
+  afterNavigate(() => {
+    if (contactModal.open) {
+      closeContactModal();
+    }
+  });
 
   let name = $state("");
   let email = $state("");
@@ -13,6 +20,7 @@
 
   let dialogEl = $state<HTMLDivElement | null>(null);
   let nameInputEl = $state<HTMLInputElement | null>(null);
+  let doneBtnEl = $state<HTMLButtonElement | null>(null);
   let lastFocusedEl: HTMLElement | null = null;
 
   $effect(() => {
@@ -51,10 +59,14 @@
       if (focusables.length === 0) return;
       const first = focusables[0];
       const last = focusables[focusables.length - 1];
-      if (event.shiftKey && document.activeElement === first) {
+      const active = document.activeElement;
+      if (!active || !dialogEl.contains(active)) {
+        event.preventDefault();
+        (event.shiftKey ? last : first).focus();
+      } else if (event.shiftKey && active === first) {
         event.preventDefault();
         last.focus();
-      } else if (!event.shiftKey && document.activeElement === last) {
+      } else if (!event.shiftKey && active === last) {
         event.preventDefault();
         first.focus();
       }
@@ -99,6 +111,9 @@
       email = "";
       message = "";
       website = "";
+      queueMicrotask(() => {
+        doneBtnEl?.focus();
+      });
     } catch (err) {
       error = err instanceof Error ? err.message : "Unable to send your message right now.";
     } finally {
@@ -148,7 +163,7 @@
             Message delivered. I'll reply by email.
           </p>
           <div class="modal-actions">
-            <button type="button" class="btn btn-primary" onclick={closeContactModal}>
+            <button bind:this={doneBtnEl} type="button" class="btn btn-primary" onclick={closeContactModal}>
               Done
             </button>
           </div>
@@ -300,8 +315,8 @@
     border: 1px solid var(--border-color);
     border-radius: var(--border-radius);
     color: var(--text-muted);
-    width: 36px;
-    height: 36px;
+    width: 40px;
+    height: 40px;
     display: inline-flex;
     align-items: center;
     justify-content: center;
@@ -361,7 +376,8 @@
 
   .field input:focus,
   .field textarea:focus {
-    outline: none;
+    outline: 2px solid var(--accent-color);
+    outline-offset: 1px;
     border-color: var(--accent-color);
   }
 

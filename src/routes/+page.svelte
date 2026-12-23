@@ -159,7 +159,7 @@
                         class="social-link copy-email-btn"
                         class:copied={copiedEmail}
                         onclick={copyEmail}
-                        aria-label={`Copy email address ${email}`}
+                        aria-label={copiedEmail ? "Email address copied" : `Copy email address ${email}`}
                     >
                         {#if copiedEmail}
                             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -174,6 +174,7 @@
                             <span class="email-label">{email}</span>
                         {/if}
                     </button>
+                    <span class="sr-only" aria-live="polite">{copiedEmail ? "Email address copied to clipboard" : ""}</span>
                 </div>
             </div>
         </section>

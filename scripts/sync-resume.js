@@ -57,44 +57,54 @@ export function sanitizeResumeHtml(input) {
         return input;
     }
 
-    // Remove script/style/iframe/object/embed/svg blocks including their contents
-    let cleaned = input.replace(
-        /<\s*(script|style|iframe|object|embed|svg)\b[^>]*>[\s\S]*?<\s*\/\s*\1\s*>/gi,
-        ''
-    );
+    let cleaned = input;
+    let previous;
+    let passes = 0;
 
-    // Filter remaining tags against strict allowlist
-    cleaned = cleaned.replace(/<\s*(\/?)\s*([a-z0-9-]+)([^>]*)>/gi, (match, slash, rawTag, rawAttrs) => {
-        const tag = rawTag.toLowerCase();
-        if (!ALLOWED_TAGS.has(tag)) {
-            return '';
-        }
-        if (slash) {
-            return tag === 'br' ? '' : `</${tag}>`;
-        }
-        if (tag === 'br') {
-            return '<br>';
-        }
+    // Loop until output stabilizes to defeat nested-tag reconstruction (e.g. <<x>script>)
+    do {
+        previous = cleaned;
+        passes += 1;
 
-        const safeAttrs = [];
-        const attrRe = /([a-z0-9-]+)\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s"'=<>`]+))/gi;
-        let attrMatch;
-        while ((attrMatch = attrRe.exec(rawAttrs)) !== null) {
-            const attrName = attrMatch[1].toLowerCase();
-            const attrVal = attrMatch[2] ?? attrMatch[3] ?? attrMatch[4] ?? '';
-            if (attrName === 'style' && (tag === 'div' || tag === 'span')) {
-                const safeStyle = sanitizeStyleAttr(attrVal);
-                if (safeStyle) safeAttrs.push(`style="${safeStyle}"`);
-            } else if (attrName === 'href' && tag === 'a') {
-                const safeHref = sanitizeHrefAttr(attrVal);
-                if (safeHref) {
-                    safeAttrs.push(`href="${safeHref}"`, 'target="_blank"', 'rel="noopener noreferrer"');
+        // Remove script/style/iframe/object/embed/svg blocks including their contents
+        cleaned = cleaned.replace(
+            /<\s*(script|style|iframe|object|embed|svg)\b[^>]*>[\s\S]*?(?:<\s*\/\s*\1\s*>|$)/gi,
+            ''
+        );
+
+        // Filter remaining tags against strict allowlist
+        cleaned = cleaned.replace(/<\s*(\/?)\s*([a-z0-9-]+)([^>]*)>/gi, (match, slash, rawTag, rawAttrs) => {
+            const tag = rawTag.toLowerCase();
+            if (!ALLOWED_TAGS.has(tag)) {
+                return '';
+            }
+            if (slash) {
+                return tag === 'br' ? '' : `</${tag}>`;
+            }
+            if (tag === 'br') {
+                return '<br>';
+            }
+
+            const safeAttrs = [];
+            const attrRe = /([a-z0-9-]+)\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s"'=<>`]+))/gi;
+            let attrMatch;
+            while ((attrMatch = attrRe.exec(rawAttrs)) !== null) {
+                const attrName = attrMatch[1].toLowerCase();
+                const attrVal = attrMatch[2] ?? attrMatch[3] ?? attrMatch[4] ?? '';
+                if (attrName === 'style' && (tag === 'div' || tag === 'span')) {
+                    const safeStyle = sanitizeStyleAttr(attrVal);
+                    if (safeStyle) safeAttrs.push(`style="${safeStyle}"`);
+                } else if (attrName === 'href' && tag === 'a') {
+                    const safeHref = sanitizeHrefAttr(attrVal);
+                    if (safeHref) {
+                        safeAttrs.push(`href="${safeHref}"`, 'target="_blank"', 'rel="noopener noreferrer"');
+                    }
                 }
             }
-        }
 
-        return safeAttrs.length > 0 ? `<${tag} ${safeAttrs.join(' ')}>` : `<${tag}>`;
-    });
+            return safeAttrs.length > 0 ? `<${tag} ${safeAttrs.join(' ')}>` : `<${tag}>`;
+        });
+    } while (cleaned !== previous && passes < 5);
 
     return cleaned;
 }
@@ -130,16 +140,11 @@ export async function syncResume({
     for (const filename of RESUME_FILES) {
         const filePath = path.join(dataDir, filename);
         if (fs.existsSync(filePath)) {
-            try {
-                const rawYaml = fs.readFileSync(filePath, 'utf8');
-                const parsed = sanitizeResumeValue(yaml.load(rawYaml));
-                const sectionName = filename.replace('.yml', '');
-                resumeData[sectionName] = parsed;
-                console.log(`- Synced ${filename}`);
-            } catch (err) {
-                const message = err instanceof Error ? err.message : String(err);
-                console.error(`Error parsing ${filename}: ${message}`);
-            }
+            const rawYaml = fs.readFileSync(filePath, 'utf8');
+            const parsed = sanitizeResumeValue(yaml.load(rawYaml));
+            const sectionName = filename.replace('.yml', '');
+            resumeData[sectionName] = parsed;
+            console.log(`- Synced ${filename}`);
         } else {
             console.warn(`Warning: ${filename} not found in ${dataDir}`);
         }

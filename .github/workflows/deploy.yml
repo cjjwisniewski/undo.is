@@ -11,8 +11,11 @@ on:
     types: [resume_updated]
 
 permissions:
-  id-token: write
   contents: read
+
+concurrency:
+  group: undois-web-deploy
+  cancel-in-progress: false
 
 jobs:
   test:
@@ -24,7 +27,7 @@ jobs:
       - name: Setup Node.js
         uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
         with:
-          node-version: 20
+          node-version: 22
           cache: 'npm'
 
       - name: Install Dependencies
@@ -40,6 +43,9 @@ jobs:
     needs: test
     if: github.event_name == 'push' || github.event_name == 'repository_dispatch'
     runs-on: ubuntu-latest
+    permissions:
+      id-token: write
+      contents: read
     steps:
       - name: Checkout Source Code
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
@@ -54,7 +60,7 @@ jobs:
       - name: Setup Node.js
         uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
         with:
-          node-version: 20
+          node-version: 22
           cache: 'npm'
 
       - name: Install Dependencies
@@ -62,6 +68,11 @@ jobs:
 
       - name: Sync Resume Data
         run: npm run sync-resume
+
+      - name: Verify Synced Resume Data
+        run: |
+          npm run check
+          npm run test
 
       - name: Build SvelteKit Static Site
         run: npm run build
@@ -82,20 +93,14 @@ jobs:
           tenant-id: ${{ secrets.AZURE_TENANT_ID }}
           subscription-id: ${{ secrets.AZURE_SUBSCRIPTION_ID }}
 
-      - name: Sync Files to Azure Storage
+      - name: Upload Files to Azure Storage
         uses: azure/CLI@9f7ce6f37c31b777ec6c6b6d1dfe7db79f497956 # v2
         with:
           azcliversion: latest
           inlineScript: |
-            # Sync dist/ to $web and prune stale hashed assets from prior deployments
-            az storage blob sync \
-              --container '$web' \
-              --account-name undoissite \
-              --source ./dist \
-              --auth-mode login \
-              --delete-destination true
+            set -euo pipefail
 
-            # Immutable content-hashed build assets: 1 year cache
+            # 1. Immutable content-hashed build assets first (never deleted before HTML updates)
             az storage blob upload-batch \
               --destination '$web' \
               --destination-path '_app/immutable' \
@@ -105,7 +110,48 @@ jobs:
               --overwrite \
               --content-cache-control "public, max-age=31536000, immutable"
 
-            # HTML pages: revalidate at browser, short edge TTL
+            # 2. Static root files (PDF, icons, OG card, sitemap, robots, security.txt)
+            # Exclude _app/immutable so hashed PNGs keep their immutable Cache-Control header
+            for ext in pdf png ico xml txt; do
+              find ./dist -maxdepth 2 -type f -name "*.$ext" -not -path "./dist/_app/*" | while IFS= read -r file; do
+                rel="${file#./dist/}"
+                az storage blob upload \
+                  --container-name '$web' \
+                  --account-name undoissite \
+                  --name "$rel" \
+                  --file "$file" \
+                  --auth-mode login \
+                  --overwrite \
+                  --content-cache-control "public, max-age=86400"
+              done
+            done
+
+            # 3. theme-init.js and _app/env.js (render-blocking root script)
+            if [ -f ./dist/theme-init.js ]; then
+              az storage blob upload \
+                --container-name '$web' \
+                --account-name undoissite \
+                --name "theme-init.js" \
+                --file ./dist/theme-init.js \
+                --auth-mode login \
+                --overwrite \
+                --content-type "application/javascript; charset=utf-8" \
+                --content-cache-control "public, max-age=3600"
+            fi
+
+            if [ -f ./dist/_app/version.json ]; then
+              az storage blob upload \
+                --container-name '$web' \
+                --account-name undoissite \
+                --name "_app/version.json" \
+                --file ./dist/_app/version.json \
+                --auth-mode login \
+                --overwrite \
+                --content-type "application/json; charset=utf-8" \
+                --content-cache-control "public, max-age=0, must-revalidate"
+            fi
+
+            # 4. HTML pages last: revalidate at browser, short edge TTL
             az storage blob upload-batch \
               --destination '$web' \
               --account-name undoissite \
@@ -114,15 +160,3 @@ jobs:
               --auth-mode login \
               --overwrite \
               --content-cache-control "public, max-age=0, s-maxage=300, must-revalidate"
-
-            # Static root files (PDF, icons, OG card, sitemap, robots, security.txt)
-            for ext in pdf png ico xml txt; do
-              az storage blob upload-batch \
-                --destination '$web' \
-                --account-name undoissite \
-                --source ./dist \
-                --pattern "*.$ext" \
-                --auth-mode login \
-                --overwrite \
-                --content-cache-control "public, max-age=86400"
-            done

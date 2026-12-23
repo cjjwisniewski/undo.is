@@ -376,12 +376,16 @@
                             <div class="css-grid">
                                 {#each volunteering.content as vol}
                                     <div class="content-section-content volunteering-section-content-details">
-                                        <p class="volunteering-section-content-details-company">
-                                            {@html vol.company}
-                                        </p>
-                                        <p class="volunteering-section-content-details-location">
-                                            {@html vol.location}
-                                        </p>
+                                        {#if vol.company}
+                                            <p class="volunteering-section-content-details-company">
+                                                {@html vol.company}
+                                            </p>
+                                        {/if}
+                                        {#if vol.location}
+                                            <p class="volunteering-section-content-details-location">
+                                                {@html vol.location}
+                                            </p>
+                                        {/if}
                                         <p class="volunteering-section-content-details-title">
                                             {@html vol.title}
                                         </p>
@@ -420,12 +424,16 @@
                             <div class="css-grid">
                                 {#each projects.content as project}
                                     <div class="content-section-content projects-section-content-details">
-                                        <p class="projects-section-content-details-company">
-                                            {@html project.company}
-                                        </p>
-                                        <p class="projects-section-content-details-location">
-                                            {@html project.location}
-                                        </p>
+                                        {#if project.company}
+                                            <p class="projects-section-content-details-company">
+                                                {@html project.company}
+                                            </p>
+                                        {/if}
+                                        {#if project.location}
+                                            <p class="projects-section-content-details-location">
+                                                {@html project.location}
+                                            </p>
+                                        {/if}
                                         <p class="projects-section-content-details-title">
                                             {@html project.title}
                                         </p>

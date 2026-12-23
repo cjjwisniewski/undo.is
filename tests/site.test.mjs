@@ -138,6 +138,14 @@ test('sanitizeResumeHtml strips unsafe markup and preserves allowed formatting',
 		sanitizeResumeHtml('<a href="javascript:alert(1)">bad</a> <a href="https://www.undo.is/">ok</a>'),
 		'<a>bad</a> <a href="https://www.undo.is/" target="_blank" rel="noopener noreferrer">ok</a>'
 	);
+	assert.equal(
+		sanitizeResumeHtml('<<x>script>alert(1)<</x>/script>Safe'),
+		'Safe'
+	);
+	assert.equal(
+		sanitizeResumeHtml('Start <script>alert(1)'),
+		'Start '
+	);
 });
 
 test('svelte.config.js configures adapter-static dist output with 404.html fallback', () => {

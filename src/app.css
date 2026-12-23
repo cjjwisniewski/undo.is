@@ -10,7 +10,7 @@
   --c-ink-950: #14181f;
   --c-ink-800: #262e3a;
   --c-ink-700: #3f4754;
-  --c-ink-500: #646e7d;
+  --c-ink-500: #57606f;
 
   /* Theme Defaults (Warm Architectural Paper) */
   --bg-color: var(--c-paper-100);
@@ -35,9 +35,9 @@
   --status-ok: #15803d;
   --status-ok-bg: rgba(21, 128, 61, 0.08);
   --status-ok-border: rgba(21, 128, 61, 0.32);
-  --status-warn: #b45309;
-  --status-warn-bg: rgba(180, 83, 9, 0.08);
-  --status-warn-border: rgba(180, 83, 9, 0.32);
+  --status-warn: #9a3412;
+  --status-warn-bg: rgba(154, 52, 18, 0.08);
+  --status-warn-border: rgba(154, 52, 18, 0.32);
   --status-err: #b91c1c;
   --status-err-bg: rgba(185, 28, 28, 0.08);
   --status-err-border: rgba(185, 28, 28, 0.32);
@@ -268,4 +268,16 @@ button:focus-visible {
   .panel {
     padding: 1.25rem;
   }
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
 }

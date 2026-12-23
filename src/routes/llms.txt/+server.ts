@@ -107,7 +107,8 @@ function buildLlmsTxt(): string {
 
 	const projectsSection = projects
 		.map((project) => {
-			const primaryLink = project.links.find((l) => l.external && !l.label.includes('Demo') && !l.label.includes('Snapshot') && l.label !== 'GitHub')
+			const primaryLink = project.links.find((l) => !l.external && l.href.startsWith('/status'))
+				?? project.links.find((l) => l.external && !l.label.includes('Demo') && !l.label.includes('Snapshot') && l.label !== 'GitHub')
 				?? project.links[0];
 			const href = primaryLink
 				? primaryLink.href.startsWith('http')
