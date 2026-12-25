@@ -190,6 +190,7 @@ print {
 #resume .content-section-title div {
     display: inline;
     margin-left: 0.45em;
+    font-size: 0.8em;
     font-weight: 400;
     letter-spacing: 0;
     text-transform: none;
@@ -841,22 +842,10 @@ print {
     header.navbar,
     footer,
     .site-footer,
-    #resume header,
-    #footer,
-    #resume aside,
-    #resume nav,
-    #resume form,
-    #resume iframe,
-    #resume .menu,
-    #resume .hero,
-    #resume .adslot,
-    #resume .resume-actions,
-    .page-wrapper {
+    #resume .resume-actions {
         display: none !important;
     }
 
-    .wrapper,
-    #page-wrapper,
     body #resume,
     #resume {
         padding: 0 !important;
@@ -942,7 +931,7 @@ print {
 @media (max-width: 640px) {
     #resume .resume-actions {
         position: sticky;
-        top: 60px;
+        top: var(--nav-height, 56px);
         z-index: 40;
         justify-content: stretch;
         padding: 0.65rem 0.75rem;

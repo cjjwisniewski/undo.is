@@ -1,6 +1,5 @@
 import fs from 'fs';
 import path from 'path';
-import { pathToFileURL } from 'url';
 import yaml from 'js-yaml';
 
 const DEFAULT_DATA_DIR = path.join(process.cwd(), 'resume-data/_data');
@@ -19,25 +18,6 @@ export const RESUME_FILES = [
 ];
 
 const ALLOWED_TAGS = new Set(['br', 'b', 'strong', 'i', 'em', 'u', 'span', 'div', 'a']);
-const SAFE_CSS_PROPS = new Set(['font-size', 'font-weight', 'font-style', 'text-decoration']);
-
-function sanitizeStyleAttr(rawStyle) {
-    const kept = [];
-    for (const decl of String(rawStyle).split(';')) {
-        const idx = decl.indexOf(':');
-        if (idx === -1) continue;
-        const prop = decl.slice(0, idx).trim().toLowerCase();
-        const val = decl.slice(idx + 1).trim();
-        if (
-            SAFE_CSS_PROPS.has(prop) &&
-            /^[a-z0-9.%-\s]+$/i.test(val) &&
-            !/url\s*\(|expression\s*\(/i.test(val)
-        ) {
-            kept.push(`${prop}:${val}`);
-        }
-    }
-    return kept.join('; ');
-}
 
 function sanitizeHrefAttr(rawHref) {
     const trimmed = String(rawHref).trim();
@@ -91,10 +71,7 @@ export function sanitizeResumeHtml(input) {
             while ((attrMatch = attrRe.exec(rawAttrs)) !== null) {
                 const attrName = attrMatch[1].toLowerCase();
                 const attrVal = attrMatch[2] ?? attrMatch[3] ?? attrMatch[4] ?? '';
-                if (attrName === 'style' && (tag === 'div' || tag === 'span')) {
-                    const safeStyle = sanitizeStyleAttr(attrVal);
-                    if (safeStyle) safeAttrs.push(`style="${safeStyle}"`);
-                } else if (attrName === 'href' && tag === 'a') {
+                if (attrName === 'href' && tag === 'a') {
                     const safeHref = sanitizeHrefAttr(attrVal);
                     if (safeHref) {
                         safeAttrs.push(`href="${safeHref}"`, 'target="_blank"', 'rel="noopener noreferrer"');

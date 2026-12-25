@@ -13,6 +13,12 @@ const config = {
 			precompress: false,
 			strict: true
 		}),
+		csp: {
+			mode: 'hash',
+			directives: {
+				'script-src': ['self']
+			}
+		},
 		prerender: {
 			handleHttpError: ({ path, referrer, message }) => {
 				if (path === '/resume.pdf') {

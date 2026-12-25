@@ -49,6 +49,8 @@ jobs:
     steps:
       - name: Checkout Source Code
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
 
       - name: Checkout Resume Data (Private Repo)
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
@@ -56,6 +58,7 @@ jobs:
           repository: cjjwisniewski/personal_resume
           token: ${{ secrets.RESUME_SYNC_TOKEN }}
           path: resume-data
+          persist-credentials: false
 
       - name: Setup Node.js
         uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
@@ -83,8 +86,16 @@ jobs:
             npx playwright-core install --with-deps chromium
           fi
 
-      - name: Generate Resume PDF
-        run: npm run generate-pdf
+      - name: Generate & Verify Resume PDF
+        run: |
+          set -euo pipefail
+          npm run generate-pdf
+          test -s ./dist/resume.pdf
+          MAGIC=$(head -c 5 ./dist/resume.pdf)
+          if [ "$MAGIC" != "%PDF-" ]; then
+            echo "::error::dist/resume.pdf does not start with %PDF- header"
+            exit 1
+          fi
 
       - name: Azure Login
         uses: azure/login@7184910d9eb2b1c5e48f7073824a90609bb9b6d6 # v2
@@ -94,69 +105,122 @@ jobs:
           subscription-id: ${{ secrets.AZURE_SUBSCRIPTION_ID }}
 
       - name: Upload Files to Azure Storage
-        uses: azure/CLI@9f7ce6f37c31b777ec6c6b6d1dfe7db79f497956 # v2
-        with:
-          azcliversion: latest
-          inlineScript: |
-            set -euo pipefail
+        run: |
+          set -euo pipefail
 
-            # 1. Immutable content-hashed build assets first (never deleted before HTML updates)
-            az storage blob upload-batch \
-              --destination '$web' \
-              --destination-path '_app/immutable' \
+          # Helper: infer explicit Content-Type so Azure Storage never falls back to octet-stream under nosniff
+          content_type_for() {
+            case "$1" in
+              *.html) echo "text/html; charset=utf-8" ;;
+              *.js|*.mjs) echo "application/javascript; charset=utf-8" ;;
+              *.css) echo "text/css; charset=utf-8" ;;
+              *.json) echo "application/json; charset=utf-8" ;;
+              *.xml) echo "application/xml; charset=utf-8" ;;
+              *.txt) echo "text/plain; charset=utf-8" ;;
+              *.pdf) echo "application/pdf" ;;
+              *.webp) echo "image/webp" ;;
+              *.avif) echo "image/avif" ;;
+              *.png) echo "image/png" ;;
+              *.jpg|*.jpeg) echo "image/jpeg" ;;
+              *.ico) echo "image/x-icon" ;;
+              *.svg) echo "image/svg+xml" ;;
+              *.woff2) echo "font/woff2" ;;
+              *.woff) echo "font/woff" ;;
+              *) echo "application/octet-stream" ;;
+            esac
+          }
+
+          upload_file() {
+            local file="$1"
+            local rel="$2"
+            local cache="$3"
+            local ctype
+            ctype=$(content_type_for "$file")
+            az storage blob upload \
+              --container-name '$web' \
               --account-name undoissite \
-              --source ./dist/_app/immutable \
+              --name "$rel" \
+              --file "$file" \
               --auth-mode login \
               --overwrite \
-              --content-cache-control "public, max-age=31536000, immutable"
+              --content-type "$ctype" \
+              --content-cache-control "$cache" \
+              --only-show-errors
+          }
 
-            # 2. Static root files (PDF, icons, OG card, sitemap, robots, security.txt)
-            # Exclude _app/immutable so hashed PNGs keep their immutable Cache-Control header
-            for ext in pdf png ico xml txt; do
-              find ./dist -maxdepth 2 -type f -name "*.$ext" -not -path "./dist/_app/*" | while IFS= read -r file; do
-                rel="${file#./dist/}"
-                az storage blob upload \
-                  --container-name '$web' \
-                  --account-name undoissite \
-                  --name "$rel" \
-                  --file "$file" \
-                  --auth-mode login \
-                  --overwrite \
-                  --content-cache-control "public, max-age=86400"
-              done
-            done
+          # 1. Immutable content-hashed build assets first (never deleted before HTML updates)
+          az storage blob upload-batch \
+            --destination '$web' \
+            --destination-path '_app/immutable' \
+            --account-name undoissite \
+            --source ./dist/_app/immutable \
+            --auth-mode login \
+            --overwrite \
+            --content-cache-control "public, max-age=31536000, immutable" \
+            --only-show-errors
 
-            # 3. theme-init.js and _app/env.js (render-blocking root script)
-            if [ -f ./dist/theme-init.js ]; then
-              az storage blob upload \
+          # Re-upload asset types that az CLI often tags as application/octet-stream
+          find ./dist/_app/immutable -type f \( -name "*.webp" -o -name "*.avif" -o -name "*.woff2" -o -name "*.woff" \) | while IFS= read -r file; do
+            rel="${file#./dist/}"
+            upload_file "$file" "$rel" "public, max-age=31536000, immutable"
+          done
+
+          # 2. Static root files (icons, OG card, robots, security.txt)
+          for file in ./dist/favicon.ico ./dist/favicon.png ./dist/apple-touch-icon.png ./dist/og-card.png ./dist/robots.txt ./dist/.well-known/security.txt; do
+            if [ -f "$file" ]; then
+              rel="${file#./dist/}"
+              upload_file "$file" "$rel" "public, max-age=86400"
+            fi
+          done
+
+          # 3. Generated/sync-coupled root artifacts: short edge TTL matching HTML
+          for file in ./dist/resume.pdf ./dist/llms.txt ./dist/sitemap.xml; do
+            if [ -f "$file" ]; then
+              rel="${file#./dist/}"
+              upload_file "$file" "$rel" "public, max-age=0, s-maxage=300, must-revalidate"
+            fi
+          done
+
+          # 4. Render-blocking and runtime SvelteKit scripts/metadata
+          for file in ./dist/theme-init.js ./dist/_app/env.js; do
+            if [ -f "$file" ]; then
+              rel="${file#./dist/}"
+              upload_file "$file" "$rel" "public, max-age=3600"
+            fi
+          done
+
+          if [ -f ./dist/_app/version.json ]; then
+            upload_file ./dist/_app/version.json "_app/version.json" "public, max-age=0, must-revalidate"
+          fi
+
+          # 5. HTML pages last: revalidate at browser, short edge TTL
+          find ./dist -type f -name "*.html" | while IFS= read -r file; do
+            rel="${file#./dist/}"
+            upload_file "$file" "$rel" "public, max-age=0, s-maxage=300, must-revalidate"
+          done
+
+          # 6. Prune orphaned non-immutable blobs (e.g., deleted static/ files) while preserving old _app/immutable bundles for open tabs
+          az storage blob list \
+            --container-name '$web' \
+            --account-name undoissite \
+            --auth-mode login \
+            --query "[].name" \
+            -o tsv \
+            --only-show-errors | while IFS= read -r blob_name; do
+            case "$blob_name" in
+              _app/immutable/*) continue ;;
+            esac
+            if [ ! -f "./dist/$blob_name" ]; then
+              echo "Pruning orphaned blob: $blob_name"
+              az storage blob delete \
                 --container-name '$web' \
                 --account-name undoissite \
-                --name "theme-init.js" \
-                --file ./dist/theme-init.js \
+                --name "$blob_name" \
                 --auth-mode login \
-                --overwrite \
-                --content-type "application/javascript; charset=utf-8" \
-                --content-cache-control "public, max-age=3600"
+                --only-show-errors
             fi
+          done
 
-            if [ -f ./dist/_app/version.json ]; then
-              az storage blob upload \
-                --container-name '$web' \
-                --account-name undoissite \
-                --name "_app/version.json" \
-                --file ./dist/_app/version.json \
-                --auth-mode login \
-                --overwrite \
-                --content-type "application/json; charset=utf-8" \
-                --content-cache-control "public, max-age=0, must-revalidate"
-            fi
-
-            # 4. HTML pages last: revalidate at browser, short edge TTL
-            az storage blob upload-batch \
-              --destination '$web' \
-              --account-name undoissite \
-              --source ./dist \
-              --pattern "*.html" \
-              --auth-mode login \
-              --overwrite \
-              --content-cache-control "public, max-age=0, s-maxage=300, must-revalidate"
+      - name: Azure Logout
+        if: always()
+        run: az logout || true

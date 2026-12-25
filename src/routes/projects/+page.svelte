@@ -1,5 +1,6 @@
 <script lang="ts">
   import { onMount } from "svelte";
+  import { jsonLdScript } from "$lib/seo";
   import { enterpriseWork, projects } from "$lib/siteData";
   import { fetchStatus, getStatusSummary } from "$lib/status.svelte";
   import seekerPreviewWebp from "$lib/screenshots/seeker-watchlist.png?w=1280&format=webp";
@@ -21,7 +22,7 @@
     fetchStatus();
   });
 
-  const breadcrumbJsonLd = `<script type="application/ld+json">${JSON.stringify({
+  const breadcrumbJsonLd = jsonLdScript({
     "@context": "https://schema.org",
     "@graph": [
       {
@@ -34,73 +35,35 @@
       {
         "@type": "ItemList",
         name: "Personal & Community Systems",
-        itemListElement: [
-          {
+        itemListElement: projects.map((project, index) => {
+          const primaryLink =
+            project.links.find((l) => !l.external) ??
+            project.links.find(
+              (l) => l.external && !l.label.includes("Demo") && !l.label.includes("Snapshot") && l.label !== "GitHub"
+            ) ??
+            project.links[0];
+          const url = primaryLink?.href.startsWith("http")
+            ? primaryLink.href
+            : `https://www.undo.is${primaryLink?.href ?? "/projects/"}`;
+          const repoLink = project.links.find(
+            (l) => l.href.startsWith("https://github.com/")
+          )?.href;
+          return {
             "@type": "ListItem",
-            position: 1,
+            position: index + 1,
             item: {
-              "@type": "SoftwareSourceCode",
-              name: "Seeker",
-              description: "Collectible card stock and historical pricing platform monitoring 9 international marketplaces on Azure Functions and Terraform.",
-              url: "https://seeker.cityoftraitors.com",
-              codeRepository: "https://github.com/cjjwisniewski/seeker.cityoftraitors.com",
-              programmingLanguage: ["Python", "TypeScript"],
+              "@type": repoLink ? "SoftwareSourceCode" : "WebSite",
+              name: project.name,
+              description: project.summary,
+              url,
+              ...(repoLink ? { codeRepository: repoLink } : {}),
               author: { "@id": "https://www.undo.is/#person" }
             }
-          },
-          {
-            "@type": "ListItem",
-            position: 2,
-            item: {
-              "@type": "SoftwareSourceCode",
-              name: "Lattice",
-              description: "Field-weighted MTG matchup matrix, offline PWA, and identity-isolated MCP server on Azure Functions and Terraform.",
-              url: "https://lattice.cityoftraitors.com",
-              codeRepository: "https://github.com/cjjwisniewski/lattice.cityoftraitors.com",
-              programmingLanguage: ["Python", "TypeScript"],
-              author: { "@id": "https://www.undo.is/#person" }
-            }
-          },
-          {
-            "@type": "ListItem",
-            position: 3,
-            item: {
-              "@type": "SoftwareSourceCode",
-              name: "undo.is Status",
-              description: "Outage-proof homelab telemetry and edge status API backed by Cloudflare Workers, Workers KV, Telegraf, InfluxDB 2.7, and Grafana.",
-              url: "https://www.undo.is/status/",
-              codeRepository: "https://github.com/cjjwisniewski/undo.is_infra",
-              author: { "@id": "https://www.undo.is/#person" }
-            }
-          },
-          {
-            "@type": "ListItem",
-            position: 4,
-            item: {
-              "@type": "WebSite",
-              name: "City of Traitors",
-              description: "Premodern Magic: the Gathering tournament reports and editorial site.",
-              url: "https://cityoftraitors.com",
-              author: { "@id": "https://www.undo.is/#person" }
-            }
-          },
-          {
-            "@type": "ListItem",
-            position: 5,
-            item: {
-              "@type": "SoftwareSourceCode",
-              name: "Pitt Imps",
-              description: "Pittsburgh Premodern Magic: the Gathering community site.",
-              url: "https://pittimps.com",
-              codeRepository: "https://github.com/cjjwisniewski/pittimps.com",
-              programmingLanguage: "TypeScript",
-              author: { "@id": "https://www.undo.is/#person" }
-            }
-          }
-        ]
+          };
+        })
       }
     ]
-  })}<\/script>`;
+  });
 </script>
 
 <svelte:head>

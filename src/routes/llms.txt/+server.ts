@@ -67,7 +67,7 @@ function formatExperience(entries: ResumeEntry[]): string {
 			const title = stripHtml(entry.title);
 			const dates = stripHtml(entry.dates);
 			const org = currentLocation ? `${currentCompany} (${currentLocation})` : currentCompany;
-			const header = org ? `### ${title} — ${org} (${dates})` : `### ${title} (${dates})`;
+			const header = org ? `### ${title} - ${org} (${dates})` : `### ${title} (${dates})`;
 			const bullets = (entry['description-bullets'] ?? [])
 				.map((b) => `- ${stripHtml(b.bullet)}`)
 				.join('\n');
@@ -97,7 +97,7 @@ function buildLlmsTxt(): string {
 	const educationSection = (resumeData.education?.content ?? [])
 		.map((edu) => {
 			const minor = edu.minor ? `, Minor in ${stripHtml(edu.minor)}` : '';
-			return `- ${stripHtml(edu['degree-type'])} in ${stripHtml(edu.major)}${minor} — ${stripHtml(edu.school)}, ${stripHtml(edu.location)} (${stripHtml(edu.dates)})`;
+			return `- ${stripHtml(edu['degree-type'])} in ${stripHtml(edu.major)}${minor} - ${stripHtml(edu.school)}, ${stripHtml(edu.location)} (${stripHtml(edu.dates)})`;
 		})
 		.join('\n');
 
@@ -122,7 +122,7 @@ function buildLlmsTxt(): string {
 					return `[${l.label}](${u})`;
 				})
 				.join(', ');
-			const extraSuffix = extras ? ` — ${extras}` : '';
+			const extraSuffix = extras ? ` - ${extras}` : '';
 			return `- [${project.name}](${href}): ${project.summary} (${project.stack.join(', ')})${extraSuffix}`;
 		})
 		.join('\n');

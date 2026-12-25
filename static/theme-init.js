@@ -11,7 +11,6 @@
 					: 'light'
 				: pref;
 		document.documentElement.setAttribute('data-theme', resolved);
-		document.documentElement.style.colorScheme = resolved;
 	} catch {
 		document.documentElement.setAttribute('data-theme', 'light');
 	}

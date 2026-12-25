@@ -125,10 +125,10 @@ test('syncResume parses YAML sections into JSON and rejects missing dataDir', as
 	}
 });
 
-test('sanitizeResumeHtml strips unsafe markup and preserves allowed formatting', () => {
+test('sanitizeResumeHtml strips unsafe markup and inline styles while preserving allowed tags', () => {
 	assert.equal(
 		sanitizeResumeHtml('Active Certifications<br><div style="font-size:0.8em; font-weight:normal">(Date)</div>'),
-		'Active Certifications<br><div style="font-size:0.8em; font-weight:normal">(Date)</div>'
+		'Active Certifications<br><div>(Date)</div>'
 	);
 	assert.equal(
 		sanitizeResumeHtml('Hello <script>alert(1)</script><img src=x onerror=alert(1)><b>World</b>'),

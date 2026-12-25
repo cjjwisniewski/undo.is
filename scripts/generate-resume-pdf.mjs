@@ -126,7 +126,20 @@ async function generatePdf() {
 		});
 
 		const page = await browser.newPage();
-		await page.goto(`http://127.0.0.1:${port}/resume/`, {
+		const allowedOrigin = `http://127.0.0.1:${port}`;
+		await page.route('**/*', (route) => {
+			const reqUrl = route.request().url();
+			if (
+				reqUrl.startsWith(allowedOrigin) ||
+				reqUrl.startsWith('data:') ||
+				reqUrl.startsWith('about:')
+			) {
+				return route.continue();
+			}
+			return route.abort();
+		});
+
+		await page.goto(`${allowedOrigin}/resume/`, {
 			waitUntil: 'load',
 			timeout: 30000
 		});

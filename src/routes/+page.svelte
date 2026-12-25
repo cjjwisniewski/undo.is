@@ -1,5 +1,7 @@
 <script lang="ts">
+    import { onDestroy } from "svelte";
     import { openContactModal } from "$lib/contactModal.svelte";
+    import { jsonLdScript } from "$lib/seo";
     import { selectedWork, siteProfile } from "$lib/siteData";
     import avatarWebp from "$lib/avatar.jpg?w=440&format=webp";
     import avatarJpeg from "$lib/avatar.jpg?w=440&format=jpeg";
@@ -29,13 +31,18 @@
             if (copyTimer) clearTimeout(copyTimer);
             copyTimer = setTimeout(() => {
                 copiedEmail = false;
+                copyTimer = null;
             }, 2000);
         } catch {
             openContactModal();
         }
     }
 
-    const structuredData = JSON.stringify({
+    onDestroy(() => {
+        if (copyTimer) clearTimeout(copyTimer);
+    });
+
+    const structuredDataTag = jsonLdScript({
         "@context": "https://schema.org",
         "@graph": [
             {
@@ -79,7 +86,6 @@
             }
         ]
     });
-    const structuredDataTag = `<script type="application/ld+json">${structuredData}<\/script>`;
 </script>
 
 <svelte:head>

@@ -1,7 +1,6 @@
 import { createRequire } from 'node:module';
 import { execFileSync } from 'node:child_process';
 import fs from 'node:fs';
-import os from 'node:os';
 import path from 'node:path';
 
 if (process.env.GITHUB_ACTIONS !== 'true') {

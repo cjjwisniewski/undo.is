@@ -1,5 +1,6 @@
 <script lang="ts">
     import "./resume.css";
+    import { jsonLdScript } from "$lib/seo";
     import resumeDataRaw from "$lib/resumeData.json";
 
     interface ResumeBullet {
@@ -98,14 +99,14 @@
     function printResume() {
         window.print();
     }
-    const breadcrumbJsonLd = `<script type="application/ld+json">${JSON.stringify({
+    const breadcrumbJsonLd = jsonLdScript({
         "@context": "https://schema.org",
         "@type": "BreadcrumbList",
         itemListElement: [
             { "@type": "ListItem", position: 1, name: "Home", item: "https://www.undo.is/" },
             { "@type": "ListItem", position: 2, name: "Resume", item: "https://www.undo.is/resume/" }
         ]
-    })}<\/script>`;
+    });
 </script>
 
 <svelte:head>

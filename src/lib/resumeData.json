@@ -1,6 +1,6 @@
 {
   "certifications": {
-    "section-title": "Active Certifications<br><div style=\"font-size:0.8em; font-weight:normal\">(Date Obtained)</div>",
+    "section-title": "Active Certifications<br><div>(Date Obtained)</div>",
     "content": [
       {
         "certification": "AWS Certified Security - Specialty",

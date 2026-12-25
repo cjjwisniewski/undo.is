@@ -15,7 +15,6 @@ function resolveTheme(pref: ThemePreference): ResolvedTheme {
 function applyTheme(resolved: ResolvedTheme): void {
 	if (typeof document === 'undefined') return;
 	document.documentElement.setAttribute('data-theme', resolved);
-	document.documentElement.style.colorScheme = resolved;
 }
 
 export const themeState = $state<{

@@ -1,13 +1,13 @@
 <script lang="ts">
   import { onMount } from "svelte";
   import { openContactModal } from "$lib/contactModal.svelte";
+  import { jsonLdScript } from "$lib/seo";
 
   interface DomainListing {
     name: string;
     category: string;
     summary: string;
     priceNote: string;
-    status: "Available" | "Reserved";
   }
 
   const domains: DomainListing[] = [
@@ -15,8 +15,7 @@
       name: "naiad.io",
       category: "5-letter .io",
       summary: "Short, brandable .io domain I own and am open to selling.",
-      priceNote: "Open to reasonable offers",
-      status: "Available"
+      priceNote: "Open to reasonable offers"
     }
   ];
 
@@ -39,8 +38,8 @@
   onMount(() => {
     const params = new URLSearchParams(window.location.search);
     const raw = (params.get("from") || params.get("domain") || "").trim().toLowerCase();
-    // Accept only syntactically valid domain strings
-    if (raw && /^[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?(?:\.[a-z0-9-]{2,})+$/.test(raw)) {
+    // Accept only syntactically valid domain strings (matching workers/contact.js DOMAIN_RE)
+    if (raw && /^(?=.{1,253}$)(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z]{2,63}$/.test(raw)) {
       referredDomain = raw;
     }
   });
@@ -48,14 +47,14 @@
   const metaDescription =
     "Curated domain names owned by Cameron Wisniewski that are currently available for acquisition, including naiad.io.";
 
-  const breadcrumbJsonLd = `<script type="application/ld+json">${JSON.stringify({
+  const breadcrumbJsonLd = jsonLdScript({
     "@context": "https://schema.org",
     "@type": "BreadcrumbList",
     itemListElement: [
       { "@type": "ListItem", position: 1, name: "Home", item: "https://www.undo.is/" },
       { "@type": "ListItem", position: 2, name: "Domains", item: "https://www.undo.is/domains/" }
     ]
-  })}<\/script>`;
+  });
 </script>
 
 <svelte:head>

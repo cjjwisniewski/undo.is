@@ -1,5 +1,6 @@
 <script lang="ts">
   import { onMount } from "svelte";
+  import { jsonLdScript } from "$lib/seo";
   import { fetchStatus as loadStatus, statusStore } from "$lib/status.svelte";
 
   let nowTick = $state(Date.now());
@@ -72,14 +73,14 @@
       document.removeEventListener("visibilitychange", onVisibilityChange);
     };
   });
-  const breadcrumbJsonLd = `<script type="application/ld+json">${JSON.stringify({
+  const breadcrumbJsonLd = jsonLdScript({
     "@context": "https://schema.org",
     "@type": "BreadcrumbList",
     itemListElement: [
       { "@type": "ListItem", position: 1, name: "Home", item: "https://www.undo.is/" },
       { "@type": "ListItem", position: 2, name: "Status", item: "https://www.undo.is/status/" }
     ]
-  })}<\/script>`;
+  });
 </script>
 
 <svelte:head>
@@ -132,11 +133,11 @@
         <div class="host-row">
           <div class="host-identity">
             <h2>{host.label}</h2>
-            <span class="role">{host.role}</span>
+            <span class="role">{host.role}{host.core === false ? " · On-demand" : ""}</span>
           </div>
-          <span class="status-tag {host.status}">
+          <span class="status-tag {host.status === 'online' ? 'online' : host.core === false ? 'standby' : 'offline'}">
             <span class="dot" aria-hidden="true"></span>
-            {host.status === "online" ? "Online" : "Offline"}
+            {host.status === "online" ? "Online" : host.core === false ? "Standby" : "Offline"}
           </span>
           <div class="host-uptime">
             <span class="uptime-label">Uptime</span>
@@ -284,6 +285,12 @@
     background: var(--status-err-bg);
     border-color: var(--status-err-border);
     color: var(--status-err);
+  }
+
+  .status-tag.standby {
+    background: var(--bg-inset);
+    border-color: var(--border-color);
+    color: var(--text-muted);
   }
 
   .dot {

@@ -172,23 +172,35 @@
 
   @media (max-width: 640px) {
     .nav-container {
-      padding: 0.65rem 1rem;
+      padding: 0.65rem 0.9rem;
     }
 
     .brand-logo {
-      height: 32px;
+      height: 30px;
     }
 
     .nav-right {
-      gap: 0.75rem;
+      gap: 0.55rem;
     }
 
     .nav-links {
-      gap: 0.85rem;
+      gap: 0.65rem;
     }
 
     .nav-links a {
-      font-size: 0.875rem;
+      font-size: 0.84rem;
+    }
+  }
+
+  @media (max-width: 390px) {
+    .nav-container {
+      flex-wrap: wrap;
+      gap: 0.4rem 0.75rem;
+    }
+
+    .nav-right {
+      width: 100%;
+      justify-content: space-between;
     }
   }
 

@@ -27,7 +27,13 @@
     if (contactModal.open) {
       lastFocusedEl =
         document.activeElement instanceof HTMLElement ? document.activeElement : null;
-      document.body.style.overflow = "hidden";
+      document.body.classList.add("modal-open");
+      const backgroundNodes = Array.from(
+        document.querySelectorAll<HTMLElement>("header.navbar, main#main-content, footer.site-footer")
+      );
+      for (const el of backgroundNodes) {
+        el.setAttribute("inert", "");
+      }
       subject = contactModal.subject;
       submitted = false;
       error = null;
@@ -37,7 +43,10 @@
       });
 
       return () => {
-        document.body.style.overflow = "";
+        document.body.classList.remove("modal-open");
+        for (const el of backgroundNodes) {
+          el.removeAttribute("inert");
+        }
         lastFocusedEl?.focus();
         lastFocusedEl = null;
       };
@@ -268,7 +277,7 @@
     position: fixed;
     inset: 0;
     z-index: 500;
-    background: rgba(20, 24, 31, 0.5);
+    background: var(--backdrop-bg);
     display: flex;
     align-items: center;
     justify-content: center;

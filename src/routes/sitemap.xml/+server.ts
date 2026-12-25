@@ -8,11 +8,9 @@ const ROUTES = [
 ];
 
 export async function GET() {
-    const lastmod = new Date().toISOString().split('T')[0];
     const urls = ROUTES.map(
         ({ path, priority }) => `    <url>
         <loc>https://www.undo.is${path}</loc>
-        <lastmod>${lastmod}</lastmod>
         <priority>${priority}</priority>
     </url>`
     ).join('\n');

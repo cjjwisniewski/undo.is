@@ -50,8 +50,10 @@
   --font-sans: 'IBM Plex Sans', system-ui, -apple-system, sans-serif;
   --font-mono: 'IBM Plex Mono', ui-monospace, 'SFMono-Regular', Menlo, Monaco, Consolas, monospace;
 
-  /* Navigation Token */
+  /* Navigation & Overlay Tokens */
   --nav-bg: var(--bg-surface);
+  --nav-height: 62px;
+  --backdrop-bg: rgba(20, 24, 31, 0.5);
 
   /* Architectural Grid Line */
   --grid-line: rgba(20, 24, 31, 0.055);
@@ -93,8 +95,23 @@
   --border-strong: #414c5f;
 
   --nav-bg: var(--bg-surface);
+  --backdrop-bg: rgba(0, 0, 0, 0.72);
   --grid-line: rgba(236, 233, 225, 0.045);
   color-scheme: dark;
+}
+
+.sveltekit-root {
+  display: contents;
+}
+
+body.modal-open {
+  overflow: hidden;
+}
+
+@media (max-width: 640px) {
+  :root {
+    --nav-height: 56px;
+  }
 }
 
 * {
