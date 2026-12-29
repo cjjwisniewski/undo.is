@@ -30,7 +30,7 @@ Always reference the CSS custom properties defined in [src/app.css](src/app.css)
 | `--bg-elevated` | `#ffffff` | Form inputs |
 | `--text-primary` | `#14181f` (`--c-ink-950`) | Headings, primary labels, active nav links |
 | `--text-secondary` | `#3f4754` (`--c-ink-700`) | Body copy, descriptions, subtitles |
-| `--text-muted` | `#646e7d` (`--c-ink-500`) | De-emphasized metadata, social links |
+| `--text-muted` | `#57606f` (`--c-ink-500`) | De-emphasized metadata, social links |
 | `--accent-color` | `#0369a1` | Links, active indicators |
 | `--accent-hover` | `#075985` | Hover state for accent elements |
 | `--border-color` | `#ddd8cc` (`--c-paper-400`) | Hairline dividers, secondary button borders |
@@ -42,7 +42,7 @@ Dark-mode overrides live under `:root[data-theme="dark"]` in [src/app.css](src/a
 ### Semantic Status Colors
 Reserve status indicators strictly for real live telemetry (e.g., `/status`, live host readouts on `/projects`, and the quiet footer status link via `src/lib/status.svelte.ts`) — do not add static `"Live"` or `"Available"` pills to project or domain cards.
 * **Online / Operational:** `#15803d` (`--status-ok`)
-* **Degraded:** `#b45309` (`--status-warn`)
+* **Degraded:** `#9a3412` (`--status-warn`)
 * **Offline:** `#b91c1c` (`--status-err`)
 
 ---

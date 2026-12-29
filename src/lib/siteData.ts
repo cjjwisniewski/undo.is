@@ -54,7 +54,7 @@ export interface Project {
 export const siteProfile: SiteProfile = {
 	name: 'Cameron Wisniewski',
 	title: 'VP, Cloud Platform Architect',
-	domainFocus: 'AWS & Azure · Zero Trust · Platform Engineering',
+	domainFocus: 'AWS & Azure · Zero Trust · Terraform IaC · Platform Engineering',
 	email: 'cameron@undo.is',
 	github: 'https://github.com/cjjwisniewski',
 	linkedin: 'https://linkedin.com/in/CameronWisniewski',
@@ -250,7 +250,21 @@ export const projects: Project[] = [
 		name: 'undo.is Status',
 		tagline: 'Outage-proof homelab telemetry & edge status API',
 		summary:
-			'An edge-hosted status API and observability stack designed to keep reporting accurate health even during a full home-network or power outage. A local container pushes signed heartbeats to a Cloudflare Worker backed by Workers KV, while Telegraf, InfluxDB 2.7, and Grafana handle host and UPS metrics plus Discord alerts.',
+			'An edge-hosted status API and observability stack designed to keep reporting accurate health even during a full home-network or power outage. A local container pushes authenticated heartbeats to a Cloudflare Worker backed by Workers KV, while Telegraf, InfluxDB 2.7, and Grafana handle host and UPS metrics plus Discord alerts.',
+		details: [
+			{
+				label: 'Outage-isolated edge API',
+				text: 'A local container pushes Bearer-authenticated heartbeats to a Cloudflare Worker backed by Workers KV, so status reads stay available even during a full home-network or power outage.'
+			},
+			{
+				label: 'Failover & caching',
+				text: 'Constant-time token verification, strict host-ID allowlisting, and an 11-minute stale threshold automatically mark hosts offline if heartbeats stop. Edge caching uses 30s s-maxage with bypass on manual refresh.'
+			},
+			{
+				label: 'Metrics & alerting',
+				text: 'Telegraf collects host and UPS telemetry into InfluxDB 2.7 for Grafana dashboards, with Discord alerts covering outages and power events.'
+			}
+		],
 		stack: [
 			'Cloudflare Workers',
 			'Workers KV',

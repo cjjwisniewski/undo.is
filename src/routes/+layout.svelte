@@ -77,10 +77,10 @@
         <a
           href="/status/"
           class="footer-status {footerStatus.overall}"
-          aria-label={`Homelab status: ${footerStatus.onlineCount} of ${footerStatus.totalCount} hosts online`}
+          aria-label={footerStatus.ariaLabel}
         >
           <span class="status-dot" aria-hidden="true"></span>
-          <span>{footerStatus.onlineCount}/{footerStatus.totalCount} hosts online</span>
+          <span>{footerStatus.label}</span>
         </a>
       {/if}
     </div>

@@ -29,7 +29,15 @@
 
   function formatUpdated(ts: number | null): string {
     if (!ts) return "Never";
-    return new Date(ts).toLocaleString();
+    return new Date(ts).toLocaleString(undefined, {
+      year: "numeric",
+      month: "short",
+      day: "numeric",
+      hour: "numeric",
+      minute: "2-digit",
+      second: "2-digit",
+      timeZoneName: "short"
+    });
   }
 
   function formatRelative(ts: number | null, now: number): string {
@@ -43,8 +51,8 @@
     return `${Math.floor(diffHr / 24)}d ago`;
   }
 
-  async function fetchStatus(manual = false) {
-    await loadStatus({ manual, force: true });
+  async function fetchStatus(manual = false, force = true) {
+    await loadStatus({ manual, force });
     nowTick = Date.now();
   }
 
@@ -63,7 +71,7 @@
     const onVisibilityChange = () => {
       if (document.visibilityState === "visible") {
         nowTick = Date.now();
-        fetchStatus();
+        fetchStatus(false, false);
       }
     };
     document.addEventListener("visibilitychange", onVisibilityChange);

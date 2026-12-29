@@ -15,6 +15,28 @@
 
 #resume .resume {
     color: #2c3440;
+    width: 100%;
+    max-width: 210mm;
+    margin: auto;
+    background: #ffffff;
+    border: 1px solid var(--border-color);
+    border-radius: var(--border-radius);
+    box-shadow: 0 8px 28px rgba(20, 24, 31, 0.08);
+    padding: 1.25em 0;
+    display: grid;
+    grid-gap: 5px;
+    grid-template-columns: 1fr;
+    grid-template-areas:
+        "profile"
+        "objective"
+        "experience"
+        "projects"
+        "skills"
+        "certifications"
+        "education"
+        "volunteering"
+        "interests"
+        "references";
 }
 
 body #resume {
@@ -22,15 +44,12 @@ body #resume {
     background: transparent;
 }
 
-#content {
-    margin-bottom: 3em;
-}
-
-#resume #main {
-    margin-left: auto !important;
-    margin-right: auto !important;
-    display: grid !important;
-    background: transparent;
+@media (min-width: 768px),
+print {
+    #resume .resume {
+        width: 210mm;
+        padding: 1em 0;
+    }
 }
 
 #resume a {
@@ -45,11 +64,6 @@ body #resume {
     text-underline-offset: 2px;
 }
 
-#resume #page-wrapper {
-    padding-top: 0em;
-    background: transparent;
-}
-
 #resume p {
     margin: 0;
     padding: 0;
@@ -60,10 +74,6 @@ body #resume {
 #resume b {
     color: #14181f;
     font-weight: 600;
-}
-
-#resume .header {
-    margin: 1em;
 }
 
 #resume .list-pipe {
@@ -100,64 +110,16 @@ body #resume {
     margin-bottom: 0.3rem;
 }
 
-#resume .resume {
-    width: 100%;
-    max-width: 210mm;
-    margin: auto;
-    background: #ffffff;
-    border: 1px solid var(--border-color);
-    border-radius: var(--border-radius);
-    box-shadow: 0 8px 28px rgba(20, 24, 31, 0.08);
-    padding: 1.25em 0;
-    display: grid;
-    grid-gap: 5px;
-    grid-template-columns: 1fr;
-    grid-template-areas:
-        "profile"
-        "objective"
-        "experience"
-        "projects"
-        "skills"
-        "certifications"
-        "education"
-        "volunteering"
-        "interests"
-        "references";
-}
-
-@media (min-width: 768px),
-print {
-    #resume .resume {
-        width: 210mm;
-        max-width: 210mm;
-        background: #ffffff;
-        border: 1px solid var(--border-color);
-        box-shadow: 0 8px 28px rgba(20, 24, 31, 0.08);
-        padding: 1em 0em 1em 0em;
-        margin: auto;
-        display: grid;
-        grid-gap: 5px;
-        grid-template-columns: 1fr 6fr;
-        grid-template-areas:
-            "profile profile"
-            "objective objective"
-            "experience experience"
-            "projects projects"
-            "skills skills"
-            "certifications certifications"
-            "education education"
-            "volunteering volunteering"
-            "interests interests"
-            "references references";
-    }
-}
-
 #resume .content-section {
     padding: 0 2rem;
     margin: 0.25rem 0;
 }
 
 @media (max-width: 640px) {
+    body #resume {
+        font-size: 0.88rem;
+    }
+
     #resume {
         padding: 1.25rem 0.75rem 2rem;
     }
@@ -207,15 +169,63 @@ print {
     grid-gap: 5px;
 }
 
-#resume .css-inline-block {
-    display: inline-block;
-}
-
+/* Section Grid Areas */
 #resume .profile {
     text-align: center;
     grid-area: profile;
 }
 
+#resume .objective {
+    grid-area: objective;
+}
+
+#resume .experience {
+    grid-area: experience;
+}
+
+#resume .projects {
+    grid-area: projects;
+}
+
+#resume .skills {
+    grid-area: skills;
+}
+
+#resume .certifications {
+    grid-area: certifications;
+}
+
+#resume .education {
+    grid-area: education;
+}
+
+#resume .volunteering {
+    grid-area: volunteering;
+}
+
+#resume .interests {
+    grid-area: interests;
+}
+
+#resume .references {
+    grid-area: references;
+}
+
+/* Shared Vertical Section Wrapper */
+#resume .objective-section,
+#resume .experience-section,
+#resume .projects-section,
+#resume .volunteering-section,
+#resume .skills-section,
+#resume .certifications-section,
+#resume .education-section,
+#resume .interests-section,
+#resume .references-section {
+    display: grid;
+    grid-template-columns: 1fr;
+}
+
+/* Profile */
 #resume .profile-name {
     font-family: var(--font-serif);
     font-weight: 600;
@@ -254,93 +264,70 @@ print {
     display: inline;
 }
 
-#resume .objective {
-    grid-area: objective;
-}
-
-#resume .objective-section {
+/* Experience, Projects & Volunteering Entries */
+#resume .experience-section-content-details,
+#resume .projects-section-content-details,
+#resume .volunteering-section-content-details {
     display: grid;
     grid-template-columns: 1fr;
     grid-template-areas:
-        "objective-section-title"
-        "objective-section-content";
+        "company"
+        "location"
+        "title"
+        "dates"
+        "description"
+        "bullets";
 }
 
-#resume .objective-section-title {
-    grid-area: objective-section-title;
-}
-
-#resume .objective-section-content {
-    grid-area: objective-section-content;
-}
-
-#resume .experience {
-    grid-area: experience;
-}
-
-#resume .experience-section {
-    display: grid;
-    grid-template-columns: 1fr;
-    grid-template-areas:
-        "experience-section-title"
-        "experience-section-content";
-}
-
-#resume .experience-section-title {
-    grid-area: experience-section-title;
-}
-
-#resume .experience-section-content {
-    grid-area: experience-section-content;
-}
-
-#resume .experience-section-content-details {
-    display: grid;
-    grid-template-columns: 4fr;
-    grid-template-areas:
-        "experience-section-content-details-company"
-        "experience-section-content-details-location"
-        "experience-section-content-details-title"
-        "experience-section-content-details-dates"
-        "experience-section-content-details-description"
-        "experience-section-content-details-description-bullets";
-}
-
-#resume .experience-section-content-details-company {
-    grid-area: experience-section-content-details-company;
+#resume .experience-section-content-details-company,
+#resume .projects-section-content-details-company,
+#resume .volunteering-section-content-details-company {
+    grid-area: company;
     font-weight: 600;
     color: #14181f;
 }
 
-#resume .experience-section-content-details-location {
-    grid-area: experience-section-content-details-location;
+#resume .experience-section-content-details-location,
+#resume .projects-section-content-details-location,
+#resume .volunteering-section-content-details-location {
+    grid-area: location;
     color: #525c6b;
     font-size: 0.92em;
 }
 
-#resume .experience-section-content-details-title {
-    grid-area: experience-section-content-details-title;
+#resume .experience-section-content-details-title,
+#resume .projects-section-content-details-title,
+#resume .volunteering-section-content-details-title {
+    grid-area: title;
     font-weight: 500;
     color: #1f2937;
 }
 
-#resume .experience-section-content-details-dates {
-    grid-area: experience-section-content-details-dates;
+#resume .experience-section-content-details-dates,
+#resume .projects-section-content-details-dates,
+#resume .volunteering-section-content-details-dates {
+    grid-area: dates;
     color: #525c6b;
     font-size: 0.92em;
     font-variant-numeric: tabular-nums;
 }
 
-#resume .experience-section-content-details-description {
-    grid-area: experience-section-content-details-description;
+#resume .experience-section-content-details-description,
+#resume .projects-section-content-details-description,
+#resume .volunteering-section-content-details-description {
+    grid-area: description;
     padding-top: 0.4em;
 }
 
-#resume .experience-section-content-details-description-bullets {
-    grid-area: experience-section-content-details-description-bullets;
+#resume .experience-section-content-details-description-bullets,
+#resume .projects-section-content-details-description-bullets,
+#resume .volunteering-section-content-details-description-bullets {
+    grid-area: bullets;
 }
 
-#resume .experience-section-content-details-description-bullets ul {
+#resume .experience-section-content-details-description-bullets ul,
+#resume .projects-section-content-details-description-bullets ul,
+#resume .volunteering-section-content-details-description-bullets ul {
     margin: 0.3em 0 0.15em 0;
     padding-left: 1.25rem;
 }
@@ -359,45 +346,32 @@ print {
 
 @media (min-width: 768px),
 print {
-    #resume .experience-section-content-details {
-        display: grid;
+    #resume .experience-section-content-details,
+    #resume .projects-section-content-details,
+    #resume .volunteering-section-content-details {
         grid-template-columns: 2fr 2fr;
         grid-template-areas:
-            "experience-section-content-details-company experience-section-content-details-location"
-            "experience-section-content-details-title experience-section-content-details-dates"
-            "experience-section-content-details-description experience-section-content-details-description"
-            "experience-section-content-details-description-bullets experience-section-content-details-description-bullets";
+            "company location"
+            "title dates"
+            "description description"
+            "bullets bullets";
     }
 
     #resume .experience-section-content-details-location,
-    #resume .experience-section-content-details-dates {
+    #resume .experience-section-content-details-dates,
+    #resume .projects-section-content-details-location,
+    #resume .projects-section-content-details-dates,
+    #resume .volunteering-section-content-details-location,
+    #resume .volunteering-section-content-details-dates {
         text-align: right;
     }
 }
 
-#resume .skills {
-    grid-area: skills;
-}
-
-#resume .skills-section {
+/* Skills & Interests */
+#resume .skills-section-content-details,
+#resume .interests-section-content-details {
     display: grid;
     grid-template-columns: 1fr;
-    grid-template-areas:
-        "skills-section-title"
-        "skills-section-content";
-}
-
-#resume .skills-section-title {
-    grid-area: skills-section-title;
-}
-
-#resume .skills-section-content {
-    grid-area: skills-section-content;
-}
-
-#resume .skills-section-content-details {
-    display: grid;
-    grid-template-columns: 4fr;
 }
 
 #resume .skills-section-content-details:not(:first-child) {
@@ -405,41 +379,25 @@ print {
 }
 
 #resume .skills-section-content-details-category {
-    grid-area: skills-section-content-details-category;
     font-weight: 600;
     color: #14181f;
 }
 
-#resume .skills-section-content-details-items {
-    grid-area: skills-section-content-details-items;
+#resume .interests-section-content-details:not(:first-child) {
+    padding-top: 0;
 }
 
-#resume .certifications {
-    grid-area: certifications;
+#resume .interests-section-content-details-category {
+    font-weight: bold;
 }
 
-#resume .certifications-section {
+/* Certifications */
+#resume .certifications-section-content-details {
     display: grid;
     grid-template-columns: 1fr;
     grid-template-areas:
-        "certifications-section-title"
-        "certifications-section-content";
-}
-
-#resume .certifications-section-title {
-    grid-area: certifications-section-title;
-}
-
-#resume .certifications-section-content {
-    grid-area: certifications-section-content;
-}
-
-#resume .certifications-section-content-details {
-    display: grid;
-    grid-template-columns: 4fr;
-    grid-template-areas:
-        "certifications-section-content-details-certification"
-        "certifications-section-content-details-date-obtained";
+        "certification"
+        "date-obtained";
 }
 
 #resume .certifications-section-content-details:not(:first-child) {
@@ -447,13 +405,13 @@ print {
 }
 
 #resume .certifications-section-content-details-certification {
-    grid-area: certifications-section-content-details-certification;
+    grid-area: certification;
     font-weight: 500;
     color: #14181f;
 }
 
 #resume .certifications-section-content-details-date-obtained {
-    grid-area: certifications-section-content-details-date-obtained;
+    grid-area: date-obtained;
     color: #525c6b;
     font-size: 0.92em;
     font-variant-numeric: tabular-nums;
@@ -462,10 +420,8 @@ print {
 @media (min-width: 768px),
 print {
     #resume .certifications-section-content-details {
-        display: grid;
         grid-template-columns: 3fr 1fr;
-        grid-template-areas:
-            "certifications-section-content-details-certification certifications-section-content-details-date-obtained";
+        grid-template-areas: "certification date-obtained";
     }
 
     #resume .certifications-section-content-details-date-obtained {
@@ -473,67 +429,47 @@ print {
     }
 }
 
-
-#resume .education {
-    grid-area: education;
-}
-
-#resume .education-section {
+/* Education */
+#resume .education-section-content-details {
     display: grid;
     grid-template-columns: 1fr;
     grid-template-areas:
-        "education-section-title"
-        "education-section-content";
-}
-
-#resume .education-section-title {
-    grid-area: education-section-title;
-}
-
-#resume .education-section-content {
-    grid-area: education-section-content;
-}
-
-#resume .education-section-content-details {
-    display: grid;
-    grid-template-columns: 4fr;
-    grid-template-areas:
-        "education-section-content-details-school"
-        "education-section-content-details-location"
-        "education-section-content-details-degree-type"
-        "education-section-content-details-dates"
-        "education-section-content-details-major"
-        "education-section-content-details-minor";
+        "school"
+        "location"
+        "degree-type"
+        "dates"
+        "major"
+        "minor";
 }
 
 #resume .education-section-content-details-school {
-    grid-area: education-section-content-details-school;
+    grid-area: school;
     font-weight: 600;
     color: #14181f;
 }
 
 #resume .education-section-content-details-location {
-    grid-area: education-section-content-details-location;
+    grid-area: location;
     color: #525c6b;
     font-size: 0.92em;
 }
 
 #resume .education-section-content-details-degree-type {
-    grid-area: education-section-content-details-degree-type;
+    grid-area: degree-type;
     font-weight: 500;
     color: #1f2937;
 }
 
 #resume .education-section-content-details-major {
-    grid-area: education-section-content-details-major;
+    grid-area: major;
 }
 
 #resume .education-section-content-details-minor {
-    grid-area: education-section-content-details-minor;
+    grid-area: minor;
 }
 
 #resume .education-section-content-details-dates {
-    grid-area: education-section-content-details-dates;
+    grid-area: dates;
     color: #525c6b;
     font-size: 0.92em;
     font-variant-numeric: tabular-nums;
@@ -542,12 +478,11 @@ print {
 @media (min-width: 768px),
 print {
     #resume .education-section-content-details {
-        display: grid;
         grid-template-columns: 2fr 2fr;
         grid-template-areas:
-            "education-section-content-details-school education-section-content-details-location"
-            "education-section-content-details-degree-type education-section-content-details-dates"
-            "education-section-content-details-major education-section-content-details-minor";
+            "school location"
+            "degree-type dates"
+            "major minor";
     }
 
     #resume .education-section-content-details-location,
@@ -556,271 +491,111 @@ print {
     }
 }
 
-#resume .volunteering {
-    grid-area: volunteering;
-}
-
-#resume .volunteering-section {
-    display: grid;
-    grid-template-columns: 1fr;
-    grid-template-areas:
-        "volunteering-section-title"
-        "volunteering-section-content";
-}
-
-#resume .volunteering-section-title {
-    grid-area: volunteering-section-title;
-}
-
-#resume .volunteering-section-content {
-    grid-area: volunteering-section-content;
-}
-
-#resume .volunteering-section-content-details {
-    display: grid;
-    grid-template-columns: 4fr;
-    grid-template-areas:
-        "volunteering-section-content-details-company"
-        "volunteering-section-content-details-location"
-        "volunteering-section-content-details-title"
-        "volunteering-section-content-details-dates"
-        "volunteering-section-content-details-description"
-        "volunteering-section-content-details-description-bullets";
-}
-
-#resume .volunteering-section-content-details-company {
-    grid-area: volunteering-section-content-details-company;
-    font-weight: 600;
-    color: #14181f;
-}
-
-#resume .volunteering-section-content-details-location {
-    grid-area: volunteering-section-content-details-location;
-    color: #525c6b;
-    font-size: 0.92em;
-}
-
-#resume .volunteering-section-content-details-title {
-    grid-area: volunteering-section-content-details-title;
-    font-weight: 500;
-    color: #1f2937;
-}
-
-#resume .volunteering-section-content-details-dates {
-    grid-area: volunteering-section-content-details-dates;
-    color: #525c6b;
-    font-size: 0.92em;
-    font-variant-numeric: tabular-nums;
-}
-
-#resume .volunteering-section-content-details-description {
-    grid-area: volunteering-section-content-details-description;
-    padding-top: 0.4em;
-}
-
-#resume .volunteering-section-content-details-description-bullets {
-    grid-area: volunteering-section-content-details-description-bullets;
-}
-
-#resume .volunteering-section-content-details-description-bullets ul {
-    margin: 0.3em 0 0.15em 0;
-    padding-left: 1.25rem;
-}
-
-@media (min-width: 768px),
-print {
-    #resume .volunteering-section-content-details {
-        display: grid;
-        grid-template-columns: 2fr 2fr;
-        grid-template-areas:
-            "volunteering-section-content-details-company volunteering-section-content-details-location"
-            "volunteering-section-content-details-title volunteering-section-content-details-dates"
-            "volunteering-section-content-details-description volunteering-section-content-details-description"
-            "volunteering-section-content-details-description-bullets volunteering-section-content-details-description-bullets";
-    }
-
-    #resume .volunteering-section-content-details-location,
-    #resume .volunteering-section-content-details-dates {
-        text-align: right;
-    }
-}
-
-#resume .projects {
-    grid-area: projects;
-}
-
-#resume .projects-section {
-    display: grid;
-    grid-template-columns: 1fr;
-    grid-template-areas:
-        "projects-section-title"
-        "projects-section-content";
-}
-
-#resume .projects-section-title {
-    grid-area: projects-section-title;
-}
-
-#resume .projects-section-content {
-    grid-area: projects-section-content;
-}
-
-#resume .projects-section-content-details {
-    display: grid;
-    grid-template-columns: 4fr;
-    grid-template-areas:
-        "projects-section-content-details-company"
-        "projects-section-content-details-location"
-        "projects-section-content-details-title"
-        "projects-section-content-details-dates"
-        "projects-section-content-details-description"
-        "projects-section-content-details-description-bullets";
-}
-
-#resume .projects-section-content-details-company {
-    grid-area: projects-section-content-details-company;
-    font-weight: 600;
-    color: #14181f;
-}
-
-#resume .projects-section-content-details-location {
-    grid-area: projects-section-content-details-location;
-    color: #525c6b;
-    font-size: 0.92em;
-}
-
-#resume .projects-section-content-details-title {
-    grid-area: projects-section-content-details-title;
-    font-weight: 500;
-    color: #1f2937;
-}
-
-#resume .projects-section-content-details-dates {
-    grid-area: projects-section-content-details-dates;
-    color: #525c6b;
-    font-size: 0.92em;
-    font-variant-numeric: tabular-nums;
-}
-
-#resume .projects-section-content-details-description {
-    grid-area: projects-section-content-details-description;
-    padding-top: 0.4em;
-}
-
-#resume .projects-section-content-details-description-bullets {
-    grid-area: projects-section-content-details-description-bullets;
-}
-
-#resume .projects-section-content-details-description-bullets ul {
-    margin: 0.3em 0 0.15em 0;
-    padding-left: 1.25rem;
-}
-
-@media (min-width: 768px),
-print {
-    #resume .projects-section-content-details {
-        display: grid;
-        grid-template-columns: 2fr 2fr;
-        grid-template-areas:
-            "projects-section-content-details-company projects-section-content-details-location"
-            "projects-section-content-details-title projects-section-content-details-dates"
-            "projects-section-content-details-description projects-section-content-details-description"
-            "projects-section-content-details-description-bullets projects-section-content-details-description-bullets";
-    }
-
-    #resume .projects-section-content-details-location,
-    #resume .projects-section-content-details-dates {
-        text-align: right;
-    }
-}
-
-#resume .interests {
-    grid-area: interests;
-}
-
-#resume .interests-section {
-    display: grid;
-    grid-template-columns: 1fr;
-    grid-template-areas:
-        "interests-section-title"
-        "interests-section-content";
-}
-
-#resume .interests-section-title {
-    grid-area: interests-section-title;
-}
-
-#resume .interests-section-content {
-    grid-area: interests-section-content;
-}
-
-#resume .interests-section-content-details {
-    display: grid;
-    grid-template-columns: 4fr;
-}
-
-#resume .interests-section-content-details:not(:first-child) {
-    padding-top: 0em;
-}
-
-#resume .interests-section-content-details-category {
-    grid-area: interests-section-content-details-category;
-    font-weight: bold;
-}
-
-#resume .interests-section-content-details-items {
-    grid-area: interests-section-content-details-items;
-}
-
-#resume .references {
-    grid-area: references;
-}
-
-#resume .references-section {
-    display: grid;
-    grid-template-columns: 1fr;
-    grid-template-areas:
-        "references-section-title"
-        "references-section-content";
-}
-
-#resume .references-section-title {
-    grid-area: references-section-title;
-}
-
-#resume .references-section-content {
-    grid-area: references-section-content;
-}
-
+/* References */
 #resume .references-section-content-details {
     display: grid;
-    grid-template-columns: 4fr;
+    grid-template-columns: 1fr;
     grid-template-areas:
-        "references-section-content-details-name"
-        "references-section-content-details-company"
-        "references-section-content-details-contact"
-        "references-section-content-details-title";
+        "name"
+        "company"
+        "contact"
+        "title";
 }
 
 #resume .references-section-content-details-name {
-    grid-area: references-section-content-details-name;
+    grid-area: name;
     font-weight: bold;
 }
 
 #resume .references-section-content-details-company {
-    grid-area: references-section-content-details-company;
+    grid-area: company;
 }
 
 #resume .references-section-content-details-title {
-    grid-area: references-section-content-details-title;
+    grid-area: title;
 }
 
 #resume .references-section-content-details-contact {
-    grid-area: references-section-content-details-contact;
+    grid-area: contact;
 }
 
-@media print {
+/* Resume Actions Toolbar */
+#resume .resume-actions {
+    max-width: 210mm;
+    margin: 0 auto 1.25rem;
+    display: flex;
+    justify-content: flex-end;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+}
 
+@media (max-width: 640px) {
+    #resume .resume-actions {
+        position: sticky;
+        top: var(--nav-height, 56px);
+        z-index: 40;
+        justify-content: stretch;
+        padding: 0.65rem 0.75rem;
+        border-radius: var(--border-radius);
+        background: var(--nav-bg);
+        border: 1px solid var(--border-color);
+    }
+
+    #resume .resume-actions .btn-download,
+    #resume .resume-actions .btn-print {
+        flex: 1 1 auto;
+    }
+}
+
+#resume .btn-download,
+#resume .btn-print {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    padding: 0.58rem 1.15rem;
+    border-radius: var(--border-radius);
+    font-weight: 600;
+    font-family: var(--font-sans);
+    font-size: 0.9rem;
+    cursor: pointer;
+    text-shadow: none;
+    transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+#resume .btn-download {
+    background-color: var(--btn-primary-bg);
+    border: 1px solid var(--btn-primary-bg);
+    color: var(--btn-primary-text);
+}
+
+#resume .btn-download:hover {
+    background-color: var(--btn-primary-hover);
+    border-color: var(--btn-primary-hover);
+    color: var(--btn-primary-text);
+}
+
+#resume .btn-print {
+    background-color: var(--bg-surface);
+    border: 1px solid var(--border-color);
+    color: var(--text-primary);
+}
+
+#resume .btn-print:hover {
+    background-color: var(--bg-surface-hover);
+    border-color: var(--border-strong);
+    color: var(--text-primary);
+}
+
+#resume .btn-download svg,
+#resume .btn-print svg {
+    width: 16px;
+    height: 16px;
+    flex-shrink: 0;
+}
+
+/* Print Layout (2-page A4 fit) */
+@media print {
     html,
     body,
     main.page-content,
@@ -912,89 +687,5 @@ print {
 
     main {
         padding: 0;
-    }
-}
-
-/* -------------------------------------- */
-/* Resume Actions Toolbar                 */
-/* -------------------------------------- */
-
-#resume .resume-actions {
-    max-width: 210mm;
-    margin: 0 auto 1.25rem;
-    display: flex;
-    justify-content: flex-end;
-    gap: 0.75rem;
-    flex-wrap: wrap;
-}
-
-@media (max-width: 640px) {
-    #resume .resume-actions {
-        position: sticky;
-        top: var(--nav-height, 56px);
-        z-index: 40;
-        justify-content: stretch;
-        padding: 0.65rem 0.75rem;
-        border-radius: var(--border-radius);
-        background: var(--nav-bg);
-        border: 1px solid var(--border-color);
-    }
-
-    #resume .resume-actions .btn-download,
-    #resume .resume-actions .btn-print {
-        flex: 1 1 auto;
-    }
-}
-
-#resume .btn-download,
-#resume .btn-print {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 0.5rem;
-    padding: 0.58rem 1.15rem;
-    border-radius: var(--border-radius);
-    font-weight: 600;
-    font-family: var(--font-sans);
-    font-size: 0.9rem;
-    cursor: pointer;
-    text-shadow: none;
-    transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
-}
-
-#resume .btn-download {
-    background-color: var(--btn-primary-bg);
-    border: 1px solid var(--btn-primary-bg);
-    color: var(--btn-primary-text);
-}
-
-#resume .btn-download:hover {
-    background-color: var(--btn-primary-hover);
-    border-color: var(--btn-primary-hover);
-    color: var(--btn-primary-text);
-}
-
-#resume .btn-print {
-    background-color: var(--bg-surface);
-    border: 1px solid var(--border-color);
-    color: var(--text-primary);
-}
-
-#resume .btn-print:hover {
-    background-color: var(--bg-surface-hover);
-    border-color: var(--border-strong);
-    color: var(--text-primary);
-}
-
-#resume .btn-download svg,
-#resume .btn-print svg {
-    width: 16px;
-    height: 16px;
-    flex-shrink: 0;
-}
-
-@media print {
-    #resume .resume-actions {
-        display: none !important;
     }
 }

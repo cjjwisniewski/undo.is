@@ -1,6 +1,7 @@
 <script lang="ts">
   import { afterNavigate } from "$app/navigation";
   import { contactModal, closeContactModal } from "$lib/contactModal.svelte";
+  import { siteProfile } from "$lib/siteData";
 
   afterNavigate(() => {
     if (contactModal.open) {
@@ -22,6 +23,7 @@
   let nameInputEl = $state<HTMLInputElement | null>(null);
   let doneBtnEl = $state<HTMLButtonElement | null>(null);
   let lastFocusedEl: HTMLElement | null = null;
+  let lastDomain = "";
 
   $effect(() => {
     if (contactModal.open) {
@@ -33,6 +35,10 @@
       );
       for (const el of backgroundNodes) {
         el.setAttribute("inert", "");
+      }
+      if (contactModal.domain !== lastDomain) {
+        message = "";
+        lastDomain = contactModal.domain;
       }
       subject = contactModal.subject;
       submitted = false;
@@ -249,22 +255,29 @@
 
           {#if error}
             <p class="form-error" role="alert">
-              {error}
+              {error} You can also email
+              <a href="mailto:{siteProfile.email}">{siteProfile.email}</a>
+              directly.
             </p>
           {/if}
 
-          <div class="modal-actions">
-            <button
-              type="button"
-              class="btn btn-secondary"
-              onclick={closeContactModal}
-              disabled={submitting}
-            >
-              Cancel
-            </button>
-            <button type="submit" class="btn btn-primary" disabled={submitting}>
-              {submitting ? "Sending..." : "Send Message"}
-            </button>
+          <div class="modal-actions modal-footer">
+            <a href="mailto:{siteProfile.email}" class="direct-email">
+              Or email {siteProfile.email}
+            </a>
+            <div class="modal-buttons">
+              <button
+                type="button"
+                class="btn btn-secondary"
+                onclick={closeContactModal}
+                disabled={submitting}
+              >
+                Cancel
+              </button>
+              <button type="submit" class="btn btn-primary" disabled={submitting}>
+                {submitting ? "Sending..." : "Send Message"}
+              </button>
+            </div>
           </div>
         </form>
       {/if}
@@ -412,6 +425,13 @@
     font-size: 0.88rem;
   }
 
+  .form-error a {
+    color: inherit;
+    font-weight: 600;
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
+
   .success-state {
     display: flex;
     flex-direction: column;
@@ -430,8 +450,33 @@
   .modal-actions {
     display: flex;
     justify-content: flex-end;
+    align-items: center;
     gap: 0.75rem;
     margin-top: 0.25rem;
+  }
+
+  .modal-footer {
+    justify-content: space-between;
+    flex-wrap: wrap;
+  }
+
+  .modal-buttons {
+    display: flex;
+    justify-content: flex-end;
+    gap: 0.75rem;
+  }
+
+  .direct-email {
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    color: var(--text-muted);
+    transition: color 0.15s ease;
+  }
+
+  .direct-email:hover {
+    color: var(--text-primary);
+    text-decoration: underline;
+    text-underline-offset: 3px;
   }
 
   @media (max-width: 640px) {
@@ -439,13 +484,23 @@
       grid-template-columns: 1fr;
     }
 
-    .modal-actions {
+    .modal-footer {
+      flex-direction: column-reverse;
+      align-items: stretch;
+    }
+
+    .modal-buttons {
       flex-direction: column-reverse;
     }
 
     .modal-actions .btn {
       width: 100%;
       min-height: 44px;
+    }
+
+    .direct-email {
+      text-align: center;
+      padding: 0.35rem 0;
     }
   }
 </style>

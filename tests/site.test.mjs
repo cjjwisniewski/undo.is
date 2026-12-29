@@ -25,7 +25,7 @@ test('sitemap.xml endpoint prerenders valid XML with expected routes', async () 
 	assert.equal(sitemapPrerender, true);
 	const response = await getSitemap();
 	assert.equal(response.status, 200);
-	assert.equal(response.headers.get('Content-Type'), 'application/xml');
+	assert.equal(response.headers.get('Content-Type'), 'application/xml; charset=utf-8');
 
 	const xml = await response.text();
 	assert.match(xml, /<\?xml version="1\.0" encoding="UTF-8" \?>/);

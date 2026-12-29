@@ -17,7 +17,7 @@ This repository contains the static SvelteKit portfolio and status site for **`h
   - When adding or removing public top-level routes, update `src/routes/+layout.svelte` and `src/routes/sitemap.xml/+server.ts`. (`/domains/` is intentionally `noindex, nofollow` and excluded from `sitemap.xml`.)
   - Keep profile, selected work, enterprise highlights, and project metadata in `src/lib/siteData.ts` so `/`, `/projects/`, JSON-LD (`src/lib/seo.ts`), and `/llms.txt` stay in sync.
 - **Client-Only Data Fetching**:
-  - Dynamic data (e.g., `src/lib/status.svelte.ts` polling `https://status.undo.is/api/status`) must run inside `onMount` with graceful error handling and short caching (`30s` `sessionStorage` + in-memory TTL, bypassing cache on manual refresh).
+  - Dynamic data (e.g., `src/lib/status.svelte.ts` polling same-origin `/api/status`, which `undo.is_infra` routes to the `undois-status-api` Cloudflare Worker also served at `https://status.undo.is/api/status`) must run inside `onMount` with graceful error handling, a request timeout, and short caching (`30s` `sessionStorage` + in-memory TTL, bypassing cache on manual refresh).
 
 ## 3. Resume Data Sync (`personal_resume`)
 - `src/lib/resumeData.json` is committed to the repo so local `npm run dev` / `npm run build` works standalone.

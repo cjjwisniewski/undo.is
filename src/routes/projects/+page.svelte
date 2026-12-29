@@ -98,7 +98,10 @@
 
   <section class="work-group" id="enterprise" aria-labelledby="enterprise-heading">
     <div class="group-header">
-      <h2 id="enterprise-heading" class="group-label">Enterprise Architecture</h2>
+      <div class="group-title-wrap">
+        <h2 id="enterprise-heading" class="group-label">Enterprise Architecture</h2>
+        <span class="group-note">Representative prior initiatives (non-confidential)</span>
+      </div>
       <a href="/resume/" class="group-link">Full career history →</a>
     </div>
 
@@ -152,9 +155,13 @@
             </ul>
 
             {#if project.id === "status" && liveStatus}
-              <a href="/status/" class="live-telemetry {liveStatus.overall}">
+              <a
+                href="/status/"
+                class="live-telemetry {liveStatus.overall}"
+                aria-label={liveStatus.ariaLabel}
+              >
                 <span class="telemetry-dot" aria-hidden="true"></span>
-                <span>{liveStatus.onlineCount}/{liveStatus.totalCount} hosts online</span>
+                <span>{liveStatus.label}</span>
               </a>
             {/if}
           </div>
@@ -365,6 +372,17 @@
     align-items: baseline;
     gap: 1rem;
     flex-wrap: wrap;
+  }
+
+  .group-title-wrap {
+    display: flex;
+    flex-direction: column;
+    gap: 0.15rem;
+  }
+
+  .group-note {
+    font-size: 0.84rem;
+    color: var(--text-muted);
   }
 
   .group-label {

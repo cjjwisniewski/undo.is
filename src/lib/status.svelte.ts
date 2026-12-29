@@ -18,10 +18,16 @@ export interface StatusSummary {
 	overall: 'operational' | 'degraded' | 'offline';
 	onlineCount: number;
 	totalCount: number;
+	coreOnlineCount: number;
+	coreTotalCount: number;
+	standbyCount: number;
+	label: string;
+	ariaLabel: string;
 }
 
-const STATUS_API_URL = 'https://status.undo.is/api/status';
+const STATUS_API_URL = '/api/status';
 const CACHE_TTL_MS = 30_000;
+const REQUEST_TIMEOUT_MS = 8_000;
 const SESSION_CACHE_KEY = 'undo_status_cache_v1';
 
 export const statusStore = $state<{
@@ -75,13 +81,37 @@ export function getStatusSummary(): StatusSummary | null {
 	}
 	const totalCount = payload.hosts.length;
 	const onlineCount = payload.hosts.filter((h) => h.status === 'online').length;
+	const coreHosts = payload.hosts.filter((h) => h.core !== false);
+	const coreTotalCount = coreHosts.length;
+	const coreOnlineCount = coreHosts.filter((h) => h.status === 'online').length;
+	const standbyCount = payload.hosts.filter(
+		(h) => h.core === false && h.status !== 'online'
+	).length;
 	const overall =
 		payload.overall === 'operational' ||
 		payload.overall === 'degraded' ||
 		payload.overall === 'offline'
 			? payload.overall
 			: 'offline';
-	return { overall, onlineCount, totalCount };
+	const label =
+		coreTotalCount > 0
+			? `${coreOnlineCount}/${coreTotalCount} core online`
+			: `${onlineCount}/${totalCount} hosts online`;
+	const standbyNote = standbyCount > 0 ? ` (${standbyCount} on-demand standby)` : '';
+	const ariaLabel =
+		coreTotalCount > 0
+			? `Homelab status: ${coreOnlineCount} of ${coreTotalCount} core hosts online${standbyNote}`
+			: `Homelab status: ${onlineCount} of ${totalCount} hosts online`;
+	return {
+		overall,
+		onlineCount,
+		totalCount,
+		coreOnlineCount,
+		coreTotalCount,
+		standbyCount,
+		label,
+		ariaLabel
+	};
 }
 
 export async function fetchStatus(options: { manual?: boolean; force?: boolean } = {}): Promise<void> {
@@ -111,9 +141,14 @@ export async function fetchStatus(options: { manual?: boolean; force?: boolean }
 	}
 
 	inFlight = (async () => {
+		const controller = new AbortController();
+		const timeoutId = setTimeout(() => controller.abort(), REQUEST_TIMEOUT_MS);
 		try {
 			const url = manual ? `${STATUS_API_URL}?ts=${Date.now()}` : STATUS_API_URL;
-			const res = await fetch(url, { cache: manual ? 'no-store' : 'default' });
+			const res = await fetch(url, {
+				cache: manual ? 'no-store' : 'default',
+				signal: controller.signal
+			});
 			if (!res.ok) throw new Error(`HTTP ${res.status}`);
 			const payload = (await res.json()) as StatusPayload;
 			const now = Date.now();
@@ -122,8 +157,13 @@ export async function fetchStatus(options: { manual?: boolean; force?: boolean }
 			statusStore.error = null;
 			writeSessionCache(payload, now);
 		} catch (err) {
-			statusStore.error = err instanceof Error ? err.message : 'Failed to load status';
+			statusStore.error = controller.signal.aborted
+				? 'Request timed out'
+				: err instanceof Error
+					? err.message
+					: 'Failed to load status';
 		} finally {
+			clearTimeout(timeoutId);
 			statusStore.loading = false;
 			statusStore.refreshing = false;
 			inFlight = null;
